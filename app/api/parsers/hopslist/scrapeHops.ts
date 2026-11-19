@@ -26,7 +26,8 @@ const fetchHopData = async (path: string) =>
   axios(path)
     .then((res) => {
       const $ = cheerio.load(res.data);
-      const name = $(".entry-title").text();
+      const name = $(".entry-title").text().replace("®", "").trim();
+
       let hopTable = $(
         "div.entry-wrap > div > table:nth-child(4) > tbody > tr ",
       );
