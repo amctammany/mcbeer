@@ -12,14 +12,23 @@ const parseNameString = (nameString: string) => {
   const regex = new RegExp(`\\b(${brandWords.join("|")})\\b`, "i");
   const brandIndex = nameString.search(regex);
   const brandID = brandIndex >= 0 ? nameString.slice(brandIndex) : null;
-  const name =
-    brandIndex >= 0 ? nameString.slice(0, brandIndex).trim() : nameString;
+  const name = (
+    brandIndex >= 0 ? nameString.slice(0, brandIndex).trim() : nameString
+  ).replace("®", "");
   return { brandID, name };
 };
 const fieldNames: Record<
   string,
   { name: string; parse: (v: string) => unknown } | string
-> = { "Alpha Acid": { name: "alphaRange", parse: rangeParser } };
+> = {
+  "Alpha Acids": { name: "alphaRange", parse: rangeParser },
+  "Beta Acids": { name: "betaRange", parse: rangeParser },
+  Humulene: { name: "humuleneRange", parse: rangeParser },
+  Myrcene: { name: "myrceneRange", parse: rangeParser },
+  Caryophyline: { name: "caryophylleneRange", parse: rangeParser },
+  Farnesene: { name: "farneseneRange", parse: rangeParser },
+  "Total Oils": { name: "totalOilRange", parse: rangeParser },
+};
 const crosbyUrl = "https://www.crosbyhops.com/hops/varieties/";
 const fetchHopData = async (path: string) =>
   axios(path, { headers })
@@ -27,8 +36,6 @@ const fetchHopData = async (path: string) =>
       const $ = cheerio.load(res.data);
       const nameString = $("h1").text();
       const r = parseNameString(nameString);
-      const aromaTag = $("div.dnd-row span");
-      const brewingValues = $("vf-tabs-panel span");
       const spans = $("span");
       const values = new Map<string, unknown>();
       const vs = new Map<
@@ -51,16 +58,41 @@ const fetchHopData = async (path: string) =>
           }
         }
 
-        if (text.includes("Alpha cid")) {
-          //   values.add(index + 1);
-          vs.set(index + 1, { name: "alhaRange", parser: rangeParser });
+        if (text.includes("Beer Styles")) {
+          values.set(
+            "styles",
+            $(el).parent().text().replace("Beer Styles", "").trim().split(", "),
+          );
+        }
+        if (text.includes("Profile")) {
+          values.set(
+            "profile",
+            $(el).parent().text().replace("Profile", "").trim(),
+          );
+        }
+        if (text.includes("Pairings")) {
+          values.set(
+            "pairings",
+            $(el).parent().text().replace("Pairings", "").trim().split(", "),
+          );
         }
       });
+      const aromaData = JSON.parse(
+        $(".chart-pro").attr("cp-data-options") ?? "",
+      );
+      const aroma = aromaData.categories.reduce(
+        (acc: Record<string, number>, category: string, index: number) => {
+          acc[category] = aromaData.data[index];
+          return acc;
+        },
+        {},
+      );
       const hopData: Record<string, unknown> = {
         type: "HopIngredient",
         slug: slugify(r.name),
         ...Object.fromEntries(values.entries()),
         ...r,
+        aroma,
       };
       return hopData;
     })
@@ -81,9 +113,7 @@ export const getCrosbyLinks = async () =>
 const scrapeHops = async () => {
   const links = await getCrosbyLinks();
   const data = await Promise.all(
-    links
-      .slice(0, 3)
-      .map((link) => fetchHopData(link).catch((e) => console.error(e))),
+    links.map((link) => fetchHopData(link).catch((e) => console.error(e))),
   );
   //   const data = await Promise.all(
   // links.map((link) => fetchHopData(link).catch((e) => console.log(e))),
