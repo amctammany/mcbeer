@@ -210,7 +210,7 @@ async function yakimaSeed() {
               where: {
                 slug,
               },
-              include: { hopSensoryPanels: true },
+              // include: { hopSensoryPanels: true },
               data: {
                 ...data,
                 ...hop,
@@ -304,15 +304,15 @@ async function yakimaSeed() {
                       ? hop.bPineneHigh
                       : existingHop.bPineneHigh,
                 },
-                hopSensoryPanels: {
-                  // include: { aromas: true },
-                  create: {
-                    ...flavMap,
-                    source: "yakimachief",
-                    //userEmail: "yakimachief",
-                    aromas: { connect: charAromas.map(({ id }) => ({ id })) },
-                  },
-                },
+                // hopSensoryPanels: {
+                //   // include: { aromas: true },
+                //   create: {
+                //     ...flavMap,
+                //     source: "yakimachief",
+                //     //userEmail: "yakimachief",
+                //     aromas: { connect: charAromas.map(({ id }) => ({ id })) },
+                //   },
+                // },
                 flavor: aromas,
               },
             })
@@ -322,21 +322,35 @@ async function yakimaSeed() {
                 ...hop,
                 name,
                 slug,
-                hopSensoryPanels: {
-                  create: {
-                    ...flavMap,
-                    source: "yakimachief",
-                    aromas: { connect: charAromas.map(({ id }) => ({ id })) },
-                  },
-                },
+                // hopSensoryPanels: {
+                //   create: {
+                //     ...flavMap,
+                //     source: "yakimachief",
+                //     aromas: { connect: charAromas.map(({ id }) => ({ id })) },
+                //   },
+                // },
               },
             });
-      return res;
+      const panel = await prisma.hopSensoryPanel.create({
+        data: {
+          hopId: res.id,
+          ...flavMap,
+          source: "yakimachief",
+          aromas: { connect: charAromas.map(({ id }) => ({ id })) },
+        },
+      });
+      return panel;
     }),
   );
 }
 async function crosbySeed() {
-  await prisma.hopSensoryPanel.deleteMany({});
+  const c1 = await prisma.hopSensoryPanel.deleteMany({
+    where: { source: "Crosby" },
+  });
+  const c = await prisma.hopSensoryPanel.deleteMany({
+    where: { source: "crosby" },
+  });
+  // console.log(c1, c);
   return await Promise.all(
     crosby.map(
       async ({
@@ -521,13 +535,15 @@ async function crosbySeed() {
           const k = flavorNames[key] ?? key.toLowerCase();
           return { ...acc, [k]: value / 5 };
         }, {});
-        return prisma.hopSensoryPanel.create({
+        const r = await prisma.hopSensoryPanel.create({
           data: {
             hopId: res.id,
-            source: "Crosby",
+            source: "crosby",
             ...aromaPanel,
           },
         });
+        // console.log(r);
+        return res;
       },
     ),
   );
@@ -812,9 +828,9 @@ async function main() {
   console.log(res);
 }
 
-yakimaSeed()
+crosbySeed()
   .then(async (res) => {
-    console.log(res);
+    // console.log(res);
     await prisma.$disconnect();
   })
   .catch(async (e) => {

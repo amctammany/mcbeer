@@ -1,0 +1,106 @@
+import Section from "@/components/Section";
+import { User } from "@/generated/prisma/client";
+import { AromaGroups } from "@/generated/prisma/enums";
+import {
+  AdjustedHopType,
+  HopSensoryChartData,
+  HopType,
+  HopSensoryPanelType,
+  HopSensoryData,
+} from "@/types/Ingredient";
+import React from "react";
+import { HopSensoryChart } from "./HopSensoryChart";
+import { BaseUser } from "@/types/User";
+
+export type HopSensoryPanelProps = {
+  src: AdjustedHopType;
+  user?: BaseUser;
+};
+export const aromaGroups: Uncapitalize<
+  Exclude<AromaGroups, "SweetAromatic" | "Other" | "OffFlavors">
+>[] = [
+  //   "sweetAromatic",
+  "pomme",
+  "citrus",
+  "melon",
+  "earthy",
+  "tropical",
+  "berry",
+  "stoneFruit",
+  "dank",
+  "herbal",
+  "floral",
+  "grassy",
+  "vegetal",
+  "woody",
+  "spicy",
+  "onionGarlic",
+  //   "offFlavors",
+];
+function addMultipleToChartData(
+  root: HopSensoryChartData,
+  src: HopSensoryPanelType[],
+  key: keyof HopSensoryData, //string,
+) {
+  return aromaGroups.reduce((acc, g) => {
+    acc[g][key] =
+      src.reduce((sAcc, s) => {
+        return ((sAcc ?? 0) + (s[g]! ?? 0)) * 10;
+      }, 0) / src.length;
+    return acc;
+  }, root);
+}
+
+//function addToChartData(
+//root: HopSensoryChartData,
+//src: HopSensoryPanel,
+//key: string
+//) {
+//return aromaGroups.reduce((acc, g) => {
+//acc[g][key] = src[g] ?? 0;
+//return acc;
+//}, root);
+//}
+
+//type ChartData = Record<Uncapitalize<AromaGroups>, D>;
+function makeAvgChartData(src: AdjustedHopType) {
+  const res = (src?.hopSensoryPanels ?? []).reduce((acc, panel) => {
+    return aromaGroups.reduce((acc2, group) => {
+      acc2[group] = (acc2[group] ?? 0) + (panel[group]! ?? 0) * 1;
+      return acc2;
+    }, acc);
+  }, {} as HopSensoryChartData<number>);
+  console.log(res);
+  return aromaGroups.reduce((acc, g) => {
+    acc[g] = { avg: res[g] / (src?.hopSensoryPanels?.length ?? 1) };
+    return acc;
+  }, {} as HopSensoryChartData);
+}
+export function HopSensoryPanel({ src, user }: HopSensoryPanelProps) {
+  const data = makeAvgChartData(src!);
+  console.log(data);
+  const yakimaPanels = (src.hopSensoryPanels ?? []).filter(
+    (panel) => panel.source === "yakimachief",
+  );
+  const crosbyPanels = (src.hopSensoryPanels ?? []).filter(
+    (panel) => panel.source === "crosby",
+  );
+
+  const userPanels = (src.hopSensoryPanels ?? []).filter(
+    (panel) => user && panel.userId === user.id,
+  );
+
+  if (userPanels.length > 0) addMultipleToChartData(data, userPanels, "user");
+  if (yakimaPanels.length > 0)
+    addMultipleToChartData(data, yakimaPanels, "yakimachief");
+  if (crosbyPanels.length > 0)
+    addMultipleToChartData(data, crosbyPanels, "crosby");
+
+  //   console.log(src);
+  return (
+    <Section title="Sensory">
+      <HopSensoryChart data={data} src={src} />
+    </Section>
+  );
+}
+export default HopSensoryPanel;

@@ -1,4 +1,6 @@
 import {
+  HopSensoryPanel,
+  AromaGroups,
   Fermentable,
   Hop,
   HopInventoryItem,
@@ -31,6 +33,7 @@ export interface HopType extends BaseHopType {
   owner?: Partial<BaseUser>;
   origin?: BaseHopType;
   hopInventoryItems: HopInventoryItem[];
+  hopSensoryPanels?: HopSensoryPanelType[];
   substitutes?: BaseHopType[];
   forks?: BaseHopType[];
 }
@@ -116,3 +119,24 @@ export type AdjustedFermentableType = AmountFields<
   FermentableType,
   FermentableAmountFieldNames
 >;
+export type HopSensoryData = {
+  value?: number;
+  expert?: number;
+  yakimachief?: number;
+  crosby?: number;
+  user?: number;
+  avg?: number;
+};
+
+export type HopSensoryChartData<T = HopSensoryData> = Record<
+  Uncapitalize<Exclude<AromaGroups, "OffFlavors" | "Other">>,
+  T
+>;
+export interface HopSensoryPanelType extends Omit<
+  OptionalNullable<HopSensoryPanel>,
+  "id" | "userId" | "hopId"
+> {
+  id?: string;
+  userId?: string;
+  hopId?: string;
+}

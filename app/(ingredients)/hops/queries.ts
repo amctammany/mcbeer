@@ -28,6 +28,7 @@ export const getHop = async (slug: string) => {
     include: {
       hopSensoryPanels: {
         select: {
+          source: true,
           citrus: true,
           floral: true,
           fruity: true,

@@ -107,7 +107,8 @@ export const getCrosbyLinks = async () =>
       const href = $(value).attr("href");
       if (href) links.push(href);
     });
-    return links.slice(1);
+    // console.log(links);
+    return [...new Set(links)].slice(1);
   });
 
 const scrapeHops = async () => {

@@ -6,6 +6,7 @@ import type { UserPreferencesType } from "@/types/User";
 import Card from "@/components/Card";
 import HopDetailsTab from "./HopDetailsTab";
 import HopPropertiesTab from "./HopPropertiesTab";
+import { HopSensoryPanel } from "../HopSensoryPanel/HopSensoryPanel";
 export type HopDisplayProps = {
   src: AdjustedHopType;
   prefs?: UserPreferencesType;
@@ -19,6 +20,9 @@ export function HopDisplay({ src, prefs }: HopDisplayProps) {
       </Suspense>
       <Suspense fallback={<div>Loading...</div>}>
         <HopPropertiesTab src={src} />
+      </Suspense>
+      <Suspense fallback={<div>Loading...</div>}>
+        <HopSensoryPanel src={src} />
       </Suspense>
     </div>
   );

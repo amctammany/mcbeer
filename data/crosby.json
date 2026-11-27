@@ -1,7 +1,5 @@
 [
   {
-    "type": "HopIngredient",
-    "slug": "azacca",
     "profile": "Bright citrus with floral notes, subtle stone fruit, and a touch of spice.",
     "styles": ["IPA", "NEIPA", "Double IPA", "Session IPA", "Pale Ale"],
     "pairings": [
@@ -20,7 +18,8 @@
     "caryophylleneRange": [8, 12],
     "farneseneRange": [0, 1],
     "brandID": null,
-    "name": "Azacca",
+    "name": "Azacca®",
+    "slug": "azacca",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -34,8 +33,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "belma",
     "profile": "Bright strawberry, melon, and orange aromas with light floral and grapefruit.",
     "styles": ["Pale Ale", "Hazy IPA", "Session IPA", "Lager"],
     "pairings": ["Citra", "Idaho 7", "El Dorado", "Cashmere"],
@@ -46,7 +43,8 @@
     "humuleneRange": [5, 15],
     "farneseneRange": [0.1, 0.1],
     "brandID": null,
-    "name": "Belma",
+    "name": "Belma®",
+    "slug": "belma",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -60,8 +58,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "cascade",
     "profile": "Bright grapefruit and citrus layered with floral, pine, and spice notes for a clean, classic finish.",
     "styles": ["Pale Ale", "IPA", "Session IPA"],
     "pairings": ["Centennial", "Citra", "Chinook", "Comet", "Amarillo"],
@@ -72,6 +68,7 @@
     "farneseneRange": [0, 1],
     "brandID": null,
     "name": "Cascade",
+    "slug": "cascade",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -85,8 +82,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "cashmere",
     "profile": "Smooth mouthfeel with bright lemon, lime, and melon notes, a burst of tropical fruit and coconut reminiscent of Sunny D.",
     "styles": ["Hazy IPA", "American IPA", "Modern Lager", "Fruited Sour"],
     "pairings": [""],
@@ -97,6 +92,7 @@
     "humuleneRange": [20, 35],
     "brandID": null,
     "name": "Cashmere",
+    "slug": "cashmere",
     "aroma": {
       "Citrus": 3,
       "Floral": 1,
@@ -110,8 +106,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "centennial",
     "profile": "Bold grapefruit, lemon, and orange layered with a floral bouquet, earthy pine, and a clean, assertive bitterness.",
     "styles": ["West Coast IPA", "Pale Ale", "Red Ale", "American Wheat"],
     "pairings": ["Citra", "Simcoe", "Cascade", "Chinook", "Columbus"],
@@ -123,6 +117,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Centennial",
+    "slug": "centennial",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -136,8 +131,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "chinook",
     "profile": "Bold grapefruit and citrus peel with resinous pine, spicy notes, and earthy herbal undertones.",
     "styles": ["West Coast IPA", "Pale Ale", "Red Ale", "American Wheat"],
     "pairings": ["Citra", "Simcoe", "Cascade", "Chinook", "Columbus"],
@@ -148,6 +141,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Chinook",
+    "slug": "chinook",
     "aroma": {
       "Citrus": 4,
       "Floral": 4,
@@ -161,8 +155,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "citra",
     "profile": "Bright lime, grapefruit, and passionfruit, layered with mango and tropical fruit for a juicy, refreshing finish.",
     "styles": ["IPA", "NEIPA", "Pale Ale", "Double IPA"],
     "pairings": ["Mosaic", "Simcoe", "Centennial", "Amarillo"],
@@ -173,7 +165,8 @@
     "humuleneRange": [7.9, 13.2],
     "farneseneRange": [null, null],
     "brandID": "HBC 394",
-    "name": "Citra",
+    "name": "Citra®",
+    "slug": "citra",
     "aroma": {
       "Citrus": 4,
       "Floral": 3,
@@ -187,8 +180,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "columbus",
     "profile": "Bright citrus notes upfront, a pleasant layer of dank resin, and earthy, spicy, herbal flavors with strong, clean bitterness.",
     "styles": ["IPA", "Double IPA", "Pale Ale", "Stout", "Porter"],
     "pairings": ["Amarillo", "Centennial", "El Dorado", "Strata", "Idaho 7"],
@@ -200,6 +191,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Columbus",
+    "slug": "columbus",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -213,8 +205,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "comet",
     "profile": "Bold grapefruit, lemon, and lemongrass layered with tropical, resinous undertones and a wild, earthy edge.",
     "styles": ["West Coast IPA", "NEIPA", "Pale Ale", "Lager", "Saison"],
     "pairings": ["Amarillo", "Centennial", "El Dorado", "Strata", "Idaho 7"],
@@ -225,6 +215,7 @@
     "humuleneRange": [0.5, 0.6],
     "brandID": null,
     "name": "Comet",
+    "slug": "comet",
     "aroma": {
       "Citrus": 4,
       "Floral": 3,
@@ -238,8 +229,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "comet",
     "profile": "Bold grapefruit, lemon, and lemongrass layered with tropical, resinous undertones and a wild, earthy edge.",
     "styles": ["West Coast IPA", "NEIPA", "Pale Ale", "Lager", "Saison"],
     "pairings": ["Amarillo", "Centennial", "El Dorado", "Strata", "Idaho 7"],
@@ -250,6 +239,7 @@
     "humuleneRange": [0.5, 0.6],
     "brandID": null,
     "name": "Comet",
+    "slug": "comet",
     "aroma": {
       "Citrus": 4,
       "Floral": 3,
@@ -263,8 +253,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "crystal",
     "profile": "Floral and herbal with mild spice, citrus zest, and subtle hints of wood and earth.",
     "styles": ["Pale Ale", "Kölsch", "Pilsner"],
     "pairings": [
@@ -280,6 +268,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Crystal",
+    "slug": "crystal",
     "aroma": {
       "Citrus": 4,
       "Floral": 3,
@@ -293,8 +282,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "czech-saaz",
     "profile": "Delicate herbal and floral notes with mild spice, soft earthiness, and a hint of citrus.",
     "styles": ["Czech Pilsner", "German Pilsner", "Lager", "Kölsch"],
     "pairings": ["Sterling", "GR Tettnanger", "GR Hallertau Mittelfruh"],
@@ -306,6 +293,7 @@
     "humuleneRange": [null, null],
     "brandID": null,
     "name": "Czech Saaz",
+    "slug": "czech-saaz",
     "aroma": {
       "Citrus": 2,
       "Floral": 3,
@@ -319,8 +307,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "el-dorado",
     "profile": "Bold pineapple, watermelon, and pear layered with tropical candy, stone fruit, bright citrus, and a smooth bitterness.",
     "styles": [
       "NEIPA",
@@ -337,7 +323,8 @@
     "farneseneRange": [0.1, 1],
     "humuleneRange": [8, 15],
     "brandID": null,
-    "name": "El Dorado",
+    "name": "El Dorado®",
+    "slug": "el-dorado",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -351,8 +338,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "elani",
     "profile": "Sweet orange and Meyer lemon notes with light tropical fruit and a crisp, clean finish with low grassiness.",
     "styles": ["Pale Ale", "NEIPA", "Modern Lager", "Kölsch"],
     "pairings": ["Vista", "Crystal", "El Dorado", "GR Mandarina Bavaria"],
@@ -361,7 +346,8 @@
     "totalOilRange": [1.6, 2.4],
     "myrceneRange": [54, 54],
     "brandID": "YQH-1320",
-    "name": "Elani",
+    "name": "Elani®",
+    "slug": "elani",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -375,8 +361,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "amarillo-vgxp01-c.v.",
     "profile": "Bright orange zest, grapefruit, and tropical fruit with floral, herbal, and subtle stone fruit spice undertones.",
     "styles": ["IPA", "Double IPA", "Pale Ale", "Amber Ale", "Session IPA"],
     "pairings": ["Centennial", "Citra", "Chinook", "Comet", "Strata"],
@@ -386,7 +370,8 @@
     "myrceneRange": [16.7, 70],
     "farneseneRange": [null, null],
     "brandID": null,
-    "name": "Amarillo VGXP01 c.v.",
+    "name": "Amarillo® VGXP01 c.v.",
+    "slug": "amarillo-vgxp01-c.v.",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -400,58 +385,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "amarillo-vgxp01-c.v.",
-    "profile": "Bright orange zest, grapefruit, and tropical fruit with floral, herbal, and subtle stone fruit spice undertones.",
-    "styles": ["IPA", "Double IPA", "Pale Ale", "Amber Ale", "Session IPA"],
-    "pairings": ["Centennial", "Citra", "Chinook", "Comet", "Strata"],
-    "alphaRange": [16, 19],
-    "betaRange": [12, 14],
-    "totalOilRange": [2.5, 4.2],
-    "myrceneRange": [16.7, 70],
-    "farneseneRange": [null, null],
-    "brandID": null,
-    "name": "Amarillo VGXP01 c.v.",
-    "aroma": {
-      "Citrus": 4,
-      "Floral": 2,
-      "Fruity": 4,
-      "Sweet": 3,
-      "Spicy": 2,
-      "Menthol": 2,
-      "Herbal": 2,
-      "Grassy": 2,
-      "Woody": 2
-    }
-  },
-  {
-    "type": "HopIngredient",
-    "slug": "amarillo-vgxp01-c.v.",
-    "profile": "Bright orange zest, grapefruit, and tropical fruit with floral, herbal, and subtle stone fruit spice undertones.",
-    "styles": ["IPA", "Double IPA", "Pale Ale", "Amber Ale", "Session IPA"],
-    "pairings": ["Centennial", "Citra", "Chinook", "Comet", "Strata"],
-    "alphaRange": [16, 19],
-    "betaRange": [12, 14],
-    "totalOilRange": [2.5, 4.2],
-    "myrceneRange": [16.7, 70],
-    "farneseneRange": [null, null],
-    "brandID": null,
-    "name": "Amarillo VGXP01 c.v.",
-    "aroma": {
-      "Citrus": 4,
-      "Floral": 2,
-      "Fruity": 4,
-      "Sweet": 3,
-      "Spicy": 2,
-      "Menthol": 2,
-      "Herbal": 2,
-      "Grassy": 2,
-      "Woody": 2
-    }
-  },
-  {
-    "type": "HopIngredient",
-    "slug": "adeena",
     "profile": "Herbal and subtle spice with rose floral, lemon, and citrus aromas.",
     "styles": ["Pilsner", "Lager", "Kölsch"],
     "pairings": ["Hallertau Blanc", "Mandarina Bavaria", "Crystal"],
@@ -462,7 +395,8 @@
     "myrceneRange": [27.3, 29.43],
     "farneseneRange": [4.3, 6.6],
     "brandID": null,
-    "name": "Adeena ",
+    "name": "Adeena® ",
+    "slug": "adeena",
     "aroma": {
       "Citrus": 2,
       "Floral": 4,
@@ -476,8 +410,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "amarillo-estate-grown",
     "profile": "Bright mandarin orange, grapefruit, stone fruit, and a subtle dank backbone.",
     "styles": ["IPA", "Double IPA", "Pale Ale", "Amber Ale", "Session IPA"],
     "pairings": ["Centennial", "Citra", "Chinook", "Comet", "Strata"],
@@ -487,7 +419,8 @@
     "myrceneRange": [16.7, 70],
     "farneseneRange": [null, null],
     "brandID": null,
-    "name": "Amarillo - Estate Grown",
+    "name": "Amarillo® - Estate Grown",
+    "slug": "amarillo-estate-grown",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -501,8 +434,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "amarillo-vgxp01-c.v.",
     "profile": "Bright orange zest, grapefruit, and tropical fruit with floral, herbal, and subtle stone fruit spice undertones.",
     "styles": ["IPA", "Double IPA", "Pale Ale", "Amber Ale", "Session IPA"],
     "pairings": ["Centennial", "Citra", "Chinook", "Comet", "Strata"],
@@ -512,7 +443,8 @@
     "myrceneRange": [16.7, 70],
     "farneseneRange": [null, null],
     "brandID": null,
-    "name": "Amarillo VGXP01 c.v.",
+    "name": "Amarillo® VGXP01 c.v.",
+    "slug": "amarillo-vgxp01-c.v.",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -526,8 +458,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "azacca",
     "profile": "Bright citrus with floral notes, subtle stone fruit, and a touch of spice.",
     "styles": ["IPA", "NEIPA", "Double IPA", "Session IPA", "Pale Ale"],
     "pairings": [
@@ -546,7 +476,8 @@
     "caryophylleneRange": [8, 12],
     "farneseneRange": [0, 1],
     "brandID": null,
-    "name": "Azacca",
+    "name": "Azacca®",
+    "slug": "azacca",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -560,8 +491,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "belma",
     "profile": "Bright strawberry, melon, and orange aromas with light floral and grapefruit.",
     "styles": ["Pale Ale", "Hazy IPA", "Session IPA", "Lager"],
     "pairings": ["Citra", "Idaho 7", "El Dorado", "Cashmere"],
@@ -572,7 +501,8 @@
     "humuleneRange": [5, 15],
     "farneseneRange": [0.1, 0.1],
     "brandID": null,
-    "name": "Belma",
+    "name": "Belma®",
+    "slug": "belma",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -586,8 +516,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "",
     "profile": "Bold mandarin & citrus with layers of peach, grapefruit & a resinous backbone.",
     "styles": ["Pale Ale", "IPA", "Session IPA", "NEIPA"],
     "pairings": [
@@ -606,6 +534,7 @@
     "farneseneRange": [0, 1],
     "brandID": null,
     "name": "",
+    "slug": "",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -619,8 +548,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "cascade-estate-grown",
     "profile": "Amplified citrus and floral with lemon peel, orange marmalade, and honeysuckle notes.",
     "styles": ["Pale Ale", "IPA", "Session IPA"],
     "pairings": ["Centennial", "Citra", "Chinook", "Comet", "Amarillo"],
@@ -631,6 +558,7 @@
     "farneseneRange": [0, 1],
     "brandID": null,
     "name": "Cascade - Estate Grown",
+    "slug": "cascade-estate-grown",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -644,8 +572,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "cascade",
     "profile": "Bright grapefruit and citrus layered with floral, pine, and spice notes for a clean, classic finish.",
     "styles": ["Pale Ale", "IPA", "Session IPA"],
     "pairings": ["Centennial", "Citra", "Chinook", "Comet", "Amarillo"],
@@ -656,6 +582,7 @@
     "farneseneRange": [0, 1],
     "brandID": null,
     "name": "Cascade",
+    "slug": "cascade",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -669,8 +596,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "cashmere",
     "profile": "Smooth mouthfeel with bright lemon, lime, and melon notes, a burst of tropical fruit and coconut reminiscent of Sunny D.",
     "styles": ["Hazy IPA", "American IPA", "Modern Lager", "Fruited Sour"],
     "pairings": [""],
@@ -681,6 +606,7 @@
     "humuleneRange": [20, 35],
     "brandID": null,
     "name": "Cashmere",
+    "slug": "cashmere",
     "aroma": {
       "Citrus": 3,
       "Floral": 1,
@@ -694,8 +620,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "centennial-estate-grown",
     "profile": "Bold lemon, lime zest, and grapefruit layered with a floral bouquet and subtle pine.",
     "styles": ["West Coast IPA", "Pale Ale", "Red Ale", "American Wheat"],
     "pairings": ["Citra", "Simcoe", "Cascade", "Chinook", "Columbus"],
@@ -707,6 +631,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Centennial - Estate Grown",
+    "slug": "centennial-estate-grown",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -720,8 +645,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "centennial",
     "profile": "Bold grapefruit, lemon, and orange layered with a floral bouquet, earthy pine, and a clean, assertive bitterness.",
     "styles": ["West Coast IPA", "Pale Ale", "Red Ale", "American Wheat"],
     "pairings": ["Citra", "Simcoe", "Cascade", "Chinook", "Columbus"],
@@ -733,6 +656,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Centennial",
+    "slug": "centennial",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -746,8 +670,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "chinook-estate-grown",
     "profile": "Fruit-forward notes of lime zest, ruby red grapefruit, and pineapple.",
     "styles": ["West Coast IPA", "Pale Ale", "Hoppy Lager", "American Wheat"],
     "pairings": ["Citra", "Simcoe", "Cascade", "Comet", "Amarillo", "Columbus"],
@@ -758,6 +680,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Chinook - Estate Grown",
+    "slug": "chinook-estate-grown",
     "aroma": {
       "Citrus": 4,
       "Floral": 4,
@@ -771,8 +694,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "chinook",
     "profile": "Bold grapefruit and citrus peel with resinous pine, spicy notes, and earthy herbal undertones.",
     "styles": ["West Coast IPA", "Pale Ale", "Red Ale", "American Wheat"],
     "pairings": ["Citra", "Simcoe", "Cascade", "Chinook", "Columbus"],
@@ -783,6 +704,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Chinook",
+    "slug": "chinook",
     "aroma": {
       "Citrus": 4,
       "Floral": 4,
@@ -796,8 +718,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "citra",
     "profile": "Bright lime, grapefruit, and passionfruit, layered with mango and tropical fruit for a juicy, refreshing finish.",
     "styles": ["IPA", "NEIPA", "Pale Ale", "Double IPA"],
     "pairings": ["Mosaic", "Simcoe", "Centennial", "Amarillo"],
@@ -808,7 +728,8 @@
     "humuleneRange": [7.9, 13.2],
     "farneseneRange": [null, null],
     "brandID": "HBC 394",
-    "name": "Citra",
+    "name": "Citra®",
+    "slug": "citra",
     "aroma": {
       "Citrus": 4,
       "Floral": 3,
@@ -822,8 +743,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "columbus",
     "profile": "Bright citrus notes upfront, a pleasant layer of dank resin, and earthy, spicy, herbal flavors with strong, clean bitterness.",
     "styles": ["IPA", "Double IPA", "Pale Ale", "Stout", "Porter"],
     "pairings": ["Amarillo", "Centennial", "El Dorado", "Strata", "Idaho 7"],
@@ -835,6 +754,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Columbus",
+    "slug": "columbus",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -848,8 +768,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "comet-estate-grown",
     "profile": "Bold grapefruit and bright citrus layered with tropical notes, resinous undertones, and a wild, floral edge.",
     "styles": ["West Coast IPA", "Pale Ale", "Hoppy Lager"],
     "pairings": [
@@ -867,6 +785,7 @@
     "humuleneRange": [0.5, 0.6],
     "brandID": null,
     "name": "Comet - Estate Grown",
+    "slug": "comet-estate-grown",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -880,8 +799,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "comet",
     "profile": "Bold grapefruit, lemon, and lemongrass layered with tropical, resinous undertones and a wild, earthy edge.",
     "styles": ["West Coast IPA", "NEIPA", "Pale Ale", "Lager", "Saison"],
     "pairings": ["Amarillo", "Centennial", "El Dorado", "Strata", "Idaho 7"],
@@ -892,6 +809,7 @@
     "humuleneRange": [0.5, 0.6],
     "brandID": null,
     "name": "Comet",
+    "slug": "comet",
     "aroma": {
       "Citrus": 4,
       "Floral": 3,
@@ -905,8 +823,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "crystal",
     "profile": "Floral and herbal with mild spice, citrus zest, and subtle hints of wood and earth.",
     "styles": ["Pale Ale", "Kölsch", "Pilsner"],
     "pairings": [
@@ -922,6 +838,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Crystal",
+    "slug": "crystal",
     "aroma": {
       "Citrus": 4,
       "Floral": 3,
@@ -935,8 +852,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "czech-saaz",
     "profile": "Delicate herbal and floral notes with mild spice, soft earthiness, and a hint of citrus.",
     "styles": ["Czech Pilsner", "German Pilsner", "Lager", "Kölsch"],
     "pairings": ["Sterling", "GR Tettnanger", "GR Hallertau Mittelfruh"],
@@ -948,6 +863,7 @@
     "humuleneRange": [null, null],
     "brandID": null,
     "name": "Czech Saaz",
+    "slug": "czech-saaz",
     "aroma": {
       "Citrus": 2,
       "Floral": 3,
@@ -961,8 +877,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "dolcita",
     "profile": "Dolcita brings striking, juicy layers of peach, caramelized pineapple, and ripe orange with sweet, creamy undertones—ideal for making modern IPAs and pale ales truly unforgettable.",
     "styles": ["NEIPA", "WCIPA", "Pale Ale"],
     "pairings": ["Eclipse", "Mosaic", "Krush", "Citra", "El Dorado"],
@@ -973,6 +887,7 @@
     "myrceneRange": [30, 50],
     "brandID": "HBC 1019 c.v.",
     "name": "Dolcita™",
+    "slug": "dolcita",
     "aroma": {
       "Citrus": 2,
       "Floral": 2,
@@ -986,8 +901,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "eclipse",
     "profile": "Sweet mandarin, tangerine, and citrus peel with a bright, fruit-forward aroma and subtle pine undertones.",
     "styles": ["IPA", "Double IPA", "Pale Ale", "NEIPA", "Lager"],
     "pairings": ["Citra", "Cascade", "Galaxy", "Strata", "Centennial"],
@@ -998,7 +911,8 @@
     "myrceneRange": [42, 42],
     "farneseneRange": [0.2, 0.2],
     "brandID": null,
-    "name": "Eclipse",
+    "name": "Eclipse®",
+    "slug": "eclipse",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1012,8 +926,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "el-dorado",
     "profile": "Bold pineapple, watermelon, and pear layered with tropical candy, stone fruit, bright citrus, and a smooth bitterness.",
     "styles": [
       "NEIPA",
@@ -1030,7 +942,8 @@
     "farneseneRange": [0.1, 1],
     "humuleneRange": [8, 15],
     "brandID": null,
-    "name": "El Dorado",
+    "name": "El Dorado®",
+    "slug": "el-dorado",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1044,8 +957,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "elani",
     "profile": "Sweet orange and Meyer lemon notes with light tropical fruit and a crisp, clean finish with low grassiness.",
     "styles": ["Pale Ale", "NEIPA", "Modern Lager", "Kölsch"],
     "pairings": ["Vista", "Crystal", "El Dorado", "GR Mandarina Bavaria"],
@@ -1054,7 +965,8 @@
     "totalOilRange": [1.6, 2.4],
     "myrceneRange": [54, 54],
     "brandID": "YQH-1320",
-    "name": "Elani",
+    "name": "Elani®",
+    "slug": "elani",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1068,8 +980,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "galaxy",
     "profile": "Passionfruit, peach, and citrus with tropical sweetness and subtle pine undertones.",
     "styles": ["IPA", "Double IPA", "Pale Ale", "NEIPA"],
     "pairings": ["Citra", "Mosaic", "Strata", "NZ Motueka"],
@@ -1081,6 +991,7 @@
     "farneseneRange": [2.8, 5.1],
     "brandID": null,
     "name": "Galaxy™",
+    "slug": "galaxy",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1094,8 +1005,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "hallertau-blanc",
     "profile": "Vibrant grapefruit, passionfruit, and gooseberry with floral and herbal nuances, plus subtle white wine and tropical fruit notes.",
     "styles": ["Modern Lager", "IPA", "NEIPA", "Pale Ale", "Saison"],
     "pairings": ["Mandarina Bavaria", "Hüll Melon", "Nelson Sauvin"],
@@ -1106,6 +1015,7 @@
     "humuleneRange": [null, null],
     "brandID": null,
     "name": "Hallertau Blanc",
+    "slug": "hallertau-blanc",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -1119,8 +1029,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "hallertau-mittelfruh",
     "profile": "Delicate floral and herbal notes with mild spice, earthiness, and a clean, gentle bitterness.",
     "styles": ["German Pilsner", "Lager", "Bock", "Kölsch"],
     "pairings": ["GR Perle", "GR Tettnanger", "CZ Saaz"],
@@ -1132,6 +1040,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Hallertau Mittelfrüh",
+    "slug": "hallertau-mittelfruh",
     "aroma": {
       "Citrus": 2,
       "Floral": 2,
@@ -1145,8 +1054,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "hallertau-tradition",
     "profile": "Floral and herbal aromas with mild spice, earthy undertones, and a clean, smooth finish.",
     "styles": ["German Pilsner", "Kölsch", "Lager", "Belgian Ale", "Wheat Ale"],
     "pairings": [
@@ -1165,6 +1072,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Hallertau Tradition",
+    "slug": "hallertau-tradition",
     "aroma": {
       "Citrus": 3,
       "Floral": 3,
@@ -1178,8 +1086,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "hersbrucker",
     "profile": "Delicate floral and spicy notes with mild fruitiness, earthiness, and smooth, balanced bitterness.",
     "styles": ["German Pilsner", "Lager", "Bock", "Kölsch"],
     "pairings": ["Tettnanger", "CZ Saaz", "Saphir"],
@@ -1191,6 +1097,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Hersbrucker",
+    "slug": "hersbrucker",
     "aroma": {
       "Citrus": 3,
       "Floral": 3,
@@ -1204,8 +1111,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "hull-melon",
     "profile": "Juicy melon and cantaloupe flavors with crisp citrus, lemon zest, and light herbal and floral hints.",
     "styles": ["IPA", "Pale Ale", "Session IPA", "Kölsch"],
     "pairings": ["Mandarina Bavaria", "Hallertau Blanc", "El Dorado"],
@@ -1216,6 +1121,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Hüll Melon",
+    "slug": "hull-melon",
     "aroma": {
       "Citrus": 3,
       "Floral": 3,
@@ -1229,8 +1135,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "idaho-7",
     "profile": "Bold, juicy tropical fruit, pineapple, citrus, and pine with layered notes of berry, melon, and grapefruit.",
     "styles": ["NEIPA", "West Coast IPA", "Pale Ale", "Double IPA"],
     "pairings": [""],
@@ -1241,7 +1145,8 @@
     "myrceneRange": [40, 55],
     "farneseneRange": [0.1, 1],
     "brandID": null,
-    "name": "Idaho 7",
+    "name": "Idaho 7®",
+    "slug": "idaho-7",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1255,8 +1160,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "krush",
     "profile": "Vibrant aromas of orange, peach, mango, and mixed berries layered with a resinous backbone.",
     "styles": [
       "NEIPA",
@@ -1273,6 +1176,7 @@
     "myrceneRange": [35, 55],
     "brandID": "HBC 586",
     "name": "Krush™",
+    "slug": "krush",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -1286,8 +1190,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "magnum",
     "profile": "Clean, neutral bitterness with minimal aroma and subtle herbal and spicy notes.",
     "styles": ["IPA", "Pale Ale", "Lager", "Stout", "Belgian Ale"],
     "pairings": ["Tettnanger, Hallertau Blanc, Perle"],
@@ -1298,6 +1200,7 @@
     "myrceneRange": [null, null],
     "brandID": null,
     "name": "Magnum",
+    "slug": "magnum",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1311,8 +1214,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "mandarina-bavaria",
     "profile": "Mandarin orange, lime, and citrus peel aromas with hints of tropical fruit and light floral and herbal undertones.",
     "styles": ["NEIPA", "Pale Ale", "Modern Lager", "Kölsch"],
     "pairings": ["Hüll Melon", "Hallertau Blanc", "El Dorado"],
@@ -1324,6 +1225,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Mandarina Bavaria",
+    "slug": "mandarina-bavaria",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1337,8 +1239,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "mosaic",
     "profile": "Tropical fruit, blueberry, and mango flavors with citrus and pine notes, rounded by earthy and herbal undertones.",
     "styles": [
       "NEIPA",
@@ -1354,7 +1254,8 @@
     "humuleneRange": [9, 16],
     "myrceneRange": [45, 65],
     "brandID": "HBC 369",
-    "name": "Mosaic",
+    "name": "Mosaic®",
+    "slug": "mosaic",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1368,8 +1269,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "motueka",
     "profile": "Lime and citrus zest with tropical fruit and floral aromas.",
     "styles": [
       "West Coast IPA",
@@ -1387,6 +1286,7 @@
     "farneseneRange": [10, 15],
     "brandID": null,
     "name": "Motueka™",
+    "slug": "motueka",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1400,8 +1300,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "moutere",
     "profile": "Vibrant orange, grapefruit, and lime aromas with floral and tropical hints, balanced by smooth, approachable bitterness.",
     "styles": [
       "West Coast IPA",
@@ -1419,6 +1317,7 @@
     "farneseneRange": [0.1, 0.1],
     "brandID": null,
     "name": "Moutere™",
+    "slug": "moutere",
     "aroma": {
       "Citrus": 5,
       "Floral": 0,
@@ -1432,8 +1331,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "mt.-hood",
     "profile": "Floral and herbal aromas with mild spice and citrus, finishing with smooth, clean bitterness.",
     "styles": ["Lager", "Wheat Ale", "Pale Ale", "Kölsch", "Blonde Ale"],
     "pairings": [
@@ -1452,6 +1349,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Mt. Hood",
+    "slug": "mt.-hood",
     "aroma": {
       "Citrus": 4,
       "Floral": 3,
@@ -1465,8 +1363,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "nelson-sauvin",
     "profile": "Gooseberry and white grape with tropical fruit, citrus, and subtle herbal and spicy undertones.",
     "styles": [
       "West Coast IPA",
@@ -1484,6 +1380,7 @@
     "farneseneRange": [0.1, 1],
     "brandID": null,
     "name": "Nelson Sauvin™",
+    "slug": "nelson-sauvin",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1497,8 +1394,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "nugget",
     "profile": "Bold aroma combining lemon, mandarin, and lemongrass with delicate notes of geranium, elderflower, and green apple, all rounded out by a resinous undertone.",
     "styles": [
       "West Coast IPA",
@@ -1516,6 +1411,7 @@
     "farneseneRange": [0.1, 1],
     "brandID": null,
     "name": "Nugget",
+    "slug": "nugget",
     "aroma": {
       "Citrus": 3,
       "Floral": 3,
@@ -1529,8 +1425,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "pacific-sunrise",
     "profile": "Orange, candied pineapple, and red berry aromas with citrus zest, subtle floral notes, and a soft, smooth mouthfeel.",
     "styles": ["NEIPA", "Pale Ale", "Session IPA", "Modern Lager"],
     "pairings": [""],
@@ -1542,6 +1436,7 @@
     "farneseneRange": [0.1, 1],
     "brandID": null,
     "name": "Pacific Sunrise™",
+    "slug": "pacific-sunrise",
     "aroma": {
       "Citrus": 5,
       "Floral": 1,
@@ -1555,8 +1450,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "perle",
     "profile": "Spicy and herbal notes with floral, mild mint and citrus accents, finishing with clean, balanced bitterness.",
     "styles": ["Modern Lager", "Kölsch"],
     "pairings": ["Hüll Melon", "Hallertau Blanc", "Sterling,"],
@@ -1568,6 +1461,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Perle",
+    "slug": "perle",
     "aroma": {
       "Citrus": 3,
       "Floral": 3,
@@ -1581,8 +1475,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "rakau",
     "profile": "Apricot, peach, and tropical fruit layered with pear, citrus, pine, and subtle dank, resinous undertones.",
     "styles": [
       "NEIPA",
@@ -1600,6 +1492,7 @@
     "farneseneRange": [6, 9],
     "brandID": null,
     "name": "Rakau™",
+    "slug": "rakau",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1613,8 +1506,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "riwaka",
     "profile": "Bright grapefruit and lime aromas layered with lemon zest, subtle tropical fruit, and light resinous undertones.",
     "styles": [
       "NEIPA",
@@ -1632,6 +1523,7 @@
     "farneseneRange": [0.5, 1],
     "brandID": null,
     "name": "Riwaka™",
+    "slug": "riwaka",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1645,8 +1537,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "saphir",
     "profile": "Bright tangerine, orange zest, and citrus peel layered with floral, herbal notes and a touch of light spice and noble elegance.",
     "styles": ["Pilsner", "Kölsch", "Lager", "Belgian Ale", "Wheat Ale"],
     "pairings": [""],
@@ -1658,6 +1548,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Saphir",
+    "slug": "saphir",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1671,8 +1562,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "simcoe",
     "profile": "Bright citrus, apricot, and berry flavors layered with pine, earthiness, and dank, resinous undertones.",
     "styles": ["IPA", "Double IPA", "NEIPA", "Pale Ale"],
     "pairings": [
@@ -1691,7 +1580,8 @@
     "myrceneRange": [40, 60],
     "farneseneRange": [0.1, 1],
     "brandID": "YCR 14",
-    "name": "Simcoe",
+    "name": "Simcoe®",
+    "slug": "simcoe",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -1705,8 +1595,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "spalt-select",
     "profile": "Floral and herbal notes with mild spice and a clean, smooth bitterness.",
     "styles": ["German Pilsner", "Kölsch", "Lager", "Belgian Ale", "Wheat Ale"],
     "pairings": ["Tettnanger", "CZ Saaz", "Saphir", "Sterling", "Mt. Hood"],
@@ -1718,6 +1606,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Spalt Select",
+    "slug": "spalt-select",
     "aroma": {
       "Citrus": 3,
       "Floral": 3,
@@ -1731,8 +1620,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "sterling",
     "profile": "Spice and black pepper notes with subtle citrus and floral accents.",
     "styles": ["Lager", "Blonde Ale", "Pale Ale"],
     "pairings": ["Mt. Hood", "Hallertau Mittelfruh", "Tettnanger", "US Saaz"],
@@ -1744,6 +1631,7 @@
     "farneseneRange": [15, 19],
     "brandID": null,
     "name": "Sterling",
+    "slug": "sterling",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -1757,8 +1645,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "strata-an-indie-hops-variety",
     "profile": "Juicy passionfruit, strawberry, and rock concert cannabis with herbal, grassy, and dank undertones.",
     "styles": ["IPA", "NEIPA", "Double IPA", "Pale Ale", "Lager"],
     "pairings": [
@@ -1776,7 +1662,8 @@
     "myrceneRange": [52, 65],
     "farneseneRange": [0, 1],
     "brandID": null,
-    "name": "Strata, an Indie Hops variety",
+    "name": "Strata®, an Indie Hops variety",
+    "slug": "strata-an-indie-hops-variety",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1790,8 +1677,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "tettnanger",
     "profile": "Floral and herbal aromas with mild spice, earthy undertones, and a clean, smooth finish.",
     "styles": ["German Pilsner", "Kölsch", "Lager", "Belgian Ale", "Wheat Ale"],
     "pairings": [""],
@@ -1803,6 +1688,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Tettnanger",
+    "slug": "tettnanger",
     "aroma": {
       "Citrus": 2,
       "Floral": 2,
@@ -1816,8 +1702,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "thora-estate-grown",
     "profile": "Intense tropical and citrus aromatics that strike a balance between bright fruit and deep resin. Expect vibrant passionfruit, guava, grapefruit, and stone fruit, layered with dank, resinous undertones.",
     "styles": ["NEIPA", "West Coast IPA", "American Pale Ale", "IPL"],
     "pairings": [
@@ -1834,6 +1718,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Thora - Estate Grown",
+    "slug": "thora-estate-grown",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1847,8 +1732,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "thora",
     "profile": "Intense tropical and citrus aromatics that strike a balance between bright fruit and deep resin. Expect vibrant passionfruit, guava, grapefruit, and stone fruit, layered with dank, resinous undertones.",
     "styles": ["NEIPA", "West Coast IPA", "American Pale Ale", "IPL"],
     "pairings": [
@@ -1865,6 +1748,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Thora",
+    "slug": "thora",
     "aroma": {
       "Citrus": 4,
       "Floral": 1,
@@ -1878,8 +1762,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "triumph",
     "profile": "Playful, bright fruity notes of bubblegum and peach",
     "styles": ["Lager", "Session IPA", "Blonde Ale"],
     "pairings": ["Sterling", "Mt. Hood", "Hallertau Mittelfruh", "Tettnanger"],
@@ -1891,6 +1773,7 @@
     "farneseneRange": [0.1, 1],
     "brandID": null,
     "name": "Triumph",
+    "slug": "triumph",
     "aroma": {
       "Citrus": 3,
       "Floral": 3,
@@ -1904,8 +1787,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "turkeys-pick",
     "profile": "Ruby red grapefruit, mandarin, and pineapple, layered with passionfruit, mango, and a subtle herbal-citrus zest finish.",
     "styles": [
       "NEIPA",
@@ -1922,6 +1803,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Turkey's Pick",
+    "slug": "turkeys-pick",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1935,8 +1817,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "us-saaz",
     "profile": "Soft floral and herbal notes with earthy, subtle spice.",
     "styles": ["Lager", "Pilsner", "Kölsch"],
     "pairings": ["Sterling", "Mt. Hood", "Hallertau Mittelfruh", "Tettnanger"],
@@ -1948,6 +1828,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "US Saaz",
+    "slug": "us-saaz",
     "aroma": {
       "Citrus": 1,
       "Floral": 1,
@@ -1961,8 +1842,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "vista",
     "profile": "Honeydew, pear, and tropical fruit aromas layered with citrus and green tea notes.",
     "styles": ["Lager", "Session IPA", "Pale Ale", "NEIPA"],
     "pairings": [
@@ -1981,6 +1860,7 @@
     "farneseneRange": [0.1, 1],
     "brandID": null,
     "name": "Vista",
+    "slug": "vista",
     "aroma": {
       "Citrus": 4,
       "Floral": 2,
@@ -1994,8 +1874,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "vera",
     "profile": "Ripe mango and peach, juicy pineapple, bright tangerine and lemon-lime, with just enough floral lift and soft candy sweetness to give it a playful, modern edge.",
     "styles": ["IPA", "NEIPA", "Pale Ale", "Modern Lager"],
     "pairings": [
@@ -2013,6 +1891,7 @@
     "farneseneRange": [null, null],
     "brandID": null,
     "name": "Vera™",
+    "slug": "vera",
     "aroma": {
       "Citrus": 0,
       "Floral": 0,
@@ -2026,8 +1905,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "wai-iti",
     "profile": "Grapefruit and passionfruit aromas with tropical citrus, gooseberry, and herbal, resinous undertones.",
     "styles": ["West Coast IPA", "Pale Ale", "Lager", "Session IPA"],
     "pairings": [""],
@@ -2039,6 +1916,7 @@
     "farneseneRange": [12, 15],
     "brandID": null,
     "name": "Wai-iti™",
+    "slug": "wai-iti",
     "aroma": {
       "Citrus": 3,
       "Floral": 3,
@@ -2052,8 +1930,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "waimea",
     "profile": "Intense passionfruit, pineapple, and citrus layered with pine and resin.",
     "styles": ["IPA", "Double IPA", "NEIPA"],
     "pairings": [""],
@@ -2065,6 +1941,7 @@
     "farneseneRange": [7, 11],
     "brandID": null,
     "name": "Waimea™",
+    "slug": "waimea",
     "aroma": {
       "Citrus": 5,
       "Floral": 1,
@@ -2078,8 +1955,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "willamette",
     "profile": "Floral and herbal aromas with earthy, mild spice and wood notes, delivering a smooth, classic hop character.",
     "styles": ["English-style Ales", "Porter", "Stout", "Lager"],
     "pairings": ["Tettnanger", "Hallertau Mittelfruh", "Cascade", "Fuggle"],
@@ -2091,6 +1966,7 @@
     "farneseneRange": [6, 10],
     "brandID": null,
     "name": "Willamette",
+    "slug": "willamette",
     "aroma": {
       "Citrus": 2,
       "Floral": 1,
@@ -2104,8 +1980,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "zappa",
     "profile": "Passionfruit, mango, and citrus layered over mint, spice, wildflower, and dank, resinous earthiness.",
     "styles": ["NEIPA", "Saison", "Sour or Wild Ales", "Experimental beers"],
     "pairings": [
@@ -2123,7 +1997,8 @@
     "myrceneRange": [64, 64],
     "farneseneRange": [0, 0],
     "brandID": null,
-    "name": "Zappa",
+    "name": "Zappa®",
+    "slug": "zappa",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
@@ -2137,8 +2012,6 @@
     }
   },
   {
-    "type": "HopIngredient",
-    "slug": "vic-secret",
     "profile": "Bold pineapple, passionfruit, and tropical fruit character with supporting notes of pine, citrus, and herbs, and reveals a subtle earthiness when used early in the boil.",
     "styles": ["WCIPA", "NEIPA", "Pale Ale", "Stout", "Porter"],
     "pairings": [
@@ -2157,6 +2030,7 @@
     "myrceneRange": [31, 47],
     "brandID": null,
     "name": "Vic Secret™",
+    "slug": "vic-secret",
     "aroma": {
       "Citrus": 3,
       "Floral": 2,
