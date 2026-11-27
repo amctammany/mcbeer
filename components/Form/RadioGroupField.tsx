@@ -26,7 +26,7 @@ import {
 } from "../ui/field";
 import { Input, InputProps } from "./Input";
 import { RevisionContext } from "@/contexts/RevisionContext";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group1";
+import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
 
 export type RadioGroupItemProps = {

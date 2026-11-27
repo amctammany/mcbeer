@@ -90,7 +90,6 @@ export function Form<T extends FieldValues>({
     }));
   }, [src]);
 
-  console.log(state.data);
   const form = useForm({
     // reValidateMode: "onBlur",
     // mode: "onTouched",

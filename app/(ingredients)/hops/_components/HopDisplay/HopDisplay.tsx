@@ -10,8 +10,9 @@ import { HopSensoryPanel } from "../HopSensoryPanel/HopSensoryPanel";
 export type HopDisplayProps = {
   src: AdjustedHopType;
   prefs?: UserPreferencesType;
+  userId?: string;
 };
-export function HopDisplay({ src, prefs }: HopDisplayProps) {
+export function HopDisplay({ src, userId, prefs }: HopDisplayProps) {
   console.log(src.hopSensoryPanels);
   return (
     <div className="mx-auto grid lg:grid-cols-2 gap-1 max-w-4xl ">
@@ -22,7 +23,7 @@ export function HopDisplay({ src, prefs }: HopDisplayProps) {
         <HopPropertiesTab src={src} />
       </Suspense>
       <Suspense fallback={<div>Loading...</div>}>
-        <HopSensoryPanel src={src} />
+        <HopSensoryPanel src={src} userId={userId} />
       </Suspense>
     </div>
   );

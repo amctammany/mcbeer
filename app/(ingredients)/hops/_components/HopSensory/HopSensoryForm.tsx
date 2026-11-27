@@ -16,6 +16,7 @@ import {
   HopSensoryPanelType,
   HopType,
 } from "@/types/Ingredient";
+import { kAPIErrorHeaderSymbol } from "better-auth";
 import { useFormContext } from "react-hook-form";
 
 export type HopSensoryFormContainerProps<S = unknown> = {
@@ -30,6 +31,53 @@ export function HopSensoryFormContainer({
   // preferences,
   children,
 }: HopSensoryFormContainerProps) {
+  const {
+    id,
+    citrus,
+    floral,
+    melon,
+    earthy,
+    fruity,
+    menthol,
+    sweetAromatic,
+    vegetal,
+    grassy,
+    driedFruit,
+    herbal,
+    berry,
+    stoneFruit,
+    spicy,
+    tropical,
+    woody,
+    pomme,
+    onionGarlic,
+    dank,
+  } = src;
+  const adj = Object.entries({
+    // id,
+    citrus,
+    floral,
+    melon,
+    earthy,
+    fruity,
+    menthol,
+    sweetAromatic,
+    vegetal,
+    grassy,
+    driedFruit,
+    herbal,
+    berry,
+    stoneFruit,
+    spicy,
+    tropical,
+    woody,
+    pomme,
+    onionGarlic,
+    dank,
+  }).reduce<Record<string, number>>((acc, [k, v]) => {
+    acc[k] = (v ?? 0) * 10;
+    return acc;
+  }, {});
   // console.log("hopSensFormCont", { src });
   // const [state, formAction] = useActionState<any, FormData>(action, null);
   // const form = useForm({
@@ -42,10 +90,11 @@ export function HopSensoryFormContainer({
   // );
   // const [state, formAction] = useActionState<any, FormData>(action, null);
   // console.log(action, src);
+  console.log({ src, adj });
   return (
     <Form
       action={action}
-      src={src}
+      src={adj}
       // formProps={{ defaultValues: src, errors: state?.errors }}
     >
       {children}

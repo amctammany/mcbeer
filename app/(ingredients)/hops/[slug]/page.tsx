@@ -6,12 +6,15 @@ import { getPreferences } from "@/app/admin/queries";
 import { notFound } from "next/navigation";
 import { HopMask } from "@/lib/Converter/Masks";
 import HopDisplayToolbar from "../_components/HopDisplay/HopDisplayToolbar";
+import { cachedAuth } from "@/lib/verifySession";
 
 export type HopDisplayPageProps = {
   params: Promise<{ slug: string }>;
 };
 export default async function HopDisplayPage({ params }: HopDisplayPageProps) {
   const { slug } = await params;
+  // const session = await cach
+  const session = await cachedAuth();
   const prefs = await getPreferences();
   const hop = await getHop(slug);
   // const prefs = await getPreferences();
@@ -27,7 +30,7 @@ export default async function HopDisplayPage({ params }: HopDisplayPageProps) {
   return (
     <div>
       <HopDisplayToolbar hop={adjusted} />
-      <HopDisplay src={adjusted} />
+      <HopDisplay src={adjusted} userId={session?.user.id} />
     </div>
   );
 }

@@ -15,7 +15,7 @@ import { Radar, RadarChart, PolarAngleAxis, PolarGrid, Legend } from "recharts";
 const chartConfig = {
   user: {
     label: "User",
-    color: "hsl(var(--chart-1))",
+    color: "var(--chart-3)",
   },
 
   crosby: {
@@ -48,7 +48,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
       crosby: (crosby ?? 0) * 10,
       yakimachief: (yakimachief ?? 0) * 10,
       avg: (avg ?? 0) * 10,
-      user,
+      user: (user ?? 0) * 10,
       expert,
     }),
   );
@@ -156,7 +156,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
           className={showUser ? "" : "hidden"}
           name="User"
           dataKey="user"
-          fill="var(--color-user)"
+          fill="green"
           fillOpacity={0.7}
         />
         <Radar
