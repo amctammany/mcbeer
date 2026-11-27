@@ -26,7 +26,7 @@ import {
 } from "../ui/field";
 import { Input, InputProps } from "./Input";
 import { RevisionContext } from "@/contexts/RevisionContext";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { RadioGroup, RadioGroupItem } from "../ui/radio-group1";
 import { Label } from "../ui/label";
 
 export type RadioGroupItemProps = {
@@ -57,6 +57,18 @@ export type RadioGroupFieldProps<T extends FieldValues> = {
   value?: any;
   ref?: any;
 };
+export function makeRadioRange(max: number, offset = 0) {
+  const a = Array.from({ length: max }, (_, index) => index + offset);
+  return makeRadioOptions(
+    a.reduce(
+      (acc, n) => {
+        acc[n] = n;
+        return acc;
+      },
+      {} as Record<number, number>,
+    ),
+  );
+}
 export function makeRadioOptions(enumObj: any): RadioGroupItemProps[] {
   return Object.keys(enumObj).map((key) => ({
     id: enumObj[key],
@@ -68,6 +80,7 @@ export function RadioGroupField<T extends FieldValues>({
   name,
   className,
   description,
+  defaultValue,
   label,
   placeholder,
   orientation = "horizontal",
@@ -76,17 +89,20 @@ export function RadioGroupField<T extends FieldValues>({
 }: RadioGroupFieldProps<T>) {
   const { register, getFieldState, control } = useFormContext<T>();
   const revisionContext = useContext(RevisionContext);
-  const onValueChange = (cb: (newValue: any) => void) => (newValue: any) => {
-    revisionContext?.update({
-      type: "SET",
-      payload: {
-        name,
-        prev: value,
-        value: newValue,
-      },
-    });
-    cb(newValue);
-  };
+  const onValueChange =
+    (cb: (newValue: any) => void) => (newValue: any, event: any) => {
+      console.log(cb, event);
+      event.event.target.blur();
+      revisionContext?.update({
+        type: "SET",
+        payload: {
+          name,
+          prev: value,
+          value: newValue,
+        },
+      });
+      cb(newValue);
+    };
   const id = `${name}-radiogroup`;
   return (
     <Controller
@@ -106,8 +122,10 @@ export function RadioGroupField<T extends FieldValues>({
             <div>
               <RadioGroup
                 name={field.name}
-                value={field.value}
+                defaultValue={defaultValue ?? options?.[0].id}
+                value={field.value ?? defaultValue ?? options?.[0].id}
                 onValueChange={onValueChange(field.onChange)}
+                aria-invalid={fieldState.invalid}
                 className={clsx(
                   "grid-flow-col justify-items-stretch",
                   "gap-0 *:not-last:border-r-4 border-black rounded-lg border-2",
@@ -115,19 +133,21 @@ export function RadioGroupField<T extends FieldValues>({
                 )}
               >
                 {(options ?? []).map((opt) => (
-                  <label
-                    key={opt.id}
-                    htmlFor={`${id}-${opt.id}`}
-                    className="px-4 py-2 cursor-pointer text-center has-checked:bg-blue-500 has-checked:text-white"
-                  >
+                  <div key={opt.id} className="flex group/radio-group-itm">
                     <RadioGroupItem
+                      inert
                       value={opt.id}
                       id={`${id}-${opt.id}`}
-                      aria-invalid={fieldState.invalid}
-                      className="hidden peer"
+                      className="hidden "
                     />
-                    {opt.title}
-                  </label>
+
+                    <label
+                      htmlFor={`${id}-${opt.id}`}
+                      className="px-4 py-2 cursor-pointer text-center peer-checked:bg-blue-500 group-has-checked/radio-group-itm:bg-blue-500 group-has-checked/radio-group-itm:text-white"
+                    >
+                      {opt.title}
+                    </label>
+                  </div>
                 ))}
               </RadioGroup>
             </div>

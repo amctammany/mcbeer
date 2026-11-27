@@ -50,6 +50,7 @@ export const getHop = async (slug: string) => {
           tropical: true,
           woody: true,
           id: true,
+          userId: true,
         },
       },
       substitutes: {
@@ -99,7 +100,7 @@ export const getHopSensoryPanels = async ({
   userId: string;
   slug: string;
 }) => {
-  console.log({ userId, slug });
+  // console.log({ userId, slug });
   const res = await prisma.hopSensoryPanel.findMany({
     where: {
       userId,
@@ -122,7 +123,9 @@ export const getHopSensoryPanels = async ({
         slug,
       },
     });
-    return [{ userId, hopSlug: slug, hop }] as HopSensoryPanelType[];
+    return [
+      { source: "user", userId, hopSlug: slug, hop },
+    ] as HopSensoryPanelType[];
   }
   return res as HopSensoryPanelType[];
 };

@@ -130,9 +130,54 @@ export async function createHopSensoryPanel(prev: any, formData: FormData) {
   if (!v.success) {
     return Promise.resolve(v);
   }
-  const data = reduceUnits(v.data);
+  const {
+    id,
+    citrus,
+    floral,
+    melon,
+    earthy,
+    fruity,
+    menthol,
+    sweetAromatic,
+    vegetal,
+    grassy,
+    driedFruit,
+    herbal,
+    berry,
+    stoneFruit,
+    spicy,
+    tropical,
+    woody,
+    pomme,
+    onionGarlic,
+    dank,
+    ...data
+  } = reduceUnits(v.data);
+  const reduced = Object.fromEntries(
+    Object.entries({
+      citrus,
+      floral,
+      melon,
+      earthy,
+      fruity,
+      menthol,
+      sweetAromatic,
+      vegetal,
+      grassy,
+      driedFruit,
+      herbal,
+      berry,
+      stoneFruit,
+      spicy,
+      tropical,
+      woody,
+      pomme,
+      onionGarlic,
+      dank,
+    }).map(([k, v]) => [k, v / 10]),
+  );
   const res = await prisma.hopSensoryPanel.create({
-    data,
+    data: { ...data, ...reduced },
     include: {
       hop: { select: { id: true, name: true, slug: true } },
     },
@@ -151,10 +196,55 @@ export async function updateHopSensoryPanel(prev: any, formData: FormData) {
   if (!v.success) {
     return Promise.resolve(v);
   }
-  const { id, ...data } = reduceUnits(v.data);
+  const {
+    id,
+    citrus,
+    floral,
+    melon,
+    earthy,
+    fruity,
+    menthol,
+    sweetAromatic,
+    vegetal,
+    grassy,
+    driedFruit,
+    herbal,
+    berry,
+    stoneFruit,
+    spicy,
+    tropical,
+    woody,
+    pomme,
+    onionGarlic,
+    dank,
+    ...data
+  } = reduceUnits(v.data);
+  const reduced = Object.fromEntries(
+    Object.entries({
+      citrus,
+      floral,
+      melon,
+      earthy,
+      fruity,
+      menthol,
+      sweetAromatic,
+      vegetal,
+      grassy,
+      driedFruit,
+      herbal,
+      berry,
+      stoneFruit,
+      spicy,
+      tropical,
+      woody,
+      pomme,
+      onionGarlic,
+      dank,
+    }).map(([k, v]) => [k, v / 10]),
+  );
   const res = await prisma.hopSensoryPanel.update({
     where: { id },
-    data,
+    data: { ...data, ...reduced },
     include: {
       hop: { select: { id: true, name: true, slug: true } },
     },

@@ -7,7 +7,12 @@ import {
   WaterProfileType,
 } from "@/types/Profile";
 import { UnitMaskType } from "./adjustUnits";
-import { FermentableType, HopType, YeastType } from "@/types/Ingredient";
+import {
+  FermentableType,
+  HopSensoryInputType,
+  HopType,
+  YeastType,
+} from "@/types/Ingredient";
 import { FieldPath, FieldValues, Path } from "react-hook-form";
 import {
   BaseFermentableIngredientType,
@@ -131,6 +136,8 @@ export const FermentableMask: UnitMaskType<Partial<FermentableType>> = {
   color: "color",
 };
 
+export const HopSensoryPanelMask: UnitMaskType<Partial<HopSensoryInputType>> =
+  {};
 export const HopMask: UnitMaskType<Partial<HopType>> = {
   alpha: ["percent", "percent"],
   beta: ["percent", "percent"],

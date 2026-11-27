@@ -12,7 +12,7 @@ export type HopDisplayProps = {
   prefs?: UserPreferencesType;
 };
 export function HopDisplay({ src, prefs }: HopDisplayProps) {
-  console.log(src);
+  console.log(src.hopSensoryPanels);
   return (
     <div className="mx-auto grid lg:grid-cols-2 gap-1 max-w-4xl ">
       <Suspense fallback={<div>Loading...</div>}>

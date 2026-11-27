@@ -70,6 +70,7 @@ export function Form<T extends FieldValues>({
     data: adjusted,
     // errors: [],
   });
+
   const [state, setState] = React.useState(_state);
   useEffect(() => {
     // console.log("state changed", _state);
@@ -89,6 +90,7 @@ export function Form<T extends FieldValues>({
     }));
   }, [src]);
 
+  console.log(state.data);
   const form = useForm({
     // reValidateMode: "onBlur",
     // mode: "onTouched",

@@ -40,6 +40,7 @@ export const fermentableSchema = zfd.formData({
 });
 export const hopSensoryPanelSchema = zfd.formData({
   id: zfd.text(z.string().optional()),
+  source: zfd.text(z.string().optional()),
   userId: zfd.text(z.string()),
   hopSlug: zfd.text(z.string()),
   citrus: zfd.numeric(z.number().min(0).max(10).default(0)),
