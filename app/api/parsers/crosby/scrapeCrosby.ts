@@ -12,10 +12,11 @@ const parseNameString = (nameString: string) => {
   const regex = new RegExp(`\\b(${brandWords.join("|")})\\b`, "i");
   const brandIndex = nameString.search(regex);
   const brandID = brandIndex >= 0 ? nameString.slice(brandIndex) : null;
-  const name = (
-    brandIndex >= 0 ? nameString.slice(0, brandIndex).trim() : nameString
-  ).replace("®", "");
-  return { brandID, name };
+  const name =
+    brandIndex >= 0 ? nameString.slice(0, brandIndex).trim() : nameString; //.replace("®", "");
+  const slug = slugify(name);
+
+  return { brandID, name, slug };
 };
 const fieldNames: Record<
   string,
@@ -88,8 +89,7 @@ const fetchHopData = async (path: string) =>
         {},
       );
       const hopData: Record<string, unknown> = {
-        type: "HopIngredient",
-        slug: slugify(r.name),
+        // type: "HopIngredient",
         ...Object.fromEntries(values.entries()),
         ...r,
         aroma,

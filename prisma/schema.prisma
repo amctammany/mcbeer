@@ -97,6 +97,7 @@ model User {
   breweries            BreweryUser[]
   defaultBrewery       Brewery?              @relation(fields: [defaultBreweryId], references: [id])
   batches              Batch[]
+  hopSensoryPanels     HopSensoryPanel[]
 
   @@map("user")
 }
@@ -350,6 +351,75 @@ model Hop {
   // hopSubstitution  HopSubstitution[]  @relation("substituteFor")
   // hopSubstitutions  HopSubstitution[]
   // hopSubstitutions  HopSubstitution[]
+  hopSensoryPanels  HopSensoryPanel[]
+}
+
+model HopSensoryPanel {
+  id          String                @id @default(cuid())
+  hopId       String
+  source      String?
+  userId      String?
+  citrus      Float?                @default(0)
+  floral      Float?                @default(0)
+  fruity      Float?                @default(0)
+  sweet       Float?                @default(0)
+  spicy       Float?                @default(0)
+  menthol     Float?                @default(0)
+  herbal      Float?                @default(0)
+  vegetal     Float?                @default(0)
+  earthy      Float?                @default(0)
+  grassy      Float?                @default(0)
+  woody       Float?                @default(0)
+  berry       Float?                @default(0)
+  pomme       Float?                @default(0)
+  melon       Float?                @default(0)
+  stoneFruit  Float?                @default(0)
+  tropical    Float?                @default(0)
+  onionGarlic Float?                @default(0)
+  driedFruit  Float?                @default(0)
+  dank        Float?                @default(0)
+  offFlavors  Float?                @default(0)
+  year        Int?
+  producer    String?
+  batchInfo   String?
+  lotNumber   String?
+  notes       String?
+  hop         Hop                   @relation(fields: [hopId], references: [id])
+  user        User?                 @relation(fields: [userId], references: [id])
+  aromas      CharacteristicAroma[]
+  // characteristicAroma   CharacteristicAroma? @relation(fields: [characteristicAromaId], references: [id])
+  // characteristicAromaId String?
+}
+
+enum AromaGroups {
+  DriedFruit
+  Berry
+  StoneFruit
+  Pomme
+  Melon
+  Tropical
+  Citrus
+  Floral
+  Herbal
+  Vegetal
+  Grassy
+  Earthy
+  Woody
+  Spicy
+  SweetAromatic
+  OnionGarlic
+  Dank
+  OffFlavors
+  Other
+}
+
+model CharacteristicAroma {
+  id            String            @id @unique @default(cuid())
+  name          String
+  group         AromaGroups
+  sensoryPanels HopSensoryPanel[]
+
+  @@unique([name, group])
 }
 
 // model HopSubstitution {

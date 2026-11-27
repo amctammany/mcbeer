@@ -1,9 +1,15 @@
 import { prisma } from "../lib/prisma";
+import crosby from "../data/crosby.json";
+import yakima from "../data/yakima.json";
 import styles from "../data/styles.json";
 import hops from "../data/hops.json";
 import yeasts from "../data/yeasts.json";
 import grains from "../data/grains.json";
 import {
+  AromaGroups,
+  CharacteristicAroma,
+  Hop,
+  HopSensoryPanel,
   HopUsage,
   StyleCategory,
   YeastFlocculation,
@@ -12,8 +18,529 @@ import {
 } from "../generated/prisma/client";
 import slugify from "@/lib/slugify";
 import { toPercent } from "@/lib/utils";
+import { HopType } from "@/types/Ingredient";
+const flavorNames: Record<string, string> = {
+  sweetAromatic: "sweet",
+  stoneFruit: "stoneFruit",
+  "Sweet Aromatic": "sweet",
+  "Stone Fruit": "stoneFruit",
+  // Sweet: "sweetAromatic",
+  Fruity: "stoneFruit",
+};
+async function yakimaSeed() {
+  await prisma.characteristicAroma.deleteMany({});
+  await prisma.hopSensoryPanel.deleteMany({ where: { source: "yakimachief" } });
+  const o: Record<AromaGroups, string[]> = {
+    DriedFruit: ["Date", "Dried Apricot", "Dried Fig", "Raisin"],
+    Berry: ["Black Currant", "Blueberry", "Grape", "Raspberry", "Strawberry"],
+    StoneFruit: ["Apricot", "Cherry", "Peach", "Plum"],
+    Pomme: ["Apple", "Pear"],
+    Melon: ["Canteloupe", "Cucumber", "Honeydew", "Watermelon"],
+    Tropical: [
+      "Banana",
+      "Coconut",
+      "Guava",
+      "Lychee",
+      "Mango",
+      "Passion Fruit",
+      "Pineapple",
+    ],
+    Citrus: ["Grapefruit", "Lemon", "Lemongrass", "Lime", "Orange"],
+    Floral: ["Cherry Blossom", "Geranium", "Jasmine", "Rose", "Soapy"],
+    Herbal: ["Black Tea", "Dill", "Green Tea", "Mint", "Rosemary", "Thyme"],
+    Vegetal: ["Cabbage", "Celery", "Green Pepper", "Tomato Plant"],
+    Grassy: ["Green Grass", "Hay"],
+    Earthy: ["Barnyard", "Compost", "Geosmin", "Leather", "Mushroom", "Soil"],
+    Woody: ["Cedar", "Pine", "Resinous", "Sawdust", "Tea Tree", "Tobacco"],
+    Spicy: ["Anise", "Black Pepper", "Cinnamon", "Clove", "Ginger"],
+    SweetAromatic: [
+      "Bubblegum",
+      "Caramel",
+      "Chocolate",
+      "Creamy",
+      "Honey",
+      "Vanilla",
+    ],
+    OnionGarlic: ["Garlic", "Green Onion", "Onion"],
+    Dank: ["Cannabis"],
+    OffFlavors: [
+      "Burnt Rubber",
+      "Cardboard",
+      "Catty",
+      "Cheesy",
+      "Musty",
+      "Plastic/Waxy",
+      "Smoky",
+      "Sulfur",
+      "Sweaty",
+    ],
+    Other: [],
+  };
+  const characteristicAromas: Omit<CharacteristicAroma, "id">[] = Object.keys(o)
+    .map((group) =>
+      o[group as AromaGroups].map((name) => ({
+        name: name.toLowerCase(),
+        group: group as AromaGroups,
+      })),
+    )
+    .reduce((acc, arr) => {
+      return acc.concat(arr);
+    }, []);
+  await prisma.characteristicAroma.createMany({
+    data: characteristicAromas,
+  });
+  return await Promise.allSettled(
+    yakima.map(async ({ flavorMap, aromas, name, slug, ...data }) => {
+      const flavMap = Object.entries(flavorMap).reduce(
+        (acc, [k, v]) => {
+          const key = flavorNames[k] ?? k.toLowerCase();
+          acc[
+            key as keyof Omit<
+              HopSensoryPanel,
+              | "id"
+              | "notes"
+              | "producer"
+              | "batchInfo"
+              | "hopId"
+              | "lotNumber"
+              | "year"
+              | "userId"
+            >
+          ] = v;
+          return acc;
+        },
+        {} as Record<
+          keyof Omit<
+            HopSensoryPanel,
+            | "id"
+            | "notes"
+            | "producer"
+            | "batchInfo"
+            | "hopId"
+            | "lotNumber"
+            | "year"
+            | "userId"
+          >,
+          number
+        >,
+      );
+      const charAromas = await Promise.all(
+        aromas.split(", ").map(async (a) => {
+          const name = flavorNames[a] ?? a.toLowerCase();
+          const ar = await prisma.characteristicAroma.findFirst({
+            where: {
+              name,
+            },
+          });
+          // console.log({ name, a, ar });
+          const res = await prisma.characteristicAroma.upsert({
+            where: ar
+              ? { id: ar?.id }
+              : { name_group: { name, group: "Other" } },
+            update: {},
+            create: {
+              group: "Other",
+              name,
+            },
+          });
+          return res;
+        }),
+      );
+      const {
+        alpha,
+        beta,
+        caryophyllene,
+        cohumulone,
+        farnesene,
+        humulene,
+        myrcene,
 
+        alphaLow,
+        alphaHigh,
+        betaLow,
+        betaHigh,
+        cohumuloneLow,
+        cohumuloneHigh,
+        caryophylleneLow,
+        caryophylleneHigh,
+        farneseneLow,
+        farneseneHigh,
+        humuleneLow,
+        humuleneHigh,
+        myrceneLow,
+        myrceneHigh,
+        totalOilLow,
+        totalOilHigh,
+      } = data;
+      const hop = {
+        ...toPercent({
+          // ...data,
+          alpha,
+          beta,
+          caryophyllene,
+          cohumulone,
+          farnesene,
+          humulene,
+          myrcene,
+
+          alphaLow,
+          alphaHigh,
+          betaLow,
+          betaHigh,
+          cohumuloneLow,
+          cohumuloneHigh,
+          caryophylleneLow,
+          caryophylleneHigh,
+          farneseneLow,
+          farneseneHigh,
+          humuleneLow,
+          humuleneHigh,
+          myrceneLow,
+          myrceneHigh,
+        }),
+        totalOilLow,
+        totalOilHigh,
+      } as any;
+      const existingHop = (await prisma.hop.findUnique({
+        where: { slug },
+      })) as HopType;
+      const res =
+        existingHop !== null
+          ? await prisma.hop.update({
+              where: {
+                slug,
+              },
+              include: { hopSensoryPanels: true },
+              data: {
+                ...data,
+                ...hop,
+                ...{
+                  alphaLow:
+                    existingHop.alphaLow! > hop.alphaLow!
+                      ? hop.alphaLow
+                      : existingHop.alphaLow,
+                  alphaHigh:
+                    existingHop.alphaHigh! < hop.alphaHigh!
+                      ? hop.alphaHigh
+                      : existingHop.alphaHigh,
+                  betaLow:
+                    existingHop.betaLow! > hop.betaLow!
+                      ? hop.betaLow
+                      : existingHop.betaLow,
+                  betaHigh:
+                    existingHop.betaHigh! < hop.betaHigh!
+                      ? hop.betaHigh
+                      : existingHop.betaHigh,
+                  caryophylleneLow:
+                    existingHop.caryophylleneLow! > hop.caryophylleneLow!
+                      ? hop.caryophylleneLow
+                      : existingHop.caryophylleneLow,
+                  caryophylleneHigh:
+                    existingHop.caryophylleneHigh! < hop.caryophylleneHigh!
+                      ? hop.caryophylleneHigh
+                      : existingHop.caryophylleneHigh,
+                  cohumuloneLow:
+                    existingHop.cohumuloneLow! > hop.cohumuloneLow!
+                      ? hop.cohumuloneLow
+                      : existingHop.cohumuloneLow,
+                  cohumuloneHigh:
+                    existingHop.cohumuloneHigh! < hop.cohumuloneHigh!
+                      ? hop.cohumuloneHigh
+                      : existingHop.cohumuloneHigh,
+                  farneseneLow:
+                    existingHop.farneseneLow! > hop.farneseneLow!
+                      ? hop.farneseneLow
+                      : existingHop.farneseneLow,
+                  farneseneHigh:
+                    existingHop.farneseneHigh! < hop.farneseneHigh!
+                      ? hop.farneseneHigh
+                      : existingHop.farneseneHigh,
+                  humuleneLow:
+                    existingHop.humuleneLow! > hop.humuleneLow!
+                      ? hop.humuleneLow
+                      : existingHop.humuleneLow,
+                  humuleneHigh:
+                    existingHop.humuleneHigh! < hop.humuleneHigh!
+                      ? hop.humuleneHigh
+                      : existingHop.humuleneHigh,
+                  myrceneLow:
+                    existingHop.myrceneLow! > hop.myrceneLow!
+                      ? hop.myrceneLow
+                      : existingHop.myrceneLow,
+                  myrceneHigh:
+                    existingHop.myrceneHigh! < hop.myrceneHigh!
+                      ? hop.myrceneHigh
+                      : existingHop.myrceneHigh,
+                  totalOilLow:
+                    existingHop.totalOilLow! > hop.totalOilLow!
+                      ? hop.totalOilLow
+                      : existingHop.totalOilLow,
+                  totalOilHigh:
+                    existingHop.totalOilHigh! < hop.totalOilHigh!
+                      ? hop.totalOilHigh
+                      : existingHop.totalOilHigh,
+                  linaloolLow:
+                    existingHop.linaloolLow! > hop.linaloolLow!
+                      ? hop.linaloolLow
+                      : existingHop.linaloolLow,
+                  linaloolHigh:
+                    existingHop.linaloolHigh! < hop.linaloolHigh!
+                      ? hop.linaloolHigh
+                      : existingHop.linaloolHigh,
+                  geraniolLow:
+                    existingHop.geraniolLow! > hop.geraniolLow!
+                      ? hop.geraniolLow
+                      : existingHop.geraniolLow,
+                  geraniolHigh:
+                    existingHop.geraniolHigh! < hop.geraniolHigh!
+                      ? hop.geraniolHigh
+                      : existingHop.geraniolHigh,
+                  bPineneLow:
+                    existingHop.bPineneLow! > hop.bPineneLow!
+                      ? hop.bPineneLow
+                      : existingHop.bPineneLow,
+                  bPineneHigh:
+                    existingHop.bPineneHigh! > hop.bPineneHigh!
+                      ? hop.bPineneHigh
+                      : existingHop.bPineneHigh,
+                },
+                hopSensoryPanels: {
+                  // include: { aromas: true },
+                  create: {
+                    ...flavMap,
+                    source: "yakimachief",
+                    //userEmail: "yakimachief",
+                    aromas: { connect: charAromas.map(({ id }) => ({ id })) },
+                  },
+                },
+                flavor: aromas,
+              },
+            })
+          : await prisma.hop.create({
+              data: {
+                ...data,
+                ...hop,
+                name,
+                slug,
+                hopSensoryPanels: {
+                  create: {
+                    ...flavMap,
+                    source: "yakimachief",
+                    aromas: { connect: charAromas.map(({ id }) => ({ id })) },
+                  },
+                },
+              },
+            });
+      return res;
+    }),
+  );
+}
+async function crosbySeed() {
+  await prisma.hopSensoryPanel.deleteMany({});
+  return await Promise.all(
+    crosby.map(
+      async ({
+        name,
+        slug,
+        styles,
+        pairings,
+        profile,
+        brandID,
+        type,
+        aromas,
+        usage,
+        alpha,
+        beta,
+        caryophyllene,
+        cohumulone,
+        farnesene,
+        humulene,
+        myrcene,
+        alphaRange,
+        betaRange,
+        cohumuloneRange,
+        caryophylleneRange,
+        farneseneRange,
+        humuleneRange,
+        myrceneRange,
+        totalOilRange,
+        aroma,
+        ...data
+      }: any) => {
+        const [alphaLow, alphaHigh] = alphaRange ?? [0, 0];
+        const [betaLow, betaHigh] = betaRange ?? [0, 0];
+        const [cohumuloneLow, cohumuloneHigh] = cohumuloneRange ?? [0, 0];
+        const [caryophylleneLow, caryophylleneHigh] = caryophylleneRange ?? [
+          0, 0,
+        ];
+        const [farneseneLow, farneseneHigh] = farneseneRange ?? [0, 0];
+        const [humuleneLow, humuleneHigh] = humuleneRange ?? [0, 0];
+        const [myrceneLow, myrceneHigh] = myrceneRange ?? [0, 0];
+        const [totalOilLow, totalOilHigh] = totalOilRange ?? [0, 0];
+
+        const hop = {
+          ...toPercent({
+            // ...data,
+            alpha,
+            beta,
+            caryophyllene,
+            cohumulone,
+            farnesene,
+            humulene,
+            myrcene,
+            alphaLow,
+            alphaHigh,
+            betaLow,
+            betaHigh,
+            cohumuloneLow,
+            cohumuloneHigh,
+            caryophylleneLow,
+            caryophylleneHigh,
+            farneseneLow,
+            farneseneHigh,
+            humuleneLow,
+            humuleneHigh,
+            myrceneLow,
+            myrceneHigh,
+          }),
+          totalOilLow,
+          totalOilHigh,
+        } as any;
+        const existingHop = (await prisma.hop.findFirst({
+          where: { slug },
+        })) as HopType;
+
+        const res =
+          existingHop !== null
+            ? await prisma.hop.update({
+                where: { slug },
+                data: {
+                  ...data,
+                  ...hop,
+                  // ...toPercent({
+                  alphaLow:
+                    existingHop.alphaLow! > hop.alphaLow!
+                      ? hop.alphaLow
+                      : existingHop.alphaLow,
+                  alphaHigh:
+                    existingHop.alphaHigh! < hop.alphaHigh!
+                      ? hop.alphaHigh
+                      : existingHop.alphaHigh,
+                  betaLow:
+                    existingHop.betaLow! > hop.betaLow!
+                      ? hop.betaLow
+                      : existingHop.betaLow,
+                  betaHigh:
+                    existingHop.betaHigh! < hop.betaHigh!
+                      ? hop.betaHigh
+                      : existingHop.betaHigh,
+                  caryophylleneLow:
+                    existingHop.caryophylleneLow! > hop.caryophylleneLow!
+                      ? hop.caryophylleneLow
+                      : existingHop.caryophylleneLow,
+                  caryophylleneHigh:
+                    existingHop.caryophylleneHigh! < hop.caryophylleneHigh!
+                      ? hop.caryophylleneHigh
+                      : existingHop.caryophylleneHigh,
+                  cohumuloneLow:
+                    existingHop.cohumuloneLow! > hop.cohumuloneLow!
+                      ? hop.cohumuloneLow
+                      : existingHop.cohumuloneLow,
+                  cohumuloneHigh:
+                    existingHop.cohumuloneHigh! < hop.cohumuloneHigh!
+                      ? hop.cohumuloneHigh
+                      : existingHop.cohumuloneHigh,
+                  farneseneLow:
+                    existingHop.farneseneLow! > hop.farneseneLow!
+                      ? hop.farneseneLow
+                      : existingHop.farneseneLow,
+                  farneseneHigh:
+                    existingHop.farneseneHigh! < hop.farneseneHigh!
+                      ? hop.farneseneHigh
+                      : existingHop.farneseneHigh,
+                  humuleneLow:
+                    existingHop.humuleneLow! > hop.humuleneLow!
+                      ? hop.humuleneLow
+                      : existingHop.humuleneLow,
+                  humuleneHigh:
+                    existingHop.humuleneHigh! < hop.humuleneHigh!
+                      ? hop.humuleneHigh
+                      : existingHop.humuleneHigh,
+                  myrceneLow:
+                    existingHop.myrceneLow! > hop.myrceneLow!
+                      ? hop.myrceneLow
+                      : existingHop.myrceneLow,
+                  myrceneHigh:
+                    existingHop.myrceneHigh! < hop.myrceneHigh!
+                      ? hop.myrceneHigh
+                      : existingHop.myrceneHigh,
+                  totalOilLow:
+                    existingHop.totalOilLow! > hop.totalOilLow!
+                      ? hop.totalOilLow
+                      : existingHop.totalOilLow,
+                  totalOilHigh:
+                    existingHop.totalOilHigh! < hop.totalOilHigh!
+                      ? hop.totalOilHigh
+                      : existingHop.totalOilHigh,
+                  linaloolLow:
+                    existingHop.linaloolLow! > hop.linaloolLow!
+                      ? hop.linaloolLow
+                      : existingHop.linaloolLow,
+                  linaloolHigh:
+                    existingHop.linaloolHigh! < hop.linaloolHigh!
+                      ? hop.linaloolHigh
+                      : existingHop.linaloolHigh,
+                  geraniolLow:
+                    existingHop.geraniolLow! > hop.geraniolLow!
+                      ? hop.geraniolLow
+                      : existingHop.geraniolLow,
+                  geraniolHigh:
+                    existingHop.geraniolHigh! < hop.geraniolHigh!
+                      ? hop.geraniolHigh
+                      : existingHop.geraniolHigh,
+                  bPineneLow:
+                    existingHop.bPineneLow! > hop.bPineneLow!
+                      ? hop.bPineneLow
+                      : existingHop.bPineneLow,
+                  bPineneHigh:
+                    existingHop.bPineneHigh! < hop.bPineneHigh!
+                      ? hop.bPineneHigh
+                      : existingHop.bPineneHigh,
+                  // }),
+
+                  // slug: slugify(hop.name),
+                  // usage: HopUsage[usage?.toLowerCase() as HopUsage] || HopUsage.dual,
+                },
+              })
+            : await prisma.hop.create({
+                data: { ...data, ...hop, name, slug: slugify(name) },
+              });
+        const aromaPanel = Object.entries(
+          aroma as Record<string, number>,
+        ).reduce((acc, [key, value]) => {
+          const k = flavorNames[key] ?? key.toLowerCase();
+          return { ...acc, [k]: value / 5 };
+        }, {});
+        return prisma.hopSensoryPanel.create({
+          data: {
+            hopId: res.id,
+            source: "Crosby",
+            ...aromaPanel,
+          },
+        });
+      },
+    ),
+  );
+}
 async function main() {
+  await prisma.style.deleteMany({});
+  await prisma.recipeFolder.deleteMany({});
+  await prisma.recipe.deleteMany({});
+  await prisma.hopSensoryPanel.deleteMany({});
+  await prisma.hopIngredient.deleteMany({});
+  await prisma.fermentableIngredient.deleteMany({});
+  await prisma.yeastIngredient.deleteMany({});
+
   await prisma.style.deleteMany({});
   await prisma.equipmentProfile.deleteMany({});
   await prisma.waterProfile.deleteMany({});
@@ -285,8 +812,9 @@ async function main() {
   console.log(res);
 }
 
-main()
-  .then(async () => {
+yakimaSeed()
+  .then(async (res) => {
+    console.log(res);
     await prisma.$disconnect();
   })
   .catch(async (e) => {

@@ -72,7 +72,7 @@ export function deepSet<T extends FieldValues>(
   current[pathParts[pathParts.length - 1]] = value;
   return obj;
 }
-export function toPercent(obj: Record<string, number>) {
+export function toPercent(obj: Record<string, number | undefined | null>) {
   return Object.keys(obj).reduce(
     (acc, key) => {
       const value = obj[key];

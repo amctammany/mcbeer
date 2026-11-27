@@ -26,6 +26,25 @@ export const getHop = async (slug: string) => {
   const hop = await prisma.hop.findFirst({
     where: { slug },
     include: {
+      hopSensoryPanels: {
+        select: {
+          citrus: true,
+          floral: true,
+          fruity: true,
+          menthol: true,
+          dank: true,
+          offFlavors: true,
+          driedFruit: true,
+          onionGarlic: true,
+          herbal: true,
+          berry: true,
+          stoneFruit: true,
+          spicy: true,
+          tropical: true,
+          woody: true,
+          id: true,
+        },
+      },
       substitutes: {
         select: { name: true, id: true, slug: true, alpha: true },
       },
