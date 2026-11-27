@@ -45,7 +45,7 @@ function addMultipleToChartData(
   return aromaGroups.reduce((acc, g) => {
     acc[g][key] =
       src.reduce((sAcc, s) => {
-        return ((sAcc ?? 0) + (s[g]! ?? 1)) * 1;
+        return ((sAcc ?? 0) + (s[g]! ?? 0)) * 1;
       }, 0) / src.length;
     return acc;
   }, root);

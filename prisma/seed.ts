@@ -19,6 +19,7 @@ import {
 import slugify from "@/lib/slugify";
 import { toPercent } from "@/lib/utils";
 import { HopType } from "@/types/Ingredient";
+import { Averia_Gruesa_Libre } from "next/font/google";
 const flavorNames: Record<string, string> = {
   sweetAromatic: "sweet",
   stoneFruit: "stoneFruit",
@@ -26,6 +27,11 @@ const flavorNames: Record<string, string> = {
   "Stone Fruit": "stoneFruit",
   // Sweet: "sweetAromatic",
   Fruity: "stoneFruit",
+};
+const avg = (rs: number[]) => {
+  if (!rs || rs.length === 0) return undefined;
+  const sum = rs.reduce((acc, n) => acc + n, 0);
+  return sum / rs.length;
 };
 async function yakimaSeed() {
   await prisma.characteristicAroma.deleteMany({});
@@ -395,13 +401,7 @@ async function crosbySeed() {
         const hop = {
           ...toPercent({
             // ...data,
-            alpha,
-            beta,
-            caryophyllene,
-            cohumulone,
-            farnesene,
-            humulene,
-            myrcene,
+
             alphaLow,
             alphaHigh,
             betaLow,
@@ -527,8 +527,23 @@ async function crosbySeed() {
                 },
               })
             : await prisma.hop.create({
-                data: { ...data, ...hop, name, slug: slugify(name) },
+                data: {
+                  ...data,
+                  ...hop,
+                  ...toPercent({
+                    alpha: alpha ?? avg(alphaRange),
+                    beta: beta ?? avg(betaRange),
+                    caryophyllene: caryophyllene ?? avg(caryophylleneRange),
+                    cohumulone: cohumulone ?? avg(cohumuloneRange),
+                    farnesene: farnesene ?? avg(farneseneRange),
+                    humulene: humulene ?? avg(humuleneRange),
+                    myrcene: myrcene ?? avg(myrceneRange),
+                  }),
+                  name,
+                  slug: slugify(name),
+                },
               });
+        // .catch((e) => console.error({ name, slug, error: e }));
         const aromaPanel = Object.entries(
           aroma as Record<string, number>,
         ).reduce((acc, [key, value]) => {
@@ -825,10 +840,13 @@ async function main() {
     });
   });
   const res = await Promise.all(promises);
-  console.log(res);
+  // console.log(res);
+  await crosbySeed().catch((e) => console.error(e));
+  await yakimaSeed().catch((e) => console.error(e));
+  return res;
 }
 
-crosbySeed()
+main()
   .then(async (res) => {
     // console.log(res);
     await prisma.$disconnect();

@@ -41,10 +41,11 @@ export type HopSensoryChartProps = {
   data: HopSensoryChartData;
 };
 export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
+  console.log(_data);
   const data = Object.entries(_data).map(
     ([aroma, { value, avg, crosby, yakimachief, user, expert }]) => ({
       aroma,
-      value: (value ?? 1) * 1,
+      value: (value ?? 0) * 10,
       crosby: (crosby ?? 0) * 10,
       yakimachief: (yakimachief ?? 0) * 10,
       avg: (avg ?? 0) * 10,
@@ -72,7 +73,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
     useState<boolean>(useYakimaChief);
   const [showExpert, setShowExpert] = useState<boolean>(useExpert);
   const handleClick: any = (index: number) => () => {
-    // console.log(index);
+    console.log(index);
     if (index === 1) setShowAvg((old) => !old);
     if (index === 2) setShowUser((old) => !old);
     // if (index === 2) setShowExpert((old) => !old);
@@ -81,7 +82,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
   };
   const renderLegend: any = (props: { payload: any[] }) => {
     const { payload } = props;
-    // console.log(payload);
+    console.log(payload);
     const getChecked = (index: number) => {
       if (index === 0) return showCrosby;
       if (index === 1) return showAvg;
@@ -134,15 +135,15 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
   return (
     <ChartContainer
       config={chartConfig}
-      className="mx-auto aspect-square max-h-[450px]"
+      className="mx-auto aspect-square max-h-[850px]"
     >
-      <RadarChart data={data}>
+      <RadarChart data={data} responsive>
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
         <PolarAngleAxis
           dataKey="aroma"
           tickLine={true}
-          tickCount={1}
-          // domain={[0, 1]}
+          tickCount={10}
+          domain={[0, "dataMax"]}
         />
         <PolarGrid />
         <Radar
@@ -170,7 +171,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
           className={showCrosby ? "" : "hidden"}
           name="Crosby"
           dataKey="crosby"
-          fill="var(--color-2)"
+          fill="var(--color-crosby)"
           fillOpacity={0.7}
         />
 

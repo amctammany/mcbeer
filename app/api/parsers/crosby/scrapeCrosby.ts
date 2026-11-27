@@ -79,7 +79,8 @@ const fetchHopData = async (path: string) =>
         }
       });
       const aromaData = JSON.parse(
-        $(".chart-pro").attr("cp-data-options") ?? "",
+        $(".chart-pro").attr("cp-data-options") ??
+          `{"categories": [], "data": {}}`,
       );
       const aroma = aromaData.categories.reduce(
         (acc: Record<string, number>, category: string, index: number) => {
@@ -104,18 +105,19 @@ export const getCrosbyLinks = async () =>
     const hopLinks = $(".product-tout  .action-buttons > a:last-child");
     const links: string[] = [];
     hopLinks.each((index, value) => {
+      if ($(value).attr("rel") === "prefetch") return;
       const href = $(value).attr("href");
-      if (href) links.push(href);
+      if (href && href.includes("https://www.crosbyhops.com/hops/varieties/"))
+        links.push(href);
     });
-    // console.log(links);
-    return [...new Set(links)].slice(1);
+    const uniqLinks = [...new Set(links)].slice(1);
+    console.log(uniqLinks);
+    return uniqLinks;
   });
 
 const scrapeHops = async () => {
   const links = await getCrosbyLinks();
-  const data = await Promise.all(
-    links.map((link) => fetchHopData(link).catch((e) => console.error(e))),
-  );
+  const data = await Promise.all(links.map((link) => fetchHopData(link)));
   //   const data = await Promise.all(
   // links.map((link) => fetchHopData(link).catch((e) => console.log(e))),
   //   );
