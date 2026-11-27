@@ -156,7 +156,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
           className={showUser ? "" : "hidden"}
           name="User"
           dataKey="user"
-          fill="green"
+          fill="var(--color-user)"
           fillOpacity={0.7}
         />
         <Radar

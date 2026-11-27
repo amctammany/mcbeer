@@ -32,7 +32,6 @@ export function HopSensoryFormContainer({
   children,
 }: HopSensoryFormContainerProps) {
   const {
-    id,
     citrus,
     floral,
     melon,
@@ -52,6 +51,8 @@ export function HopSensoryFormContainer({
     pomme,
     onionGarlic,
     dank,
+    hop,
+    ...rest
   } = src;
   const adj = Object.entries({
     // id,
@@ -74,10 +75,10 @@ export function HopSensoryFormContainer({
     pomme,
     onionGarlic,
     dank,
-  }).reduce<Record<string, number>>((acc, [k, v]) => {
+  }).reduce<Record<string, number | string | undefined>>((acc, [k, v]) => {
     acc[k] = (v ?? 0) * 10;
     return acc;
-  }, {});
+  }, rest);
   // console.log("hopSensFormCont", { src });
   // const [state, formAction] = useActionState<any, FormData>(action, null);
   // const form = useForm({
@@ -110,6 +111,23 @@ export type HopSensoryFormProps = {
 const aromas: Partial<Record<keyof HopSensoryInputType, string>> = {
   citrus: "Citrus",
   sweetAromatic: "Sweet Aromatic",
+  floral: "Floral",
+  melon: "Melon",
+  earthy: "Earthy",
+  fruity: "Fruity",
+  menthol: "Menthol",
+  vegetal: "Vegetal",
+  grassy: "Grassy",
+  driedFruit: "Dried Fruit",
+  herbal: "Herbal",
+  berry: "Berry",
+  stoneFruit: "Stone Fruit",
+  spicy: "Spicy",
+  tropical: "Tropical",
+  woody: "Woody",
+  pomme: "Pomme",
+  onionGarlic: "Onion/Garlic",
+  dank: "Dark",
 };
 const tenScale = makeRadioRange(10);
 export function HopSensoryForm({ src }: HopSensoryFormProps) {
