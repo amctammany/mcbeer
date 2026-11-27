@@ -24,7 +24,6 @@ export default async function HopDisplayPage({ params }: HopDisplayPageProps) {
     dir: true,
     inline: false,
   });
-  console.log(adjusted);
   return (
     <div>
       <HopDisplayToolbar hop={adjusted} />

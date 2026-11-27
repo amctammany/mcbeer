@@ -25,7 +25,7 @@ const chartConfig = {
 
   yakimachief: {
     label: "Yakima Chief",
-    color: "hsl(var(--chart-3))",
+    color: "hsl(var(--chart-1))",
   },
   avg: {
     label: "Average",
@@ -44,10 +44,10 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
   const data = Object.entries(_data).map(
     ([aroma, { value, avg, crosby, yakimachief, user, expert }]) => ({
       aroma,
-      value: (value ?? 0) * 1,
-      crosby,
-      yakimachief,
-      avg,
+      value: (value ?? 1) * 1,
+      crosby: (crosby ?? 0) * 10,
+      yakimachief: (yakimachief ?? 0) * 10,
+      avg: (avg ?? 0) * 10,
       user,
       expert,
     }),
@@ -72,20 +72,22 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
     useState<boolean>(useYakimaChief);
   const [showExpert, setShowExpert] = useState<boolean>(useExpert);
   const handleClick: any = (index: number) => () => {
-    if (index === 0) setShowAvg((old) => !old);
-    if (index === 1) setShowUser((old) => !old);
-    if (index === 2) setShowExpert((old) => !old);
+    // console.log(index);
+    if (index === 1) setShowAvg((old) => !old);
+    if (index === 2) setShowUser((old) => !old);
+    // if (index === 2) setShowExpert((old) => !old);
     if (index === 3) setShowYakimaChief((old) => !old);
-    if (index === 4) setShowCrosby((old) => !old);
+    if (index === 0) setShowCrosby((old) => !old);
   };
   const renderLegend: any = (props: { payload: any[] }) => {
     const { payload } = props;
+    // console.log(payload);
     const getChecked = (index: number) => {
-      if (index === 0) return showAvg;
-      if (index === 1) return showUser;
-      if (index === 2) return showExpert;
+      if (index === 0) return showCrosby;
+      if (index === 1) return showAvg;
+      if (index === 2) return showUser;
+      // if (index === 2) return showExpert;
       if (index === 3) return showYakimaChief;
-      if (index === 4) return showCrosby;
       return false;
     };
 
@@ -136,7 +138,12 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
     >
       <RadarChart data={data}>
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-        <PolarAngleAxis dataKey="aroma" tickLine={true} tickCount={6} />
+        <PolarAngleAxis
+          dataKey="aroma"
+          tickLine={true}
+          tickCount={1}
+          // domain={[0, 1]}
+        />
         <PolarGrid />
         <Radar
           className={showAvg ? "" : "hidden"}
@@ -163,7 +170,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
           className={showCrosby ? "" : "hidden"}
           name="Crosby"
           dataKey="crosby"
-          fill="var(--color-crosby)"
+          fill="var(--color-2)"
           fillOpacity={0.7}
         />
 

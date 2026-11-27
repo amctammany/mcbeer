@@ -45,7 +45,7 @@ function addMultipleToChartData(
   return aromaGroups.reduce((acc, g) => {
     acc[g][key] =
       src.reduce((sAcc, s) => {
-        return ((sAcc ?? 0) + (s[g]! ?? 0)) * 10;
+        return ((sAcc ?? 0) + (s[g]! ?? 1)) * 1;
       }, 0) / src.length;
     return acc;
   }, root);
@@ -70,7 +70,6 @@ function makeAvgChartData(src: AdjustedHopType) {
       return acc2;
     }, acc);
   }, {} as HopSensoryChartData<number>);
-  console.log(res);
   return aromaGroups.reduce((acc, g) => {
     acc[g] = { avg: res[g] / (src?.hopSensoryPanels?.length ?? 1) };
     return acc;
@@ -78,7 +77,6 @@ function makeAvgChartData(src: AdjustedHopType) {
 }
 export function HopSensoryPanel({ src, user }: HopSensoryPanelProps) {
   const data = makeAvgChartData(src!);
-  console.log(data);
   const yakimaPanels = (src.hopSensoryPanels ?? []).filter(
     (panel) => panel.source === "yakimachief",
   );
