@@ -17,9 +17,9 @@ export type HopSensoryPanelProps = {
   user?: BaseUser;
 };
 export const aromaGroups: Uncapitalize<
-  Exclude<AromaGroups, "SweetAromatic" | "Other" | "OffFlavors">
+  Exclude<AromaGroups, "Other" | "OffFlavors">
 >[] = [
-  //   "sweetAromatic",
+  "sweetAromatic",
   "pomme",
   "citrus",
   "melon",
@@ -42,13 +42,16 @@ function addMultipleToChartData(
   src: HopSensoryPanelType[],
   key: keyof HopSensoryData, //string,
 ) {
-  return aromaGroups.reduce((acc, g) => {
+  const d = aromaGroups.reduce((acc, g) => {
     acc[g][key] =
       src.reduce((sAcc, s) => {
+        console.log({ acc, g, key, src, sAcc, s });
         return ((sAcc ?? 0) + (s[g]! ?? 0)) * 1;
       }, 0) / src.length;
     return acc;
   }, root);
+  console.log({ data: d });
+  return d;
 }
 
 //function addToChartData(

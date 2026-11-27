@@ -21,9 +21,10 @@ import { toPercent } from "@/lib/utils";
 import { HopType } from "@/types/Ingredient";
 import { Averia_Gruesa_Libre } from "next/font/google";
 const flavorNames: Record<string, string> = {
-  sweetAromatic: "sweet",
+  Sweet: "sweetAromatic",
+  sweetAromatic: "sweetAromatic",
   stoneFruit: "stoneFruit",
-  "Sweet Aromatic": "sweet",
+  "Sweet Aromatic": "sweetAromatic",
   "Stone Fruit": "stoneFruit",
   // Sweet: "sweetAromatic",
   Fruity: "stoneFruit",
@@ -100,6 +101,7 @@ async function yakimaSeed() {
       const flavMap = Object.entries(flavorMap).reduce(
         (acc, [k, v]) => {
           const key = flavorNames[k] ?? k.toLowerCase();
+          console.log({ acc, k, v });
           acc[
             key as keyof Omit<
               HopSensoryPanel,
@@ -152,6 +154,7 @@ async function yakimaSeed() {
           return res;
         }),
       );
+      console.log({ flavMap, charAromas });
       const {
         alpha,
         beta,

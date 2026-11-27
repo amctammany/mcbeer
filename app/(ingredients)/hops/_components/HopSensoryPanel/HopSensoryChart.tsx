@@ -20,16 +20,16 @@ const chartConfig = {
 
   crosby: {
     label: "Crosby",
-    color: "hsl(var(--chart-2))",
+    color: "var(--chart-2)",
   },
 
   yakimachief: {
     label: "Yakima Chief",
-    color: "hsl(var(--chart-1))",
+    color: "var(--chart-1)",
   },
   avg: {
     label: "Average",
-    color: "hsl(var(--chart-4))",
+    color: "var(--chart-4)",
   },
   value: {
     label: "Value",
@@ -143,14 +143,14 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
           dataKey="aroma"
           tickLine={true}
           tickCount={10}
-          domain={[0, "dataMax"]}
+          // domain={[0, "dataMax"]}
         />
         <PolarGrid />
         <Radar
           className={showAvg ? "" : "hidden"}
           name="Global Avg"
           dataKey="avg"
-          fill="var(--color-value)"
+          fill="var(--color-avg)"
           fillOpacity={0.6}
         />
         <Radar
