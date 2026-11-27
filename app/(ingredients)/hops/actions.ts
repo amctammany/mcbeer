@@ -5,7 +5,7 @@ import { HopMask } from "@/lib/Converter/Masks";
 import { prisma } from "@/lib/prisma";
 import slugify from "@/lib/slugify";
 import { validateSchema } from "@/lib/validateSchema";
-import { hopSchema } from "@/schemas/IngredientSchemas";
+import { hopSchema, hopSensoryPanelSchema } from "@/schemas/IngredientSchemas";
 import { BaseHopType, HopType } from "@/types/Ingredient";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
@@ -118,4 +118,48 @@ export async function updateHop(
   });
   revalidatePath(`/hops/${res.slug}`);
   return redirect(`/hops/${res.slug}`);
+}
+
+export async function createHopSensoryPanel(prev: any, formData: FormData) {
+  const v = validateSchema(formData, hopSensoryPanelSchema);
+
+  if (v.errors) {
+    console.log(v);
+    return v;
+  }
+  if (!v.success) {
+    return Promise.resolve(v);
+  }
+  const data = reduceUnits(v.data);
+  const res = await prisma.hopSensoryPanel.create({
+    data,
+    include: {
+      hop: { select: { id: true, name: true, slug: true } },
+    },
+  });
+  console.log(res);
+
+  return redirect(`/hops/${res.hop.slug}`);
+}
+export async function updateHopSensoryPanel(prev: any, formData: FormData) {
+  const v = validateSchema(formData, hopSensoryPanelSchema);
+
+  if (v.errors) {
+    console.log(v);
+    return v;
+  }
+  if (!v.success) {
+    return Promise.resolve(v);
+  }
+  const { id, ...data } = reduceUnits(v.data);
+  const res = await prisma.hopSensoryPanel.update({
+    where: { id },
+    data,
+    include: {
+      hop: { select: { id: true, name: true, slug: true } },
+    },
+  });
+  console.log(res);
+
+  return redirect(`/hops/${res.hop.slug}`);
 }

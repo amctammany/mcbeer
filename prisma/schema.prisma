@@ -356,7 +356,8 @@ model Hop {
 
 model HopSensoryPanel {
   id            String                @id @default(cuid())
-  hopId         String
+  // hopId         String
+  hopSlug       String
   source        String?
   userId        String?
   citrus        Float?                @default(0)
@@ -384,7 +385,7 @@ model HopSensoryPanel {
   batchInfo     String?
   lotNumber     String?
   notes         String?
-  hop           Hop                   @relation(fields: [hopId], references: [id])
+  hop           Hop                   @relation(fields: [hopSlug], references: [slug])
   user          User?                 @relation(fields: [userId], references: [id])
   aromas        CharacteristicAroma[]
   // characteristicAroma   CharacteristicAroma? @relation(fields: [characteristicAromaId], references: [id])

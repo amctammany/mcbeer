@@ -63,6 +63,15 @@ type HopAmountFieldNames =
   | "farneseneLow"
   | "farneseneHigh";
 export type AdjustedHopType = AmountFields<HopType, HopAmountFieldNames>;
+export interface HopSensoryInputType extends Omit<
+  OptionalNullable<HopSensoryPanelType>,
+  "id" | "userId" | "hopId"
+> {
+  id?: string;
+  userId?: string;
+  hopId?: string;
+}
+
 export interface HopInputType extends Omit<
   AdjustedHopType,
   "substitutesString"
@@ -134,9 +143,10 @@ export type HopSensoryChartData<T = HopSensoryData> = Record<
 >;
 export interface HopSensoryPanelType extends Omit<
   OptionalNullable<HopSensoryPanel>,
-  "id" | "userId" | "hopId"
+  "id" | "userId" | "hopSlug"
 > {
   id?: string;
-  userId?: string;
-  hopId?: string;
+  userId: string;
+  hopSlug: string;
+  hop?: Partial<HopType>;
 }

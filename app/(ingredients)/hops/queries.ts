@@ -1,6 +1,6 @@
 import { HopFindManyArgs } from "@/generated/prisma/models";
 import { prisma } from "@/lib/prisma";
-import { HopType } from "@/types/Ingredient";
+import { HopSensoryPanelType, HopType } from "@/types/Ingredient";
 import { cacheTag } from "next/cache";
 export const getHopNames = async () => {
   "use cache";
@@ -90,4 +90,39 @@ export const getHop = async (slug: string) => {
     ),
     ...hop,
   } as HopType;
+};
+
+export const getHopSensoryPanels = async ({
+  userId,
+  slug,
+}: {
+  userId: string;
+  slug: string;
+}) => {
+  console.log({ userId, slug });
+  const res = await prisma.hopSensoryPanel.findMany({
+    where: {
+      userId,
+      hopSlug: slug,
+    },
+    include: {
+      hop: {
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+        },
+      },
+    },
+  });
+  // console.log(res);
+  if (res.length === 0) {
+    const hop = await prisma.hop.findFirst({
+      where: {
+        slug,
+      },
+    });
+    return [{ userId, hopSlug: slug, hop }] as HopSensoryPanelType[];
+  }
+  return res as HopSensoryPanelType[];
 };

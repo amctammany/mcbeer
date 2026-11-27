@@ -101,7 +101,6 @@ async function yakimaSeed() {
       const flavMap = Object.entries(flavorMap).reduce(
         (acc, [k, v]) => {
           const key = flavorNames[k] ?? k.toLowerCase();
-          console.log({ acc, k, v });
           acc[
             key as keyof Omit<
               HopSensoryPanel,
@@ -109,7 +108,7 @@ async function yakimaSeed() {
               | "notes"
               | "producer"
               | "batchInfo"
-              | "hopId"
+              | "hopSlug"
               | "lotNumber"
               | "year"
               | "userId"
@@ -124,7 +123,7 @@ async function yakimaSeed() {
             | "notes"
             | "producer"
             | "batchInfo"
-            | "hopId"
+            | "hopSlug"
             | "lotNumber"
             | "year"
             | "userId"
@@ -154,7 +153,6 @@ async function yakimaSeed() {
           return res;
         }),
       );
-      console.log({ flavMap, charAromas });
       const {
         alpha,
         beta,
@@ -342,7 +340,7 @@ async function yakimaSeed() {
             });
       const panel = await prisma.hopSensoryPanel.create({
         data: {
-          hopId: res.id,
+          hopSlug: res.slug,
           ...flavMap,
           source: "yakimachief",
           aromas: { connect: charAromas.map(({ id }) => ({ id })) },
@@ -555,7 +553,7 @@ async function crosbySeed() {
         }, {});
         const r = await prisma.hopSensoryPanel.create({
           data: {
-            hopId: res.id,
+            hopSlug: res.slug,
             source: "crosby",
             ...aromaPanel,
           },

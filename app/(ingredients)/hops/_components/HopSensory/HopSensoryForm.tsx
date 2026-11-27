@@ -1,0 +1,87 @@
+"use client";
+
+import Form from "@/components/Form/Form";
+import { TextAreaField } from "@/components/Form/TextAreaField";
+import { TextField } from "@/components/Form/TextField";
+import Section from "@/components/Section";
+import { AromaGroups } from "@/generated/prisma/enums";
+import {
+  AdjustedHopType,
+  HopInputType,
+  HopSensoryInputType,
+  HopSensoryPanelType,
+  HopType,
+} from "@/types/Ingredient";
+import { useFormContext } from "react-hook-form";
+
+export type HopSensoryFormContainerProps<S = unknown> = {
+  src: HopSensoryPanelType;
+  // preferences: UserPreferencesType;
+  action: (state: S, formData: FormData) => Promise<S> | S;
+  children?: React.ReactNode | React.ReactNode[];
+};
+export function HopSensoryFormContainer({
+  action,
+  src,
+  // preferences,
+  children,
+}: HopSensoryFormContainerProps) {
+  // const [state, formAction] = useActionState<any, FormData>(action, null);
+  // const form = useForm({
+  //   defaultValues: profile,
+  //   errors: state?.errors,
+  // });
+  // const revision = useRevisionHistory<HopType>(
+  //   form.getValues() as any,
+  //   form.setValue as any
+  // );
+  // const [state, formAction] = useActionState<any, FormData>(action, null);
+  // console.log(action, src);
+  return (
+    <Form
+      action={action}
+      src={src}
+      // formProps={{ defaultValues: src, errors: state?.errors }}
+    >
+      {children}
+    </Form>
+  );
+}
+export type HopSensoryFormProps = {
+  // preferences: UserPreferencesType;
+  src: HopSensoryPanelType;
+  //   countries: string[];
+  action?: any;
+};
+const aromas: Partial<Record<keyof HopSensoryInputType, string>> = {
+  citrus: "Citrus",
+  sweetAromatic: "Sweet Aromatic",
+};
+export function HopSensoryForm({ src }: HopSensoryFormProps) {
+  const { register, control } = useFormContext<HopSensoryInputType>();
+  return (
+    <div>
+      <h2>{src.hop?.name ?? "HopSensory"}</h2>
+      <div className="m-0 lg:m-2 lg:p-2 lg:gap-2 *:mb-1 *:px-2 grid  lg:grid-cols-2">
+        <div className="*:mb-4">
+          <Section title="General">
+            <input type="hidden" {...register("id")} />
+            <input type="hidden" {...register("userId")} />
+            <input type="hidden" {...register("hopSlug")} />
+            <TextField name="producer" label="Producer" />
+            <TextField name="year" label="Year" />
+            <TextAreaField name="notes" label="Notes" />
+            <TextAreaField name="characteristics" label="Characteristics" />
+          </Section>
+        </div>
+        <Section title="Aromas">
+          <div className="*:p-0 *:border-b-2">
+            {Object.entries(aromas).map(([name, label]) => (
+              <TextField key={name} name={name} label={label} />
+            ))}
+          </div>
+        </Section>
+      </div>
+    </div>
+  );
+}

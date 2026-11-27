@@ -41,7 +41,6 @@ export type HopSensoryChartProps = {
   data: HopSensoryChartData;
 };
 export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
-  console.log(_data);
   const data = Object.entries(_data).map(
     ([aroma, { value, avg, crosby, yakimachief, user, expert }]) => ({
       aroma,
@@ -82,7 +81,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
   };
   const renderLegend: any = (props: { payload: any[] }) => {
     const { payload } = props;
-    console.log(payload);
+    // console.log(payload);
     const getChecked = (index: number) => {
       if (index === 0) return showCrosby;
       if (index === 1) return showAvg;

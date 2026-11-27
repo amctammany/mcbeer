@@ -11,6 +11,16 @@ import {
 import React from "react";
 import { HopSensoryChart } from "./HopSensoryChart";
 import { BaseUser } from "@/types/User";
+import IconButton from "@/components/Button/IconButton";
+import { GoalIcon } from "lucide-react";
+const SensoryToolbar = ({ src }: { src: AdjustedHopType }) => {
+  const href = `/hops/${src.slug}/sensory`;
+  return (
+    <div>
+      <IconButton icon={GoalIcon} label={"adj"} href={href} />
+    </div>
+  );
+};
 
 export type HopSensoryPanelProps = {
   src: AdjustedHopType;
@@ -45,12 +55,12 @@ function addMultipleToChartData(
   const d = aromaGroups.reduce((acc, g) => {
     acc[g][key] =
       src.reduce((sAcc, s) => {
-        console.log({ acc, g, key, src, sAcc, s });
+        // console.log({ acc, g, key, src, sAcc, s });
         return ((sAcc ?? 0) + (s[g]! ?? 0)) * 1;
       }, 0) / src.length;
     return acc;
   }, root);
-  console.log({ data: d });
+  // console.log({ data: d });
   return d;
 }
 
@@ -99,7 +109,7 @@ export function HopSensoryPanel({ src, user }: HopSensoryPanelProps) {
 
   //   console.log(src);
   return (
-    <Section title="Sensory">
+    <Section title="Sensory" actions={<SensoryToolbar src={src} />}>
       <HopSensoryChart data={data} src={src} />
     </Section>
   );
