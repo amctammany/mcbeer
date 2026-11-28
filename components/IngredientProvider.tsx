@@ -1,6 +1,6 @@
 "use client";
 import { IngredientContext } from "@/contexts/IngredientContext";
-import { Style } from "@/generated/prisma/client";
+import { CharacteristicAroma, Style } from "@/generated/prisma/client";
 
 import { FermentableType, HopType, YeastType } from "@/types/Ingredient";
 import {
@@ -19,9 +19,11 @@ export default function IngredientProvider({
   fermentationPromise,
   mashPromise,
   hopPromise,
+  aromasPromise,
   fermentablePromise,
   yeastPromise,
 }: {
+  aromasPromise: Promise<CharacteristicAroma[]>;
   hopPromise: Promise<HopType[]>;
   stylePromise: Promise<Style[]>;
   fermentationPromise: Promise<FermentationProfileType[]>;
@@ -37,6 +39,7 @@ export default function IngredientProvider({
   //   const yeastPromise = getYeastNames()
   const store = useMemo(
     () => ({
+      aromasPromise,
       equipPromise,
       stylePromise,
       waterPromise,

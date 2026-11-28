@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import IngredientProvider from "@/components/IngredientProvider";
 import { getFermentables } from "./(ingredients)/fermentables/queries";
-import { getHops } from "./(ingredients)/hops/queries";
+import { getAromas, getHops } from "./(ingredients)/hops/queries";
 import { getYeasts } from "./(ingredients)/yeasts/queries";
 import { getEquipmentProfiles } from "./(profiles)/equipment/queries";
 import { getMashProfiles } from "./(profiles)/mash/queries";
@@ -55,6 +55,7 @@ export default async function RootLayout({
             <SidebarInset className="overflow-hiddn relative">
               <UserPreferencesProviderContainer>
                 <IngredientProvider
+                  aromasPromise={getAromas()}
                   stylePromise={getStyles()}
                   waterPromise={getWaterProfiles({
                     select: {

@@ -7,6 +7,7 @@ import {
 } from "@/components/Form/RadioGroupField";
 import { TextAreaField } from "@/components/Form/TextAreaField";
 import { TextField } from "@/components/Form/TextField";
+import Prop from "@/components/Prop/Prop";
 import Section from "@/components/Section";
 import { AromaGroups } from "@/generated/prisma/enums";
 import {
@@ -16,7 +17,6 @@ import {
   HopSensoryPanelType,
   HopType,
 } from "@/types/Ingredient";
-import { kAPIErrorHeaderSymbol } from "better-auth";
 import clsx from "clsx";
 import { FormProvider, useForm, useFormContext } from "react-hook-form";
 
@@ -53,6 +53,8 @@ export function HopSensoryFormContainer({
     onionGarlic,
     dank,
     hop,
+    createdAt,
+    purchaseDate,
     ...rest
   } = src ?? {};
   const adj = src
@@ -149,6 +151,11 @@ export function HopSensoryForm({ src }: HopSensoryFormProps) {
           { "*:opacity-15": !src },
         )}
       >
+        <Section title="Hop">
+          <Prop label="Name" value={src?.hop?.name} />
+          <Prop label="Description" value={src?.hop?.description} />
+          <Prop label="Alpha" value={src?.hop?.alpha} />
+        </Section>
         <Section title="General">
           <input type="hidden" {...register("id")} />
           <input type="hidden" {...register("userId")} />
@@ -159,18 +166,26 @@ export function HopSensoryForm({ src }: HopSensoryFormProps) {
           <TextAreaField name="notes" label="Notes" />
           <TextAreaField name="characteristics" label="Characteristics" />
         </Section>
-        <Section title="Aromas">
-          <div className="*:p-0 *:border-b-2">
-            {Object.entries(aromas).map(([name, label]) => (
-              <RadioGroupField
-                defaultValue={0}
-                key={name}
-                name={name}
-                label={label}
-                orientation="responsive"
-                options={tenScale}
-              />
-            ))}
+        <Section title="Aromas" className="lg:col-span-2 ">
+          <div className="lg:grid lg:grid-cols-2">
+            <div className="*:p-0 *:border-b-2">
+              {Object.entries(aromas).map(([name, label]) => (
+                <RadioGroupField
+                  defaultValue={0}
+                  key={name}
+                  name={name}
+                  label={label}
+                  orientation="responsive"
+                  options={tenScale}
+                />
+              ))}
+            </div>
+
+            <div className="*:p-0 *:border-b-2">
+              {Object.entries(aromas).map(([name, label]) => (
+                <span>Characteristic aroma: {label}</span>
+              ))}
+            </div>
           </div>
         </Section>
       </div>

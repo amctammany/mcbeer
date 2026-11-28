@@ -1,5 +1,9 @@
 "use client";
-import { EquipmentProfile, Style } from "@/generated/prisma/client";
+import {
+  CharacteristicAroma,
+  EquipmentProfile,
+  Style,
+} from "@/generated/prisma/client";
 import { FermentableType, HopType, YeastType } from "@/types/Ingredient";
 import {
   EquipmentProfileType,
@@ -18,11 +22,13 @@ export type IngredientStoreType = {
   waterPromise: Promise<WaterProfileType[]>;
   fermentablePromise: Promise<FermentableType[]>;
   yeastPromise: Promise<YeastType[]>;
+  aromasPromise: Promise<CharacteristicAroma[]>;
 };
 export type IngredientContextType = {
   store: IngredientStoreType;
 };
 export const IngredientContext = createContext<IngredientStoreType>({
+  aromasPromise: Promise.resolve([] as CharacteristicAroma[]),
   hopPromise: Promise.resolve([] as HopType[]),
   mashPromise: Promise.resolve([] as MashProfileType[]),
   stylePromise: Promise.resolve([] as Style[]),

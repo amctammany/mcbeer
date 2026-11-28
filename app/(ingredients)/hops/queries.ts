@@ -1,4 +1,8 @@
-import { HopFindManyArgs } from "@/generated/prisma/models";
+import { CharacteristicAroma } from "@/generated/prisma/client";
+import {
+  CharacteristicAromaFindManyArgs,
+  HopFindManyArgs,
+} from "@/generated/prisma/models";
 import { prisma } from "@/lib/prisma";
 import { HopSensoryPanelType, HopType } from "@/types/Ingredient";
 import { cacheTag } from "next/cache";
@@ -127,4 +131,11 @@ export const getHopSensoryPanels = async ({
     return [newPanel] as HopSensoryPanelType[];
   }
   return [newPanel, ...res] as HopSensoryPanelType[];
+};
+
+export const getAromas = async (args: CharacteristicAromaFindManyArgs = {}) => {
+  "use cache";
+  cacheTag("aromas");
+  const aromas = await prisma.characteristicAroma.findMany(args);
+  return aromas as CharacteristicAroma[];
 };
