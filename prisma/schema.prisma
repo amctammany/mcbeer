@@ -396,12 +396,14 @@ model HopSensoryPanel {
 
 enum AromaGroups {
   DriedFruit
+  Menthol
   Berry
   StoneFruit
   Pomme
   Melon
   Tropical
   Citrus
+  Fruity
   Floral
   Herbal
   Vegetal

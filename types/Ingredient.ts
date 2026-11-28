@@ -5,6 +5,7 @@ import {
   Hop,
   HopInventoryItem,
   Yeast,
+  CharacteristicAroma,
 } from "@/generated/prisma/client";
 import { AmountFields, OptionalNullable } from "@/lib/utils";
 import { BaseUser } from "./User";
@@ -70,6 +71,7 @@ export interface HopSensoryInputType extends Omit<
   id?: string;
   userId?: string;
   hopId?: string;
+  aromaIds?: string[];
 }
 
 export interface HopInputType extends Omit<
@@ -150,4 +152,5 @@ export interface HopSensoryPanelType extends Omit<
   userId: string;
   hopSlug: string;
   hop?: Partial<BaseHopType>;
+  aromas: CharacteristicAroma[];
 }

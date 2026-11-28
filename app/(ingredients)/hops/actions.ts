@@ -153,6 +153,7 @@ export async function createHopSensoryPanel(prev: any, formData: FormData) {
     dank,
     ...data
   } = reduceUnits(v.data);
+  const aromaIds = v.data.aromaIds;
   const reduced = Object.fromEntries(
     Object.entries({
       citrus,
@@ -176,8 +177,13 @@ export async function createHopSensoryPanel(prev: any, formData: FormData) {
       dank,
     }).map(([k, v]) => [k, v / 10]),
   );
+  console.log(aromaIds);
   const res = await prisma.hopSensoryPanel.create({
-    data: { ...data, ...reduced },
+    data: {
+      ...data,
+      ...reduced,
+      aromas: { connect: (aromaIds ?? []).map((id) => ({ id })) },
+    },
     include: {
       hop: { select: { id: true, name: true, slug: true } },
     },
@@ -217,6 +223,7 @@ export async function updateHopSensoryPanel(prev: any, formData: FormData) {
     pomme,
     onionGarlic,
     dank,
+    aromaIds: _aromaIds,
     ...data
   } = reduceUnits(v.data);
   const reduced = Object.fromEntries(
@@ -242,9 +249,14 @@ export async function updateHopSensoryPanel(prev: any, formData: FormData) {
       dank,
     }).map(([k, v]) => [k, v / 10]),
   );
+  const aromaIds = v.data.aromaIds;
   const res = await prisma.hopSensoryPanel.update({
     where: { id },
-    data: { ...data, ...reduced },
+    data: {
+      ...reduced,
+      ...data,
+      aromas: { connect: (aromaIds ?? []).map((id) => ({ id })) },
+    },
     include: {
       hop: { select: { id: true, name: true, slug: true } },
     },

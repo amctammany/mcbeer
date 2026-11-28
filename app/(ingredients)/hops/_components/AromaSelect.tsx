@@ -1,19 +1,25 @@
+import { AromaGroups, CharacteristicAroma } from "@/generated/prisma/client";
+import clsx from "clsx";
+import { UseFormRegisterReturn } from "react-hook-form";
+
 export const AromaSelect = ({
   className,
-  //label,
-  //group,
-  aromas,
+  label,
+  group,
+  aromas: _aromas,
   ...props
 }: UseFormRegisterReturn & {
   className?: string;
-  aromas: CharacteristicAroma[];
+  aromas?: CharacteristicAroma[];
   group?: AromaGroups;
   label?: React.ReactNode;
 }) => {
+  console.log({ _aromas, group, label });
+  const aromas = _aromas?.filter(({ group: _g }) => group === _g);
   return (
     <div className={clsx("w-full", className)}>
-      <div className="flex overflow-x-scroll scrollbar-h-0 scrollbar gap-x-2">
-        {aromas.map((aroma) => (
+      <div className="flex overflow-x-auto scrollbar-none gap-x-2">
+        {(aromas || []).map((aroma) => (
           <div
             key={aroma.id}
             className="w-fit h-6 flex border b-1 rounded-lg  "

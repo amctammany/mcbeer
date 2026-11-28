@@ -1,3 +1,13 @@
+import { Field, FieldLabel } from "@/components/ui/field";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import clsx from "clsx";
+
 export type SensorySelectProps = {
   currentPanelId?: string;
   className?: string;

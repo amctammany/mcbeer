@@ -82,3 +82,6 @@ export function toPercent(obj: Record<string, number | undefined | null>) {
     {} as Record<string, number | null>,
   );
 }
+export function lowerFirst(str: string) {
+  return str[0].toLowerCase() + str.slice(1);
+}

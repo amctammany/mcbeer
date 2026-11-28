@@ -19,6 +19,11 @@ import {
 } from "@/types/Ingredient";
 import clsx from "clsx";
 import { FormProvider, useForm, useFormContext } from "react-hook-form";
+import AromaSelect from "../AromaSelect";
+import { use, useContext } from "react";
+import { IngredientContext } from "@/contexts/IngredientContext";
+import { CharacteristicAroma } from "@/generated/prisma/client";
+import { lowerFirst } from "@/lib/utils";
 
 export type HopSensoryFormContainerProps<S = unknown> = {
   src?: HopSensoryPanelType;
@@ -53,6 +58,7 @@ export function HopSensoryFormContainer({
     onionGarlic,
     dank,
     hop,
+    aromas,
     createdAt,
     purchaseDate,
     ...rest
@@ -115,7 +121,7 @@ export type HopSensoryFormProps = {
   //   countries: string[];
   action?: any;
 };
-const aromas: Partial<Record<keyof HopSensoryInputType, string>> = {
+const aromaGroups: Partial<Record<Uncapitalize<AromaGroups>, string>> = {
   citrus: "Citrus",
   sweetAromatic: "Sweet Aromatic",
   floral: "Floral",
@@ -139,6 +145,9 @@ const aromas: Partial<Record<keyof HopSensoryInputType, string>> = {
 const tenScale = makeRadioRange(10);
 export function HopSensoryForm({ src }: HopSensoryFormProps) {
   const { register, control } = useFormContext<HopSensoryInputType>();
+  const i = useContext(IngredientContext);
+  const aromas = use(i.aromasPromise) as CharacteristicAroma[];
+  const aromaRegister = register("aromaIds");
   return (
     <div className={clsx({ hidden: src?.id === "undefined" })}>
       <h2>{src?.hop?.name ?? "HopSensory"}</h2>
@@ -167,25 +176,19 @@ export function HopSensoryForm({ src }: HopSensoryFormProps) {
           <TextAreaField name="characteristics" label="Characteristics" />
         </Section>
         <Section title="Aromas" className="lg:col-span-2 ">
-          <div className="lg:grid lg:grid-cols-2">
-            <div className="*:p-0 *:border-b-2">
-              {Object.entries(aromas).map(([name, label]) => (
+          <div className="*:p-0 *:border-b-2">
+            {Object.values(AromaGroups).map((name) => (
+              <div key={name} className="grid lg:grid-flow-col lg:grid-cols-2">
                 <RadioGroupField
                   defaultValue={0}
-                  key={name}
-                  name={name}
-                  label={label}
+                  name={lowerFirst(name)}
+                  label={name}
                   orientation="responsive"
                   options={tenScale}
                 />
-              ))}
-            </div>
-
-            <div className="*:p-0 *:border-b-2">
-              {Object.entries(aromas).map(([name, label]) => (
-                <span>Characteristic aroma: {label}</span>
-              ))}
-            </div>
+                <AromaSelect aromas={aromas} group={name} {...aromaRegister} />
+              </div>
+            ))}
           </div>
         </Section>
       </div>

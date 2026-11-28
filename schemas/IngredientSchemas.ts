@@ -43,6 +43,7 @@ export const hopSensoryPanelSchema = zfd.formData({
   source: zfd.text(z.string().optional()),
   userId: zfd.text(z.string()),
   hopSlug: zfd.text(z.string()),
+  aromaIds: zfd.repeatable(),
   citrus: zfd.numeric(z.number().min(0).max(10).default(0)),
   floral: zfd.numeric(z.number().min(0).max(10).default(0)),
   fruity: zfd.numeric(z.number().min(0).max(10).default(0)),
