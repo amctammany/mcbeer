@@ -135,19 +135,17 @@ export function HopSensoryForm({ src }: HopSensoryFormProps) {
   return (
     <div>
       <h2>{src.hop?.name ?? "HopSensory"}</h2>
-      <div className="m-0 lg:m-2 lg:p-2 lg:gap-2 *:mb-1 *:px-2 grid  lg:grid-cols-2">
-        <div className="*:mb-4">
-          <Section title="General">
-            <input type="hidden" {...register("id")} />
-            <input type="hidden" {...register("userId")} />
-            <input type="hidden" {...register("hopSlug")} />
-            <input type="hidden" {...register("source")} value="user" />
-            <TextField name="producer" label="Producer" />
-            <TextField name="year" label="Year" />
-            <TextAreaField name="notes" label="Notes" />
-            <TextAreaField name="characteristics" label="Characteristics" />
-          </Section>
-        </div>
+      <div className="m-0 lg:m-2 lg:p-2 *:mb-1 *:m-2 gap-2 grid  lg:grid-cols-2">
+        <Section title="General">
+          <input type="hidden" {...register("id")} />
+          <input type="hidden" {...register("userId")} />
+          <input type="hidden" {...register("hopSlug")} />
+          <input type="hidden" {...register("source")} value="user" />
+          <TextField name="producer" label="Producer" />
+          <TextField name="year" label="Year" />
+          <TextAreaField name="notes" label="Notes" />
+          <TextAreaField name="characteristics" label="Characteristics" />
+        </Section>
         <Section title="Aromas">
           <div className="*:p-0 *:border-b-2">
             {Object.entries(aromas).map(([name, label]) => (

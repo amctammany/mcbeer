@@ -22,7 +22,7 @@ export default function Section({
         </h3>
         <div className="shrink">{actions}</div>
       </div>
-      <div className="p-0 m-0">{children}</div>
+      <div className="p-0 m-1">{children}</div>
     </div>
   );
 }
