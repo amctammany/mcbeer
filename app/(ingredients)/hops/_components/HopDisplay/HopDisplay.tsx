@@ -23,7 +23,7 @@ export function HopDisplay({ src, userId, prefs }: HopDisplayProps) {
         <HopPropertiesTab src={src} />
       </Suspense>
       <Suspense fallback={<div>Loading...</div>}>
-        <HopSensoryPanel src={src} userId={userId} />
+        <HopSensoryPanel src={src} userId={userId} className="lg:col-span-2" />
       </Suspense>
     </div>
   );

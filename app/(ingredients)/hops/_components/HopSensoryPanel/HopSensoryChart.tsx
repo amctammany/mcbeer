@@ -17,6 +17,10 @@ const chartConfig = {
     label: "User",
     color: "var(--chart-3)",
   },
+  owned: {
+    label: "Owned",
+    color: "var(--chart-1)",
+  },
 
   crosby: {
     label: "Crosby",
@@ -42,8 +46,9 @@ export type HopSensoryChartProps = {
 };
 export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
   const data = Object.entries(_data).map(
-    ([aroma, { value, avg, crosby, yakimachief, user, expert }]) => ({
+    ([aroma, { value, avg, crosby, owned, yakimachief, user, expert }]) => ({
       aroma,
+      owned: (owned ?? 0) * 10,
       value: (value ?? 0) * 10,
       crosby: (crosby ?? 0) * 10,
       yakimachief: (yakimachief ?? 0) * 10,
@@ -53,6 +58,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
     }),
   );
   const useUser = data.every(({ user }) => user !== undefined);
+  const useOwned = data.every(({ owned }) => owned !== undefined);
   const useAvg = data.every(({ avg }) => avg !== undefined);
   const useCrosby = data.every(({ crosby }) => crosby !== undefined);
   const useYakimaChief = data.every(
@@ -64,6 +70,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
       yakimachief !== undefined || crosby !== undefined,
   );
 
+  const [showOwned, setShowOwned] = useState<boolean>(useOwned);
   const [showUser, setShowUser] = useState<boolean>(useUser);
   const [showAvg, setShowAvg] = useState<boolean>(useAvg);
 
@@ -74,9 +81,9 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
   const handleClick: any = (index: number) => () => {
     console.log(index);
     if (index === 1) setShowAvg((old) => !old);
-    if (index === 2) setShowUser((old) => !old);
-    // if (index === 2) setShowExpert((old) => !old);
-    if (index === 3) setShowYakimaChief((old) => !old);
+    if (index === 3) setShowUser((old) => !old);
+    if (index === 2) setShowOwned((old) => !old);
+    if (index === 4) setShowYakimaChief((old) => !old);
     if (index === 0) setShowCrosby((old) => !old);
   };
   const renderLegend: any = (props: { payload: any[] }) => {
@@ -85,9 +92,9 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
     const getChecked = (index: number) => {
       if (index === 0) return showCrosby;
       if (index === 1) return showAvg;
-      if (index === 2) return showUser;
-      // if (index === 2) return showExpert;
-      if (index === 3) return showYakimaChief;
+      if (index === 2) return showOwned;
+      if (index === 3) return showUser;
+      if (index === 4) return showYakimaChief;
       return false;
     };
 
@@ -134,7 +141,7 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
   return (
     <ChartContainer
       config={chartConfig}
-      className="mx-auto aspect-square max-h-[850px]"
+      className="mx-auto aspect-square max-h-[550px]"
     >
       <RadarChart data={data} responsive>
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
@@ -157,6 +164,14 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
           name="User"
           dataKey="user"
           fill="var(--color-user)"
+          fillOpacity={0.7}
+        />
+
+        <Radar
+          className={showOwned ? "" : "hidden"}
+          name="Owned"
+          dataKey="owned"
+          fill="var(--color-owned)"
           fillOpacity={0.7}
         />
         <Radar

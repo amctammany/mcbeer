@@ -25,6 +25,7 @@ const SensoryToolbar = ({ src }: { src: AdjustedHopType }) => {
 export type HopSensoryPanelProps = {
   src: AdjustedHopType;
   userId?: string;
+  className?: string;
   user?: BaseUser;
 };
 export const aromaGroups: Uncapitalize<
@@ -89,7 +90,11 @@ function makeAvgChartData(src: AdjustedHopType) {
     return acc;
   }, {} as HopSensoryChartData);
 }
-export function HopSensoryPanel({ src, userId }: HopSensoryPanelProps) {
+export function HopSensoryPanel({
+  src,
+  userId,
+  className,
+}: HopSensoryPanelProps) {
   const data = makeAvgChartData(src!);
   const yakimaPanels = (src.hopSensoryPanels ?? []).filter(
     (panel) => panel.source === "yakimachief",
@@ -99,19 +104,26 @@ export function HopSensoryPanel({ src, userId }: HopSensoryPanelProps) {
   );
 
   const userPanels = (src.hopSensoryPanels ?? []).filter(
-    (panel) => userId && panel.userId === userId,
+    (panel) => panel.source === "user",
   );
-  console.log({ userPanels, userId });
+  const ownedPanels = (src.hopSensoryPanels ?? []).filter(
+    (panel) => panel.source === "user" && panel.userId === userId,
+  );
 
   if (userPanels.length > 0) addMultipleToChartData(data, userPanels, "user");
+  if (ownedPanels.length > 0)
+    addMultipleToChartData(data, ownedPanels, "owned");
   if (yakimaPanels.length > 0)
     addMultipleToChartData(data, yakimaPanels, "yakimachief");
   if (crosbyPanels.length > 0)
     addMultipleToChartData(data, crosbyPanels, "crosby");
 
-  console.log(data);
   return (
-    <Section title="Sensory" actions={<SensoryToolbar src={src} />}>
+    <Section
+      title="Sensory"
+      actions={<SensoryToolbar src={src} />}
+      className={className}
+    >
       <HopSensoryChart data={data} src={src} />
     </Section>
   );

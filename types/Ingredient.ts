@@ -131,6 +131,7 @@ export type AdjustedFermentableType = AmountFields<
 export type HopSensoryData = {
   value?: number;
   expert?: number;
+  owned?: number;
   yakimachief?: number;
   crosby?: number;
   user?: number;
