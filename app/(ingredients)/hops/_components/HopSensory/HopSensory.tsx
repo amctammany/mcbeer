@@ -70,16 +70,20 @@ export default function HopSensory({
 }: HopSensoryProps) {
   const idMap = _src.reduce<Record<string, { label: string; value: number }>>(
     (acc, s, i) => {
-      if (s.id) acc[s.id] = { label: s.id, value: i };
+      if (s.id)
+        acc[s.id] = {
+          label: s.id === "new" ? "Create New Panel" : s.id,
+          value: i,
+        };
       return acc;
     },
     {},
   );
   const id = "hopSensoryPanelPath";
-  console.log({ idMap, _src });
   const [currentPanelId, setCurrentPanelId] = useState<string | undefined>(
     undefined,
   );
+  console.log({ idMap, _src, currentPanelId });
   const items = [...Object.values(idMap)];
   const source = useMemo(
     () =>
@@ -92,6 +96,7 @@ export default function HopSensory({
   // _src.length > 0 ? _src[0] : ({ id: undefined } as HopSensoryPanelType);
   // console.log(src);
   const onValueChange = (v: any, e: any) => {
+    console.log({ v, e });
     if (v === "new") setCurrentPanelId(v);
     const id = _src[v]?.id;
     console.log({ v, e, id });

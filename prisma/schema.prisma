@@ -385,6 +385,8 @@ model HopSensoryPanel {
   batchInfo     String?
   lotNumber     String?
   notes         String?
+  createdAt     DateTime?             @default(now())
+  purchaseDate  DateTime?
   hop           Hop                   @relation(fields: [hopSlug], references: [slug])
   user          User?                 @relation(fields: [userId], references: [id])
   aromas        CharacteristicAroma[]
