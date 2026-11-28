@@ -14,6 +14,50 @@ import { InputGroup } from "@/components/ui/input-group";
 import { Field, FieldLabel } from "@/components/ui/field";
 import clsx from "clsx";
 
+type SensorySelectProps = {
+  currentPanelId?: string;
+  className?: string;
+  orientation?: "horizontal" | "vertical" | "responsive";
+  onValueChange?: any;
+  // items: Record<string, { label: string; value: string | number }>[];
+  items: { label: string | number; value: string | number }[];
+};
+const SensorySelect = ({
+  orientation = "horizontal",
+  currentPanelId,
+  onValueChange,
+  className,
+  items,
+}: SensorySelectProps) => {
+  return (
+    <Field orientation={orientation} className={clsx("", className)}>
+      <FieldLabel>Current Sensory Panel</FieldLabel>
+      <Select
+        // name={name}
+        value={currentPanelId ?? ""}
+        onValueChange={onValueChange}
+        items={items}
+      >
+        <SelectTrigger
+          // id={id}
+          // aria-invalid={fieldState.invalid}
+          // aria-label={field.value}
+          className="min-w-30  grow"
+        >
+          <SelectValue placeholder="Select Sensory Panel" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={undefined} />
+          {items.map(({ label, value }) => (
+            <SelectItem key={label} value={value as any}>
+              <div className=" grow text-center">{label as any}</div>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
+  );
+};
 export type HopSensoryProps = {
   src: HopSensoryPanelType[];
   create: any;
@@ -32,11 +76,11 @@ export default function HopSensory({
     {},
   );
   const id = "hopSensoryPanelPath";
-  console.log(_src);
+  console.log({ idMap, _src });
   const [currentPanelId, setCurrentPanelId] = useState<string | undefined>(
     undefined,
   );
-  const items = Object.values(idMap);
+  const items = [...Object.values(idMap)];
   const source = useMemo(
     () =>
       currentPanelId !== undefined
@@ -48,6 +92,7 @@ export default function HopSensory({
   // _src.length > 0 ? _src[0] : ({ id: undefined } as HopSensoryPanelType);
   // console.log(src);
   const onValueChange = (v: any, e: any) => {
+    if (v === "new") setCurrentPanelId(v);
     const id = _src[v]?.id;
     console.log({ v, e, id });
     if (id) setCurrentPanelId(id);
@@ -66,36 +111,13 @@ export default function HopSensory({
             Pick a Panel
           </h2>
           <div className="mx-auto w-1/2 h-1/2">
-            <Field className="w-full p-4 bg-white">
-              <FieldLabel>Current Sensory Panel</FieldLabel>
-              <Select
-                // name={name}
-                value={
-                  currentPanelId !== undefined
-                    ? items[idMap?.[currentPanelId].value].label
-                    : items[0]?.label
-                }
-                onValueChange={onValueChange}
-                items={items}
-              >
-                <SelectTrigger
-                  id={id}
-                  // aria-invalid={fieldState.invalid}
-                  // aria-label={field.value}
-                  className="min-w-30  grow"
-                >
-                  <SelectValue placeholder="Select Sensory Panel" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={0}>New Panel</SelectItem>
-                  {items.map(({ label, value }) => (
-                    <SelectItem key={label} value={value as any}>
-                      <div className=" grow text-center">{label as any}</div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
+            <SensorySelect
+              className="w-full p-4 bg-white"
+              orientation="responsive"
+              items={items}
+              currentPanelId={currentPanelId}
+              onValueChange={onValueChange}
+            />
           </div>
         </div>
       </div>
@@ -103,32 +125,11 @@ export default function HopSensory({
       <HopSensoryFormContainer src={source} action={action}>
         <HopSensoryToolbar slug={source?.hopSlug}>
           <div className="z-200 relative bg-white">
-            <Field>
-              <Select
-                // name={name}
-                value={currentPanelId ?? items[0]?.label}
-                onValueChange={onValueChange}
-                items={items}
-              >
-                <SelectTrigger
-                  id={id}
-                  // aria-invalid={fieldState.invalid}
-                  // aria-label={field.value}
-                  className="min-w-30  grow"
-                >
-                  <SelectValue placeholder="Select Sensory Panel" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={0}>New Panel</SelectItem>
-                  {JSON.stringify(items)}
-                  {items.map(({ label, value }) => (
-                    <SelectItem key={label} value={value as any}>
-                      <div className=" grow text-center">{label as any}</div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
+            <SensorySelect
+              items={items}
+              currentPanelId={currentPanelId}
+              onValueChange={onValueChange}
+            />
           </div>
         </HopSensoryToolbar>
         <HopSensoryForm src={source} />
