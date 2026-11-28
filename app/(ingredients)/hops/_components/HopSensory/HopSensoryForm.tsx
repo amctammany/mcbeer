@@ -17,10 +17,11 @@ import {
   HopType,
 } from "@/types/Ingredient";
 import { kAPIErrorHeaderSymbol } from "better-auth";
-import { useFormContext } from "react-hook-form";
+import clsx from "clsx";
+import { FormProvider, useForm, useFormContext } from "react-hook-form";
 
 export type HopSensoryFormContainerProps<S = unknown> = {
-  src: HopSensoryPanelType;
+  src?: HopSensoryPanelType;
   // preferences: UserPreferencesType;
   action: (state: S, formData: FormData) => Promise<S> | S;
   children?: React.ReactNode | React.ReactNode[];
@@ -53,32 +54,34 @@ export function HopSensoryFormContainer({
     dank,
     hop,
     ...rest
-  } = src;
-  const adj = Object.entries({
-    // id,
-    citrus,
-    floral,
-    melon,
-    earthy,
-    fruity,
-    menthol,
-    sweetAromatic,
-    vegetal,
-    grassy,
-    driedFruit,
-    herbal,
-    berry,
-    stoneFruit,
-    spicy,
-    tropical,
-    woody,
-    pomme,
-    onionGarlic,
-    dank,
-  }).reduce<Record<string, number | string | undefined>>((acc, [k, v]) => {
-    acc[k] = (v ?? 0) * 10;
-    return acc;
-  }, rest);
+  } = src ?? {};
+  const adj = src
+    ? Object.entries({
+        // id,
+        citrus,
+        floral,
+        melon,
+        earthy,
+        fruity,
+        menthol,
+        sweetAromatic,
+        vegetal,
+        grassy,
+        driedFruit,
+        herbal,
+        berry,
+        stoneFruit,
+        spicy,
+        tropical,
+        woody,
+        pomme,
+        onionGarlic,
+        dank,
+      }).reduce<Record<string, number | string | undefined>>((acc, [k, v]) => {
+        acc[k] = (v ?? 0) * 10;
+        return acc;
+      }, rest)
+    : undefined;
   // console.log("hopSensFormCont", { src });
   // const [state, formAction] = useActionState<any, FormData>(action, null);
   // const form = useForm({
@@ -92,7 +95,7 @@ export function HopSensoryFormContainer({
   // const [state, formAction] = useActionState<any, FormData>(action, null);
   // console.log(action, src);
   console.log({ src, adj });
-  return (
+  return src ? (
     <Form
       action={action}
       src={adj}
@@ -100,11 +103,13 @@ export function HopSensoryFormContainer({
     >
       {children}
     </Form>
+  ) : (
+    <FormProvider {...useForm()}>{children}</FormProvider>
   );
 }
 export type HopSensoryFormProps = {
   // preferences: UserPreferencesType;
-  src: HopSensoryPanelType;
+  src?: HopSensoryPanelType;
   //   countries: string[];
   action?: any;
 };
@@ -133,16 +138,24 @@ const tenScale = makeRadioRange(10);
 export function HopSensoryForm({ src }: HopSensoryFormProps) {
   const { register, control } = useFormContext<HopSensoryInputType>();
   return (
-    <div>
-      <h2>{src.hop?.name ?? "HopSensory"}</h2>
-      <div className="m-0 lg:m-2 lg:p-2 *:mb-1 *:m-2 gap-2 grid  lg:grid-cols-2">
+    <div className={clsx({ hidden: src?.id === "undefined" })}>
+      <h2>{src?.hop?.name ?? "HopSensory"}</h2>
+      <div
+        inert={!src}
+        className={clsx(
+          "relative",
+          "m-0 lg:m-2 lg:p-2 *:mb-1 *:m-2 gap-2 grid  lg:grid-cols-2",
+          { "bg-gray-500": !src },
+          { "*:opacity-15": !src },
+        )}
+      >
         <Section title="General">
           <input type="hidden" {...register("id")} />
           <input type="hidden" {...register("userId")} />
           <input type="hidden" {...register("hopSlug")} />
           <input type="hidden" {...register("source")} value="user" />
           <TextField name="producer" label="Producer" />
-          <TextField name="year" label="Year" />
+          <TextField type="number" name="year" label="Year" />
           <TextAreaField name="notes" label="Notes" />
           <TextAreaField name="characteristics" label="Characteristics" />
         </Section>

@@ -30,7 +30,7 @@ import {
 
 export type FormProps<T extends FieldValues> = {
   action: any;
-  src: T;
+  src?: T;
   decorator?: (data: FormData) => FormData;
   // mask?: any;
   // preferences: UserPreferencesType;
@@ -47,7 +47,7 @@ export function Form<T extends FieldValues>({
   clientCb,
   toolbar,
   modals,
-  src,
+  src = {} as T,
   submitCb,
   // mask = {},
   decorator,
@@ -78,16 +78,17 @@ export function Form<T extends FieldValues>({
   }, [_state]);
   useEffect(() => {
     // console.log("src changed", src);
-    setState((old) => ({
-      ...old,
-      data: adjustUnits({
-        src,
-        mask,
-        prefs: preferenceContext,
-        inline: false,
-        dir: true,
-      }),
-    }));
+    if (src)
+      setState((old) => ({
+        ...old,
+        data: adjustUnits({
+          src,
+          mask,
+          prefs: preferenceContext,
+          inline: false,
+          dir: true,
+        }),
+      }));
   }, [src]);
 
   const form = useForm({

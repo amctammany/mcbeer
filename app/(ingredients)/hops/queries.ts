@@ -116,16 +116,15 @@ export const getHopSensoryPanels = async ({
       },
     },
   });
+  const hop = await prisma.hop.findFirst({
+    where: {
+      slug,
+    },
+  });
+  const newPanel = { id: "new", source: "user", userId, hopSlug: slug, hop };
   // console.log(res);
   if (res.length === 0) {
-    const hop = await prisma.hop.findFirst({
-      where: {
-        slug,
-      },
-    });
-    return [
-      { source: "user", userId, hopSlug: slug, hop },
-    ] as HopSensoryPanelType[];
+    return [newPanel] as HopSensoryPanelType[];
   }
-  return res as HopSensoryPanelType[];
+  return [newPanel, ...res] as HopSensoryPanelType[];
 };

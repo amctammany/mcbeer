@@ -149,5 +149,5 @@ export interface HopSensoryPanelType extends Omit<
   id?: string;
   userId: string;
   hopSlug: string;
-  hop?: Partial<HopType>;
+  hop?: Partial<BaseHopType>;
 }
