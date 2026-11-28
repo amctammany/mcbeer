@@ -116,44 +116,42 @@ export function RadioGroupField<T extends FieldValues>({
               data-invalid={fieldState.invalid}
               className="flex rid-flow-row items-center gap-1 *:first:rounded-l-md *:last:rounded-r-md flex-ol lg:flx-row"
             >
-              <FieldLabel className="my-auto flex-1 grid text-center md:text-left text-sm md:text-base mx-auto">
-                {label}
-              </FieldLabel>
-              <div className="w-fit lex-2">
-                <RadioGroup
-                  name={field.name}
-                  defaultValue={defaultValue ?? options?.[0].id}
-                  value={field.value ?? defaultValue ?? options?.[0].id}
-                  onValueChange={onValueChange(field.onChange)}
-                  aria-invalid={fieldState.invalid}
-                  className={clsx(
-                    "grid grid-flow-col grid-cols-11 justify-items-stretch",
-                    "gap-0  border-black rounded-lg border-2",
-                    className,
-                  )}
-                >
-                  {(options ?? []).map((opt) => (
-                    <div key={opt.id} className="group/radio-group-itm grid">
-                      <RadioGroupItem
-                        inert
-                        value={opt.id}
-                        id={`${id}-${opt.id}`}
-                        className="hidden "
-                      />
-
-                      <label
-                        htmlFor={`${id}-${opt.id}`}
-                        className="block p-1 md:px-2 md:py-2 text-sm md:text-base cursor-pointer text-center peer-checked:bg-blue-500 group-has-checked/radio-group-itm:bg-blue-500 group-has-checked/radio-group-itm:text-white w-full rounded-md"
-                      >
-                        {opt.title}
-                      </label>
-                    </div>
-                  ))}
-                </RadioGroup>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
+              <FieldContent>
+                <FieldLabel className="my-auto w-fit flex-1 grid text-center md:text-left text-sm md:text-base mx-auto">
+                  {label}
+                </FieldLabel>
+              </FieldContent>
+              <RadioGroup
+                name={field.name}
+                defaultValue={defaultValue ?? options?.[0].id}
+                value={field.value ?? defaultValue ?? options?.[0].id}
+                onValueChange={onValueChange(field.onChange)}
+                aria-invalid={fieldState.invalid}
+                className={clsx(
+                  "grid grid-flow-col grid-cols-11 justify-items-stretch",
+                  "gap-0  border-black rounded-lg border-2",
+                  className,
                 )}
-              </div>
+              >
+                {(options ?? []).map((opt) => (
+                  <div key={opt.id} className="group/radio-group-itm grid">
+                    <RadioGroupItem
+                      inert
+                      value={opt.id}
+                      id={`${id}-${opt.id}`}
+                      className="hidden "
+                    />
+
+                    <label
+                      htmlFor={`${id}-${opt.id}`}
+                      className="block p-1 md:px-2 md:py-2 text-sm md:text-base cursor-pointer text-center peer-checked:bg-blue-500 group-has-checked/radio-group-itm:bg-blue-500 group-has-checked/radio-group-itm:text-white w-full rounded-md"
+                    >
+                      {opt.title}
+                    </label>
+                  </div>
+                ))}
+              </RadioGroup>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           </FieldGroup>
         </div>
