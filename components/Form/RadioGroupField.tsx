@@ -58,7 +58,7 @@ export type RadioGroupFieldProps<T extends FieldValues> = {
   ref?: any;
 };
 export function makeRadioRange(max: number, offset = 0) {
-  const a = Array.from({ length: max }, (_, index) => index + offset);
+  const a = Array.from({ length: max + 1 }, (_, index) => index + offset);
   return makeRadioOptions(
     a.reduce(
       (acc, n) => {
@@ -110,49 +110,52 @@ export function RadioGroupField<T extends FieldValues>({
       control={control}
       render={({ field, fieldState }) => (
         <div className="grid *:first:gro">
-          <Field
-            orientation={orientation}
-            data-invalid={fieldState.invalid}
-            className="flex items-center gap-1 *:first:rounded-l-md *:last:rounded-r-md"
-          >
-            <FieldLabel className="my-auto flex-1">
-              <Label className="lock text-left">{label}</Label>
-            </FieldLabel>
+          <FieldGroup>
+            <Field
+              orientation={orientation}
+              data-invalid={fieldState.invalid}
+              className="flex rid-flow-row items-center gap-1 *:first:rounded-l-md *:last:rounded-r-md flex-ol lg:flx-row"
+            >
+              <FieldLabel className="my-auto flex-1 grid text-center md:text-left text-sm md:text-base mx-auto">
+                {label}
+              </FieldLabel>
+              <div className="w-fit lex-2">
+                <RadioGroup
+                  name={field.name}
+                  defaultValue={defaultValue ?? options?.[0].id}
+                  value={field.value ?? defaultValue ?? options?.[0].id}
+                  onValueChange={onValueChange(field.onChange)}
+                  aria-invalid={fieldState.invalid}
+                  className={clsx(
+                    "grid grid-flow-col grid-cols-11 justify-items-stretch",
+                    "gap-0  border-black rounded-lg border-2",
+                    className,
+                  )}
+                >
+                  {(options ?? []).map((opt) => (
+                    <div key={opt.id} className="group/radio-group-itm grid">
+                      <RadioGroupItem
+                        inert
+                        value={opt.id}
+                        id={`${id}-${opt.id}`}
+                        className="hidden "
+                      />
 
-            <div>
-              <RadioGroup
-                name={field.name}
-                defaultValue={defaultValue ?? options?.[0].id}
-                value={field.value ?? defaultValue ?? options?.[0].id}
-                onValueChange={onValueChange(field.onChange)}
-                aria-invalid={fieldState.invalid}
-                className={clsx(
-                  "grid-flow-col justify-items-stretch",
-                  "gap-0 *:not-last:border-r-4 border-black rounded-lg border-2",
-                  className,
+                      <label
+                        htmlFor={`${id}-${opt.id}`}
+                        className="block p-1 md:px-2 md:py-2 text-sm md:text-base cursor-pointer text-center peer-checked:bg-blue-500 group-has-checked/radio-group-itm:bg-blue-500 group-has-checked/radio-group-itm:text-white w-full rounded-md"
+                      >
+                        {opt.title}
+                      </label>
+                    </div>
+                  ))}
+                </RadioGroup>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
                 )}
-              >
-                {(options ?? []).map((opt) => (
-                  <div key={opt.id} className="flex group/radio-group-itm">
-                    <RadioGroupItem
-                      inert
-                      value={opt.id}
-                      id={`${id}-${opt.id}`}
-                      className="hidden "
-                    />
-
-                    <label
-                      htmlFor={`${id}-${opt.id}`}
-                      className="px-4 py-2 cursor-pointer text-center peer-checked:bg-blue-500 group-has-checked/radio-group-itm:bg-blue-500 group-has-checked/radio-group-itm:text-white"
-                    >
-                      {opt.title}
-                    </label>
-                  </div>
-                ))}
-              </RadioGroup>
-            </div>
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-          </Field>
+              </div>
+            </Field>
+          </FieldGroup>
         </div>
       )}
     />

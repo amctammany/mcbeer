@@ -156,6 +156,7 @@ export function HopSensoryForm({ src }: HopSensoryFormProps) {
                 key={name}
                 name={name}
                 label={label}
+                orientation="responsive"
                 options={tenScale}
               />
             ))}
