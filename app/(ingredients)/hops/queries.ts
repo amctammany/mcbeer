@@ -111,6 +111,13 @@ export const getHopSensoryPanels = async ({
       hopSlug: slug,
     },
     include: {
+      aromas: {
+        select: {
+          id: true,
+          name: true,
+          group: true,
+        },
+      },
       hop: {
         select: {
           id: true,

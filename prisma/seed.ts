@@ -38,6 +38,8 @@ async function yakimaSeed() {
   await prisma.characteristicAroma.deleteMany({});
   await prisma.hopSensoryPanel.deleteMany({ where: { source: "yakimachief" } });
   const o: Record<AromaGroups, string[]> = {
+    Menthol: [],
+    Fruity: [],
     DriedFruit: ["Date", "Dried Apricot", "Dried Fig", "Raisin"],
     Berry: ["Black Currant", "Blueberry", "Grape", "Raspberry", "Strawberry"],
     StoneFruit: ["Apricot", "Cherry", "Peach", "Plum"],
@@ -107,8 +109,10 @@ async function yakimaSeed() {
               | "id"
               | "notes"
               | "producer"
+              | "createdAt"
               | "batchInfo"
               | "hopSlug"
+              | "purchaseDate"
               | "lotNumber"
               | "year"
               | "userId"
@@ -122,6 +126,8 @@ async function yakimaSeed() {
             | "id"
             | "notes"
             | "producer"
+            | "createdAt"
+            | "purchaseDate"
             | "batchInfo"
             | "hopSlug"
             | "lotNumber"

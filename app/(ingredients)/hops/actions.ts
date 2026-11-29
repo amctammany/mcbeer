@@ -259,6 +259,7 @@ export async function updateHopSensoryPanel(prev: any, formData: FormData) {
     },
     include: {
       hop: { select: { id: true, name: true, slug: true } },
+      aromas: { select: { group: true, name: true } },
     },
   });
   console.log(res);

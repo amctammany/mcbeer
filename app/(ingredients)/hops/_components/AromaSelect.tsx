@@ -1,6 +1,7 @@
 import { AromaGroups, CharacteristicAroma } from "@/generated/prisma/client";
+import { HopSensoryPanelType } from "@/types/Ingredient";
 import clsx from "clsx";
-import { UseFormRegisterReturn } from "react-hook-form";
+import { useFormContext, UseFormRegisterReturn } from "react-hook-form";
 
 export const AromaSelect = ({
   className,
@@ -14,7 +15,10 @@ export const AromaSelect = ({
   group?: AromaGroups;
   label?: React.ReactNode;
 }) => {
-  console.log({ _aromas, group, label });
+  const { getValues } = useFormContext<HopSensoryPanelType>();
+  // console.log({ _aromas, group, label });
+  const selected = getValues();
+  console.log(selected);
   const aromas = _aromas?.filter(({ group: _g }) => group === _g);
   return (
     <div className={clsx("w-full", className)}>

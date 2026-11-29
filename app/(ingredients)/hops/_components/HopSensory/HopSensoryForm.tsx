@@ -85,11 +85,15 @@ export function HopSensoryFormContainer({
         pomme,
         onionGarlic,
         dank,
-      }).reduce<Record<string, number | string | undefined>>((acc, [k, v]) => {
-        acc[k] = (v ?? 0) * 10;
-        return acc;
-      }, rest)
+      }).reduce<Record<string, number | string | undefined | string[]>>(
+        (acc, [k, v]) => {
+          acc[k] = (v ?? 0) * 10;
+          return acc;
+        },
+        rest,
+      )
     : undefined;
+  if (adj) adj.aromas = (aromas ?? []).map(({ id }) => id);
   // console.log("hopSensFormCont", { src });
   // const [state, formAction] = useActionState<any, FormData>(action, null);
   // const form = useForm({
@@ -147,7 +151,10 @@ export function HopSensoryForm({ src }: HopSensoryFormProps) {
   const { register, control } = useFormContext<HopSensoryInputType>();
   const i = useContext(IngredientContext);
   const aromas = use(i.aromasPromise) as CharacteristicAroma[];
-  const aromaRegister = register("aromaIds");
+  // const aromaRegister = register("aromaIds");
+  const aromaRegister = register("aromaIds", {
+    value: (src?.aromas ?? []).map(({ id }) => id),
+  });
   return (
     <div className={clsx({ hidden: src?.id === "undefined" })}>
       <h2>{src?.hop?.name ?? "HopSensory"}</h2>
