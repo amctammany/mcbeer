@@ -93,7 +93,7 @@ export function HopSensoryFormContainer({
         rest,
       )
     : undefined;
-  if (adj) adj.aromas = (aromas ?? []).map(({ id }) => id);
+  if (adj) adj.aromaIds = (aromas ?? []).map(({ id }) => id);
   // console.log("hopSensFormCont", { src });
   // const [state, formAction] = useActionState<any, FormData>(action, null);
   // const form = useForm({
@@ -108,11 +108,7 @@ export function HopSensoryFormContainer({
   // console.log(action, src);
   console.log({ src, adj });
   return src ? (
-    <Form
-      action={action}
-      src={adj}
-      // formProps={{ defaultValues: src, errors: state?.errors }}
-    >
+    <Form action={action} src={adj}>
       {children}
     </Form>
   ) : (

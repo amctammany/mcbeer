@@ -18,7 +18,7 @@ export const AromaSelect = ({
   const { getValues } = useFormContext<HopSensoryPanelType>();
   // console.log({ _aromas, group, label });
   const selected = getValues();
-  console.log(selected);
+  // console.log(selected);
   const aromas = _aromas?.filter(({ group: _g }) => group === _g);
   return (
     <div className={clsx("w-full", className)}>

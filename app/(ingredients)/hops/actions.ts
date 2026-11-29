@@ -255,7 +255,8 @@ export async function updateHopSensoryPanel(prev: any, formData: FormData) {
     data: {
       ...reduced,
       ...data,
-      aromas: { connect: (aromaIds ?? []).map((id) => ({ id })) },
+      // aromas: { connect: (aromaIds ?? []).map((id) => ({ id })) },
+      aromas: { set: (aromaIds ?? []).map((id) => ({ id })) },
     },
     include: {
       hop: { select: { id: true, name: true, slug: true } },
