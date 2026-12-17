@@ -8,11 +8,14 @@ import HopSensory from "../../_components/HopSensory/HopSensory";
 import HopSensoryToolbar from "../../_components/HopSensory/HopSensoryToolbar";
 import { createHopSensoryPanel, updateHopSensoryPanel } from "../../actions";
 import { cachedAuth, verifySession } from "@/lib/verifySession";
+import HopSensoryHome from "../../_components/HopSensory/HopSensoryHome";
 
-export type HopSensoryPageProps = {
+export type HopSensoryHomePageProps = {
   params: Promise<{ slug: string }>;
 };
-export default async function HopSensoryPage({ params }: HopSensoryPageProps) {
+export default async function HopSensoryHomePage({
+  params,
+}: HopSensoryHomePageProps) {
   const { slug } = await params;
   //   const prefs = await getPreferences();
   //   const hop = await getHop(slug);
@@ -27,11 +30,7 @@ export default async function HopSensoryPage({ params }: HopSensoryPageProps) {
   //   if (!hop) notFound();
   return (
     <div>
-      <HopSensory
-        src={hopSensoryPanels}
-        create={createHopSensoryPanel}
-        update={updateHopSensoryPanel}
-      />
+      <HopSensoryHome slug={slug} panels={hopSensoryPanels} />
     </div>
   );
 }

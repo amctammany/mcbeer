@@ -96,20 +96,9 @@ export const getHop = async (slug: string) => {
     ...hop,
   } as HopType;
 };
-
-export const getHopSensoryPanels = async ({
-  userId,
-  slug,
-}: {
-  userId: string;
-  slug: string;
-}) => {
-  // console.log({ userId, slug });
-  const res = await prisma.hopSensoryPanel.findMany({
-    where: {
-      userId,
-      hopSlug: slug,
-    },
+export const getHopSensoryPanel = async (id: string) => {
+  const res = await prisma.hopSensoryPanel.findFirst({
+    where: { id },
     include: {
       aromas: {
         select: {
@@ -127,17 +116,34 @@ export const getHopSensoryPanels = async ({
       },
     },
   });
-  const hop = await prisma.hop.findFirst({
+  return res as HopSensoryPanelType;
+};
+
+export const getHopSensoryPanels = async ({
+  userId,
+  slug,
+}: {
+  userId: string;
+  slug: string;
+}) => {
+  // console.log({ userId, slug });
+  const res = await prisma.hopSensoryPanel.findMany({
     where: {
-      slug,
+      userId,
+      hopSlug: slug,
+    },
+    select: {
+      id: true,
+      hopSlug: true,
+      createdAt: true,
+      hop: {
+        select: {
+          name: true,
+        },
+      },
     },
   });
-  const newPanel = { id: "new", source: "user", userId, hopSlug: slug, hop };
-  // console.log(res);
-  if (res.length === 0) {
-    return [newPanel] as HopSensoryPanelType[];
-  }
-  return [newPanel, ...res] as HopSensoryPanelType[];
+  return res as HopSensoryPanelType[];
 };
 
 export const getAromas = async (args: CharacteristicAromaFindManyArgs = {}) => {

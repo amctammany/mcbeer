@@ -151,6 +151,7 @@ export async function createHopSensoryPanel(prev: any, formData: FormData) {
     pomme,
     onionGarlic,
     dank,
+    aromaIds: _aromaIds,
     ...data
   } = reduceUnits(v.data);
   const aromaIds = v.data.aromaIds;
