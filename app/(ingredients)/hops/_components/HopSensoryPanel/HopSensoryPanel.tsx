@@ -49,7 +49,18 @@ export const aromaGroups: Uncapitalize<
   "onionGarlic",
   //   "offFlavors",
 ];
-function addMultipleToChartData(
+export function addToChartData(
+  root: HopSensoryChartData,
+  src: HopSensoryPanelType,
+  key: keyof HopSensoryData,
+) {
+  const d = aromaGroups.reduce((acc, g) => {
+    acc[g][key] = src[g] ?? 0;
+    return acc;
+  }, root);
+  return d;
+}
+export function addMultipleToChartData(
   root: HopSensoryChartData,
   src: HopSensoryPanelType[],
   key: keyof HopSensoryData, //string,

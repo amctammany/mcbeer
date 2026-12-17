@@ -50,11 +50,11 @@ export default function HopSensoryHome({
       <div>
         <h1>HopSensoryHome</h1>
 
-        <ul className="p-2 gap-2 border-t-4 *:*:border-black *:*:border-b-2">
+        <div className="grid grid-cols-2 lg:grid-cols-3 p-2 gap-2 border-t-4 *:*:border-black *:*:border-b-2">
           {panels?.map((panel, index) => (
             <HopSensoryPanelListItem key={panel.id} src={panel} index={index} />
           ))}
-        </ul>
+        </div>
       </div>
     </div>
   );

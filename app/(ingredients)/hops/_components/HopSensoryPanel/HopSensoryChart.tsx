@@ -43,8 +43,9 @@ const chartConfig = {
 export type HopSensoryChartProps = {
   src?: AdjustedHopType;
   data: HopSensoryChartData;
+  keys?: string[];
 };
-export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
+export function HopSensoryChart({ data: _data, keys }: HopSensoryChartProps) {
   const data = Object.entries(_data).map(
     ([aroma, { value, avg, crosby, owned, yakimachief, user, expert }]) => ({
       aroma,
@@ -57,6 +58,14 @@ export function HopSensoryChart({ data: _data }: HopSensoryChartProps) {
       expert,
     }),
   );
+  if (keys && keys.length > 0) {
+    const filteredData = Object.entries(data).map(([aroma, d]) => {
+      return (keys as (keyof typeof d)[]).reduce((acc, k) => {
+        if (k in d) acc[k] = d[k];
+        return acc;
+      }, d);
+    });
+  }
   const useUser = data.every(({ user }) => user !== undefined);
   const useOwned = data.every(({ owned }) => owned !== undefined);
   const useAvg = data.every(({ avg }) => avg !== undefined);
