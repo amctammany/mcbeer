@@ -21,7 +21,7 @@ export const AromaSelect = ({
   // console.log(selected);
   const aromas = _aromas?.filter(({ group: _g }) => group === _g);
   return (
-    <div className={clsx("w-full", className)}>
+    <div className={clsx("w-ful grow", className)}>
       <div className="flex overflow-x-auto scrollbar-none gap-x-2">
         {(aromas || []).map((aroma) => (
           <div

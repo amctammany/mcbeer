@@ -106,7 +106,6 @@ export function HopSensoryFormContainer({
   // );
   // const [state, formAction] = useActionState<any, FormData>(action, null);
   // console.log(action, src);
-  console.log({ src, adj });
   return src ? (
     <Form action={action} src={adj}>
       {children}
@@ -152,49 +151,57 @@ export function HopSensoryForm({ src }: HopSensoryFormProps) {
     value: (src?.aromas ?? []).map(({ id }) => id),
   });
   return (
-    <div className={clsx({ hidden: src?.id === "undefined" })}>
-      <h2>{src?.hop?.name ?? "HopSensory"}</h2>
-      <div
-        inert={!src}
-        className={clsx(
-          "relative",
-          "m-0 lg:m-2 lg:p-2 *:mb-1 *:m-2 gap-2 grid  lg:grid-cols-2",
-          { "bg-gray-500": !src },
-          { "*:opacity-15": !src },
-        )}
-      >
-        <Section title="Hop">
-          <Prop label="Name" value={src?.hop?.name} />
-          <Prop label="Description" value={src?.hop?.description} />
-          <Prop label="Alpha" value={src?.hop?.alpha} />
-        </Section>
-        <Section title="General">
-          <input type="hidden" {...register("id")} />
-          <input type="hidden" {...register("userId")} />
-          <input type="hidden" {...register("hopSlug")} />
-          <input type="hidden" {...register("source")} value="user" />
-          <TextField name="producer" label="Producer" />
-          <TextField type="number" name="year" label="Year" />
-          <TextAreaField name="notes" label="Notes" />
-          <TextAreaField name="characteristics" label="Characteristics" />
-        </Section>
-        <Section title="Aromas" className="lg:col-span-2 ">
-          <div className="*:p-0 *:border-b-2">
-            {Object.values(AromaGroups).map((name) => (
-              <div key={name} className="grid lg:grid-flow-col lg:grid-cols-2">
-                <RadioGroupField
-                  defaultValue={0}
-                  name={lowerFirst(name)}
-                  label={name}
-                  orientation="responsive"
-                  options={tenScale}
-                />
-                <AromaSelect aromas={aromas} group={name} {...aromaRegister} />
-              </div>
-            ))}
-          </div>
-        </Section>
-      </div>
+    // <div className={clsx({ hidden: src?.id === "undefined" })}>
+    //   {/* <h2>{src?.hop?.name ?? "HopSensory"}</h2> */}
+    //   <div
+    //     // inert={!src}
+    //     className={clsx(
+    //       // "relative",
+    //       "m-0 lg:m-2 lg:p-2 *:mb-1 *:m-2 gap-2 grid  lg:grid-cols-2",
+    //       { "bg-gray-500": !src },
+    //       { "*:opacity-15": !src },
+    //     )}
+    //   >
+    <div>
+      <Section title="Hop">
+        <Prop label="Name" value={src?.hop?.name} />
+        <Prop label="Description" value={src?.hop?.description} />
+        <Prop label="Alpha" value={src?.hop?.alpha} />
+      </Section>
+      <Section title="General">
+        <input type="hidden" {...register("id")} />
+        <input type="hidden" {...register("userId")} />
+        <input type="hidden" {...register("hopSlug")} />
+        <input type="hidden" {...register("source")} value="user" />
+        <TextField name="producer" label="Producer" />
+        <TextField type="number" name="year" label="Year" />
+        <TextAreaField name="notes" label="Notes" />
+        <TextAreaField name="characteristics" label="Characteristics" />
+      </Section>
+      <Section title="Aromas" className="lg:col-span- ">
+        <div className="*:p-0 gow *:border-b-2 w-fll">
+          {Object.values(AromaGroups).map((name) => (
+            <div key={name} className="lg:grid lg:grid-flow-col lg:grid-cols-2">
+              <RadioGroupField
+                defaultValue={0}
+                name={lowerFirst(name)}
+                // className="hidden"
+                label={name}
+                orientation="responsive"
+                options={tenScale}
+              />
+              <AromaSelect
+                // className="hidden"
+                aromas={aromas}
+                group={name}
+                {...aromaRegister}
+              />
+            </div>
+          ))}
+        </div>
+      </Section>
     </div>
+    // </div>
+    // </div>
   );
 }

@@ -58,14 +58,14 @@ export function HopSensoryChart({ data: _data, keys }: HopSensoryChartProps) {
       expert,
     }),
   );
-  if (keys && keys.length > 0) {
-    const filteredData = Object.entries(data).map(([aroma, d]) => {
-      return (keys as (keyof typeof d)[]).reduce((acc, k) => {
-        if (k in d) acc[k] = d[k];
-        return acc;
-      }, d);
-    });
-  }
+  // if (keys && keys.length > 0) {
+  //   const filteredData = Object.entries(_data).map(([aroma, d]) => {
+  //     return (keys as (keyof typeof d)[]).reduce((acc, k) => {
+  //       if (k in d) acc[k] = d[k];
+  //       return acc;
+  //     }, d);
+  //   });
+  // }
   const useUser = data.every(({ user }) => user !== undefined);
   const useOwned = data.every(({ owned }) => owned !== undefined);
   const useAvg = data.every(({ avg }) => avg !== undefined);

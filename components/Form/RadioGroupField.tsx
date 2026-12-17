@@ -109,18 +109,18 @@ export function RadioGroupField<T extends FieldValues>({
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <div className="grid *:first:gro">
+        <div className={clsx("lg:grid *:first:gro overflow-x-auto", className)}>
           <FieldGroup>
             <Field
               orientation={orientation}
               data-invalid={fieldState.invalid}
               className="flex rid-flow-row items-center gap-1 *:first:rounded-l-md *:last:rounded-r-md flex-ol lg:flx-row"
             >
-              <FieldContent>
-                <FieldLabel className="my-auto w-fit flex-1 grid text-center md:text-left text-sm md:text-base mx-auto">
-                  {label}
-                </FieldLabel>
-              </FieldContent>
+              <FieldLabel className="my-auto wfit flex-1 grid text-center md:text-left text-sm md:text-base mx-auto">
+                {label}
+              </FieldLabel>
+              {/* <FieldContent> */}
+              {/* </FieldContent> */}
               <RadioGroup
                 name={field.name}
                 defaultValue={defaultValue ?? options?.[0].id}
@@ -139,12 +139,12 @@ export function RadioGroupField<T extends FieldValues>({
                       inert
                       value={opt.id}
                       id={`${id}-${opt.id}`}
-                      className="hidden "
+                      className="hidden size-2 "
                     />
 
                     <label
                       htmlFor={`${id}-${opt.id}`}
-                      className="block p-1 md:px-2 md:py-2 text-sm md:text-base cursor-pointer text-center peer-checked:bg-blue-500 group-has-checked/radio-group-itm:bg-blue-500 group-has-checked/radio-group-itm:text-white w-full rounded-md"
+                      className="block p-0 sm:p-1 md:px-2 md:py-2 text-xs sm:text-sm md:text-base cursor-pointer text-center peer-checked:bg-blue-500 group-has-checked/radio-group-itm:bg-blue-500 group-has-checked/radio-group-itm:text-white w-full rounded-md"
                     >
                       {opt.title}
                     </label>
