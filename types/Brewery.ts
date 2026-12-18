@@ -72,6 +72,6 @@ export interface ExtendedBatchType extends Omit<
   "brewery" | "recipe" | "vessel"
 > {
   brewery?: BreweryType;
-  vessel?: AdjustedVesselType;
+  vessel?: BaseVesselType;
   recipe?: RecipeType;
 }

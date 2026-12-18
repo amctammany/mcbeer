@@ -1,10 +1,10 @@
-import { BatchType } from "@/types/Brewery";
+import { ExtendedBatchType } from "@/types/Brewery";
 import React from "react";
 import BatchForm, { BatchFormContainer } from "./BatchForm";
 import BatchEditorToolbar from "./BatchEditorToolbar";
 
 export type BatchEditorProps = {
-  src: BatchType;
+  src: ExtendedBatchType;
   action: any;
 };
 export default function BatchEditor({ src, action }: BatchEditorProps) {

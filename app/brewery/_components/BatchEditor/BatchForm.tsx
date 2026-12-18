@@ -9,7 +9,7 @@ import React from "react";
 import { useFormContext } from "react-hook-form";
 
 export type BatchFormContainerProps<S = unknown> = {
-  src: BatchType;
+  src: ExtendedBatchType;
   action: (state: S, formData: FormData) => Promise<S> | S;
   children?: React.ReactNode | React.ReactNode[];
 };

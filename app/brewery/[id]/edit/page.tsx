@@ -21,7 +21,7 @@ export default async function BreweryEditorPage({ params }: BreweryPageProps) {
   // if (!user.brewery) throw new Error("Brewery not found");
   // const brewery = { ...user.brewery, userId: user.userId };
   // console.log(brewery);
-  const src  {
+  const src = {
     ...brewery,
     userId: session.user.id,
     vessels: brewery.vessels ?? [],

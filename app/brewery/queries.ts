@@ -1,6 +1,11 @@
 "use server";
 import { prisma } from "@/lib/prisma";
-import { BatchType, BreweryType, BreweryUserType } from "@/types/Brewery";
+import {
+  BatchType,
+  BreweryType,
+  BreweryUserType,
+  ExtendedBatchType,
+} from "@/types/Brewery";
 import { cacheTag } from "next/cache";
 
 export async function fetchUserBreweries(userId: string) {
@@ -78,7 +83,7 @@ export async function fetchBatch(id: string) {
       },
     },
   });
-  return batch as BatchType;
+  return batch as ExtendedBatchType;
 }
 export async function fetchBreweryBatches(breweryId?: string) {
   "use cache";
