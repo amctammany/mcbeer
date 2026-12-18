@@ -1,8 +1,8 @@
 import { unauthorized } from "next/navigation";
-import { fetchBreweryBatches, fetchBreweryUser } from "@/app/brewery/queries";
+import { fetchBreweryUser } from "@/app/brewery/queries";
 import { cachedAuth } from "@/lib/verifySession";
-import BatchTableToolbar from "../../_components/BatchTable/BatchTableToolbar";
-import BatchTableContainer from "../../_components/BatchTable/BatchTableContainer";
+import BatchTableToolbar from "../../../batches/_components/BatchTable/BatchTableToolbar";
+import BatchTableContainer from "../../../batches/_components/BatchTable/BatchTableContainer";
 // import { updateBrewery, updateBreweryInventory } from "@/app/brewery/actions";
 export type BreweryPageProps = {
   params: Promise<{ id: string }>;
@@ -25,7 +25,7 @@ export default async function BreweryBatchesPage({ params }: BreweryPageProps) {
   return (
     <div>
       <BatchTableToolbar id={breweryId} />
-      <BatchTableContainer />
+      <BatchTableContainer id={breweryId} />
     </div>
   );
 }

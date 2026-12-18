@@ -9,23 +9,21 @@ import { DataTable } from "@/components/DataTable";
 import { BatchType } from "@/types/Brewery";
 export const columns: ColumnDef<BatchType>[] = [
   {
-    accessorKey: "name",
+    accessorKey: "id",
     header: Header<BatchType>,
     size: 240,
     cell: ({ getValue }) => (
       <Link
         className="hover:underline w-8"
         prefetch={false}
-        href={`/fermentables/${slugify(getValue<string>() || "", {
-          lower: true,
-        })}`}
+        href={`/batches/${getValue<string>() || ""}`}
       >
         {getValue<string>()}
       </Link>
     ),
   },
   {
-    accessorKey: "date",
+    accessorKey: "startDate",
     header: Header<BatchType>,
     cell: ({ getValue }) => <span>{getValue<string>()}</span>,
   },
@@ -33,9 +31,10 @@ export const columns: ColumnDef<BatchType>[] = [
 export function BatchTable({ src }: { src: Promise<BatchType[]> }) {
   "use no memo";
   const data = use(src);
+  console.log(src, data);
   return (
     <div>
-      <div className="relative overflow-auto">
+      <div className="relative overflow-auto min-h-20">
         <DataTable data={data} columns={columns} />
       </div>
     </div>

@@ -48,7 +48,7 @@ export async function NavBrewery() {
         <SidebarMenuItem hidden={breweryId ? false : true}>
           <SidebarMenuButton
             render={
-              <NavLink href={`/brewery/${breweryId}/inventory`}>
+              <NavLink href="/inventory">
                 <SettingsIcon />
                 Inventory
               </NavLink>
@@ -58,7 +58,8 @@ export async function NavBrewery() {
         <SidebarMenuItem hidden={breweryId ? false : true}>
           <SidebarMenuButton
             render={
-              <NavLink href={`/brewery/${breweryId}/batches`}>
+              // <NavLink href={`/brewery/${breweryId}/batches`}>
+              <NavLink href="/batches">
                 <ClipboardClockIcon />
                 Batches
               </NavLink>

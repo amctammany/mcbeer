@@ -72,7 +72,7 @@ DataTableProps<TData, TValue>) {
                   table.getIsAllPageRowsSelected() ||
                   table.getIsSomePageRowsSelected()
                 }
-                onCheckedChange={(value) =>
+                onCheckedChange={(value: any) =>
                   table.toggleAllPageRowsSelected(!!value)
                 }
                 aria-label="Select all"
@@ -81,7 +81,7 @@ DataTableProps<TData, TValue>) {
             cell: ({ row }) => (
               <Checkbox
                 checked={row.getIsSelected()}
-                onCheckedChange={(value) => row.toggleSelected(!!value)}
+                onCheckedChange={(value: any) => row.toggleSelected(!!value)}
                 aria-label="Select row"
               />
             ),
@@ -140,7 +140,7 @@ DataTableProps<TData, TValue>) {
         )}
       </TableSearch>
       <div
-        className="overflow-auto relative h-[calc(100vh-20px)] lg:h-[calc(100vh-200px)]"
+        className="overflow-auto relative h-[calc(100dvh-20px)] lg:h-[calc(100dvh-200px)]"
         ref={tableContainerRef}
       >
         <table className="grid ">
