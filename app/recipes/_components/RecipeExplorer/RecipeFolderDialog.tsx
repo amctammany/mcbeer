@@ -55,7 +55,10 @@ export const RecipeFolderDialog = ({ folder }: RecipeDialogFormProps) => {
             <input type="hidden" name="parentId" value={folder?.id} />
             <input type="hidden" name="breweryId" value={folder?.breweryId} />
             <input type="hidden" name="pathname" value={folder?.pathname} />
-            <IconButton icon={Save} label="Save" type="submit" />
+            {/* <IconButton icon={Save} label="Save" type="submit" /> */}
+            <Button type="submit">
+              <Save /> Save
+            </Button>
           </form>
         </div>
       </div>

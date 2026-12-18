@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export type DialogDrawerProps = {
   trigger: React.ReactElement;
@@ -31,9 +32,24 @@ export const DialogDrawer = ({
   children,
 }: DialogDrawerProps) => {
   const [open, setOpen] = useState(false);
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const isMobile = useIsMobile();
   const trigger = _trigger ?? <Button variant="outline" />;
-  return isDesktop ? (
+
+  if (isMobile) {
+    return (
+      <Drawer open={open} onOpenChange={setOpen} swipeDirection="up">
+        <DrawerTrigger render={trigger}></DrawerTrigger>
+        <DrawerContent>
+          <DrawerHeader className="text-left">
+            <DrawerTitle>{title}</DrawerTitle>
+          </DrawerHeader>
+
+          {children}
+        </DrawerContent>
+      </Drawer>
+    );
+  }
+  return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       {/* <DialogContent className="max`-w-12"> */}
@@ -44,16 +60,5 @@ export const DialogDrawer = ({
         {children}
       </DialogContent>
     </Dialog>
-  ) : (
-    <Drawer open={open} onOpenChange={setOpen} swipeDirection="up">
-      <DrawerTrigger render={trigger}></DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader className="text-left">
-          <DrawerTitle>{title}</DrawerTitle>
-        </DrawerHeader>
-
-        {children}
-      </DrawerContent>
-    </Drawer>
   );
 };
