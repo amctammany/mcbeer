@@ -1,7 +1,7 @@
 import { Brewery, BreweryUser } from "@/generated/prisma/browser";
 import { AmountFields, OptionalNullable } from "@/lib/utils";
 import { BaseUser } from "./User";
-import { Vessel } from "@/generated/prisma/client";
+import { Batch, Vessel } from "@/generated/prisma/client";
 
 export interface BaseBreweryUserType extends OptionalNullable<BreweryUser> {}
 export interface BreweryUserType extends BreweryUser {
@@ -42,3 +42,25 @@ export type AdjustedVesselType = AmountFields<
 export type AdjustedBreweryType = BaseBreweryType & {
   vessels: AdjustedVesselType[];
 };
+export interface BaseBatchType extends Omit<
+  OptionalNullable<Batch>,
+  | "id"
+  | "name"
+  | "recipeId"
+  | "breweryId"
+  | "brewerId"
+  | "startDate"
+  | "vesselId"
+> {
+  id?: string;
+  recipeId?: string;
+  brewerId?: string;
+  breweryId?: string;
+  vesselId?: string;
+  name?: string;
+  startDate?: Date;
+}
+
+export interface BatchType extends BaseBatchType {
+  brewery?: BaseBreweryType;
+}

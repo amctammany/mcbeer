@@ -656,21 +656,21 @@ model Vessel {
 }
 
 model Batch {
-  id          String      @id @default(cuid())
+  id          String       @id @default(cuid())
   batchNumber Int?
   notes       String?
   og          Float?
   fg          Float?
   breweryId   String
   recipeId    String
-  vesselId    String
-  startDate   DateTime
-  brewerId    String
-  brewer      User        @relation(fields: [brewerId], references: [id])
-  brewery     Brewery     @relation(fields: [breweryId], references: [id])
-  recipe      Recipe      @relation(fields: [recipeId], references: [id])
-  vessel      Vessel      @relation(fields: [vesselId], references: [id])
-  breweryUser BreweryUser @relation(fields: [breweryId, brewerId], references: [breweryId, userId])
+  vesselId    String?
+  startDate   DateTime?
+  brewerId    String?
+  brewer      User?        @relation(fields: [brewerId], references: [id])
+  brewery     Brewery      @relation(fields: [breweryId], references: [id])
+  recipe      Recipe       @relation(fields: [recipeId], references: [id])
+  vessel      Vessel?      @relation(fields: [vesselId], references: [id])
+  breweryUser BreweryUser? @relation(fields: [breweryId, brewerId], references: [breweryId, userId])
 }
 
 enum VesselType {

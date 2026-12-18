@@ -1,7 +1,7 @@
 import IconButton from "@/components/Button/IconButton";
 import { TopBar } from "@/components/TopBar/TopBar";
 import { AdjustedRecipeType, RecipeType } from "@/types/Recipe";
-import { Pencil, Split } from "lucide-react";
+import { ClipboardClock, Pencil, Split } from "lucide-react";
 import React from "react";
 
 export default function RecipeDisplayToolbar({
@@ -18,6 +18,9 @@ export default function RecipeDisplayToolbar({
     >
       <IconButton icon={Split} href={`/recipes/${recipe.id}/fork`}>
         Fork
+      </IconButton>
+      <IconButton icon={ClipboardClock} href={`/recipes/${recipe.id}/plan`}>
+        Batch
       </IconButton>
 
       <IconButton icon={Pencil} href={`/recipes/${recipe.id}/edit`}>

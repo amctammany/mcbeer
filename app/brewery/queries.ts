@@ -1,6 +1,6 @@
 "use server";
 import { prisma } from "@/lib/prisma";
-import { BreweryType, BreweryUserType } from "@/types/Brewery";
+import { BatchType, BreweryType, BreweryUserType } from "@/types/Brewery";
 import { cacheTag } from "next/cache";
 
 export async function fetchUserBreweries(userId: string) {
@@ -25,6 +25,9 @@ export async function fetchUserBreweries(userId: string) {
   return users.map((user) => user.brewery as BreweryType);
 }
 export async function fetchBrewery(breweryId: string) {
+  "use cache";
+  cacheTag("breweries", `brewery-${breweryId}`);
+
   const brewery = await prisma.brewery.findUnique({
     where: { id: breweryId },
     select: {
@@ -47,6 +50,41 @@ export async function fetchBrewery(breweryId: string) {
     },
   });
   return brewery as BreweryType;
+}
+export async function fetchBatch(id: string) {
+  "use cache";
+  cacheTag("batches", `batch-${id}`);
+  const batch = await prisma.batch.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      brewerId: true,
+      recipeId: true,
+      startDate: true,
+      vesselId: true,
+      breweryId: true,
+    },
+  });
+  return batch as BatchType;
+}
+export async function fetchBreweryBatches(breweryId?: string) {
+  "use cache";
+  cacheTag("batches");
+  if (!breweryId) {
+    return [];
+  }
+  const batches = await prisma.batch.findMany({
+    where: { breweryId },
+    select: {
+      id: true,
+      brewerId: true,
+      recipeId: true,
+      startDate: true,
+      vesselId: true,
+      breweryId: true,
+    },
+  });
+  return batches as BatchType[];
 }
 export async function fetchBreweryUser(breweryId: string, userId: string) {
   const breweryUser = await prisma.breweryUser.findUnique({

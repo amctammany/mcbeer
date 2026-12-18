@@ -1,4 +1,5 @@
 import {
+  ClipboardClockIcon,
   LayoutDashboardIcon,
   LogInIcon,
   LogOutIcon,
@@ -50,6 +51,16 @@ export async function NavBrewery() {
               <NavLink href={`/brewery/${breweryId}/inventory`}>
                 <SettingsIcon />
                 Inventory
+              </NavLink>
+            }
+          ></SidebarMenuButton>
+        </SidebarMenuItem>
+        <SidebarMenuItem hidden={breweryId ? false : true}>
+          <SidebarMenuButton
+            render={
+              <NavLink href={`/brewery/${breweryId}/batches`}>
+                <ClipboardClockIcon />
+                Batches
               </NavLink>
             }
           ></SidebarMenuButton>
