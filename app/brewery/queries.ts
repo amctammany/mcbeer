@@ -63,6 +63,19 @@ export async function fetchBatch(id: string) {
       startDate: true,
       vesselId: true,
       breweryId: true,
+      brewery: {
+        select: {
+          vessels: {
+            select: { name: true, id: true, volume: true, type: true },
+          },
+        },
+      },
+      vessel: { select: { id: true, name: true, volume: true, type: true } },
+      recipe: {
+        select: {
+          name: true,
+        },
+      },
     },
   });
   return batch as BatchType;

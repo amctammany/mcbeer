@@ -20,7 +20,12 @@ import {
   BaseYeastIngredientType,
   RecipeType,
 } from "@/types/Recipe";
-import { BaseVesselType, BreweryType } from "@/types/Brewery";
+import {
+  BaseBatchType,
+  BaseVesselType,
+  BatchType,
+  BreweryType,
+} from "@/types/Brewery";
 
 export const VesselMask: UnitMaskType<Partial<BaseVesselType>> = {
   volume: "volume",
@@ -28,7 +33,6 @@ export const VesselMask: UnitMaskType<Partial<BaseVesselType>> = {
 export const BreweryMask: UnitMaskType<Partial<BreweryType>> = {
   vessels: VesselMask,
 };
-
 export const EquipmentProfileMask: UnitMaskType<Partial<EquipmentProfileType>> =
   {
     boilTime: "time",
@@ -199,3 +203,7 @@ export function getInMask<T extends FieldValues>(
   }, mask as any);
   return res;
 }
+export const BatchMask: UnitMaskType<Partial<BatchType>> = {
+  vessel: VesselMask,
+  recipe: RecipeMask,
+};

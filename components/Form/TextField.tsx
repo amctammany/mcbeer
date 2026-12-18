@@ -57,6 +57,7 @@ export function TextField<T extends FieldValues>({
   revisable = true,
   variant,
   value,
+  type = "text",
   orientation = "responsive",
   //size,
   inputSize = "full",
@@ -103,7 +104,7 @@ export function TextField<T extends FieldValues>({
         <Input
           className="grow"
           id={id}
-          type="text"
+          type={type}
           {...props}
           {...regProps}
           onBlur={onValueChange(getValues(name))}

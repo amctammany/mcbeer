@@ -11,6 +11,7 @@ import {
   BaseVesselType,
   BreweryType,
 } from "@/types/Brewery";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import z from "zod";
 import { zfd } from "zod-form-data";
@@ -80,6 +81,7 @@ export async function updateBatch(prev: any, formData: FormData) {
       // recipe: { connect: { id: recipeId } },
     },
   });
+  updateTag(`batch-${batch.id}`);
   redirect(`/brewery/${breweryId}/batches/${batch.id}`);
 }
 export async function createBrewery(prev: any, formData: FormData) {
@@ -128,7 +130,7 @@ export async function updateBrewery(prev: any, formData: FormData) {
   }
   const { userId, ...data } = v.data;
   const { id, vessels, users, ...r } = reduceUnits(data) as BreweryType;
-  console.log({ prev: prev.data.vessels, data, vessels, users, r });
+  // console.log({ prev: prev.data.vessels, data, vessels, users, r });
   const vesselData = (vessels as BaseVesselType[]).map(
     ({ id: _id, name, volume, type, breweryId }) => ({
       id: _id,
@@ -175,7 +177,7 @@ export async function updateBrewery(prev: any, formData: FormData) {
       },
     }),
   ]);
-  console.log({ oldVIds, newVIds, missing, removed });
+  // console.log({ oldVIds, newVIds, missing, removed });
   /**
   const brewery = await prisma.brewery.update({
     where: { id: data.id },
@@ -193,6 +195,7 @@ export async function updateBrewery(prev: any, formData: FormData) {
   console.log(brewery);
  */
 
+  updateTag(`brewery-${id}`);
   redirect(`/brewery/${id}`);
 }
 
