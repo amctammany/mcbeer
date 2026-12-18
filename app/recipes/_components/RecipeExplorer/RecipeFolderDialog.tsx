@@ -1,12 +1,3 @@
-"use client";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import {
   Field,
   FieldContent,
@@ -19,55 +10,61 @@ import { Plus, PlusIcon, Save } from "lucide-react";
 import { createRecipeFolder } from "../../actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import useMediaQuery from "@/hooks/useMediaQuery";
-import { useState } from "react";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
-export type RecipeDialogFormProps = { folder: RecipeFolderType; action: any };
-const RecipeDialogForm = ({ folder, action }: RecipeDialogFormProps) => {
-  const f = "f";
+
+import { DialogDrawer } from "@/components/DialogDrawer";
+export type RecipeDialogFormProps = { folder: RecipeFolderType };
+export const RecipeFolderDialog = ({ folder }: RecipeDialogFormProps) => {
+  const action = createRecipeFolder;
   return (
-    <div className="grid ">
-      <div className="w-full mx-auto max-w-md text-center justify-center border border-black rounded">
-        <form action={action}>
-          <FieldGroup>
-            <Field
-              className="w-full bg-white rounded-md"
-              orientation="responsive"
-              // data-invalid={!!fieldState.error}
-            >
-              <FieldContent className="grid w-full gap-2 ">
-                <FieldLabel htmlFor="newFolderName">Name</FieldLabel>
+    <DialogDrawer
+      title="New Folder"
+      trigger={
+        <Button
+          // label="Add Folder"
+          // icon={Plus}
+          variant="outline"
+          className="bg-green-200 text-black"
+        >
+          <PlusIcon /> Add Folder
+        </Button>
+      }
+    >
+      <div className="grid ">
+        <div className="w-full mx-auto max-w-md text-center justify-center border border-black rounded">
+          <form action={action}>
+            <FieldGroup>
+              <Field
+                className="w-full bg-white rounded-md"
+                orientation="responsive"
+                // data-invalid={!!fieldState.error}
+              >
+                <FieldContent className="grid w-full gap-2 ">
+                  <FieldLabel htmlFor="newFolderName">Name</FieldLabel>
 
-                {/* <FieldDescription>{description}</FieldDescription> */}
-              </FieldContent>
-              <Input
-                className="grow w-full"
-                type="text"
-                id="newFolderName"
-                name="name"
-              />
-            </Field>
-          </FieldGroup>
+                  {/* <FieldDescription>{description}</FieldDescription> */}
+                </FieldContent>
+                <Input
+                  className="grow w-full"
+                  type="text"
+                  id="newFolderName"
+                  name="name"
+                />
+              </Field>
+            </FieldGroup>
 
-          <input type="hidden" name="parentId" value={folder?.id} />
-          <input type="hidden" name="breweryId" value={folder?.breweryId} />
-          <input type="hidden" name="pathname" value={folder?.pathname} />
-          <IconButton icon={Save} label="Save" type="submit" />
-        </form>
+            <input type="hidden" name="parentId" value={folder?.id} />
+            <input type="hidden" name="breweryId" value={folder?.breweryId} />
+            <input type="hidden" name="pathname" value={folder?.pathname} />
+            <IconButton icon={Save} label="Save" type="submit" />
+          </form>
+        </div>
       </div>
-    </div>
+    </DialogDrawer>
   );
 };
 export type RecipeFolderDialogProps = { folder: RecipeFolderType };
-
-export const RecipeFolderDialog = ({ folder }: RecipeFolderDialogProps) => {
+/**
+export const RecipeFolderDialog1 = ({ folder }: RecipeFolderDialogProps) => {
   const [open, setOpen] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const path = folder?.pathname;
@@ -85,7 +82,6 @@ export const RecipeFolderDialog = ({ folder }: RecipeFolderDialogProps) => {
       >
         <PlusIcon /> Add Folder
       </DialogTrigger>
-      {/* <DialogContent className="max`-w-12"> */}
       <DialogContent>
         <DialogHeader>
           <DialogTitle>New Folder</DialogTitle>
@@ -108,3 +104,4 @@ export const RecipeFolderDialog = ({ folder }: RecipeFolderDialogProps) => {
     </Drawer>
   );
 };
+*/
