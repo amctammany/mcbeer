@@ -1,5 +1,5 @@
 import BatchEditor from "@/app/batches/_components/BatchEditor/BatchEditor";
-import { createBatch } from "@/app/brewery/actions";
+import { createBatch } from "@/app/batches/actions";
 import { fetchBreweryUser } from "@/app/brewery/queries";
 import { cachedAuth, verifySession } from "@/lib/verifySession";
 import { unauthorized } from "next/navigation";
@@ -18,6 +18,20 @@ export default async function BatchCreatorPage({
     session.user.id,
   );
 
-  const src = { recipeId, breweryId: user.breweryId };
+  const src = {
+    recipeId,
+    breweryId: user.breweryId,
+    og: 0,
+    fg: 0,
+    mashPh: 0,
+    runoffPh: 0,
+    preboilGravity: 0,
+    preboilVolume: 0,
+    postboilGravity: 0,
+    postboilVolume: 0,
+    kettleTopOff: 0,
+    fermenterTopOff: 0,
+    batchSize: 0,
+  };
   return <BatchEditor src={src} action={createBatch} />;
 }

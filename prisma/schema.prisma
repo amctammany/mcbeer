@@ -656,21 +656,30 @@ model Vessel {
 }
 
 model Batch {
-  id          String       @id @default(cuid())
-  batchNumber Int?
-  notes       String?
-  og          Float?
-  fg          Float?
-  breweryId   String
-  recipeId    String
-  vesselId    String?
-  startDate   DateTime?
-  brewerId    String?
-  brewer      User?        @relation(fields: [brewerId], references: [id])
-  brewery     Brewery      @relation(fields: [breweryId], references: [id])
-  recipe      Recipe       @relation(fields: [recipeId], references: [id])
-  vessel      Vessel?      @relation(fields: [vesselId], references: [id])
-  breweryUser BreweryUser? @relation(fields: [breweryId, brewerId], references: [breweryId, userId])
+  id              String       @id @default(cuid())
+  batchNumber     Int?
+  notes           String?
+  og              Float?       @default(0)
+  fg              Float?       @default(0)
+  mashPh          Float?       @default(0)
+  runoffPh        Float?       @default(0)
+  preboilGravity  Float?       @default(0)
+  preboilVolume   Float?       @default(0)
+  postboilGravity Float?       @default(0)
+  postboilVolume  Float?       @default(0)
+  kettleTopOff    Float?       @default(0)
+  fermenterTopOff Float?       @default(0)
+  batchSize       Float?       @default(0)
+  breweryId       String
+  recipeId        String
+  vesselId        String?
+  startDate       DateTime?
+  brewerId        String?
+  brewer          User?        @relation(fields: [brewerId], references: [id])
+  brewery         Brewery      @relation(fields: [breweryId], references: [id])
+  recipe          Recipe       @relation(fields: [recipeId], references: [id])
+  vessel          Vessel?      @relation(fields: [vesselId], references: [id])
+  breweryUser     BreweryUser? @relation(fields: [breweryId, brewerId], references: [breweryId, userId])
 }
 
 enum VesselType {

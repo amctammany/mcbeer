@@ -108,8 +108,8 @@ export function AmountField<T extends FieldValues>({
   const id = `${name}-field`;
   const { register, getFieldState, formState, getValues } = useFormContext();
   const preferenceContext = useContext(UserPreferencesContext);
-  // const { mask } = useContext(MaskContext);
-  // const mn = getInMask(mask, name);
+  const { mask } = useContext(MaskContext);
+  const mn = getInMask(mask, name);
   // const maskV = Array.isArray(mn) ? mn[0] : mn;
   // const s = preferenceContext?.[maskV as keyof typeof preferenceContext];
   // // const unitN = _unit ?? (amountType ? preferenceContext?.[amountType!] : "");
@@ -125,6 +125,7 @@ export function AmountField<T extends FieldValues>({
     : (_unit ?? (isUnitValue(val) ? val.unit : null));
 
   const value = typeof val === "number" ? val : val?.value;
+  console.log({ mask, mn, unit, value });
   // console.log({ val, value, unitName });
   // console.log({ name, value, unit });
   // const convert = (v: number, dir = true) =>

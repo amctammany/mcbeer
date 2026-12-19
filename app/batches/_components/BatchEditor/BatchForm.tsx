@@ -9,6 +9,7 @@ import React, { use } from "react";
 import { useFormContext } from "react-hook-form";
 import RecipeSelect from "./RecipeSelect";
 import { RecipeFolderType } from "@/types/Recipe";
+import AmountField from "@/components/Form/AmountField";
 
 export type BatchFormContainerProps<S = unknown> = {
   src: ExtendedBatchType;
@@ -49,7 +50,7 @@ export default function BatchForm({ src, folders: _folders }: BatchFormProps) {
         <input type="hidden" {...register("breweryId")} />
         <input type="hidden" {...register("recipeId")} />
 
-        <TextField label="Recipe Name" disabled {...register("recipe.name")} />
+        <TextField label="Recipe Name" disabled name="recipe.name" />
         <RecipeSelect
           name="recipeId"
           value={src?.recipeId}
@@ -58,11 +59,27 @@ export default function BatchForm({ src, folders: _folders }: BatchFormProps) {
         <SelectField
           includeBlank
           label="Vessel"
-          {...register("vesselId")}
+          // {...register("vesselId")}
+          name="vesselId"
           options={vesselOptions}
         />
-        <TextField label="Date" type="date" {...register("startDate")} />
-        <TextAreaField label="Notes" {...register("notes")} />
+        <TextField label="Date" type="date" name="startDate" />
+        <TextAreaField label="Notes" name="notes" />
+      </Section>
+      <Section title="Measurements">
+        <div className="grid gap-2 md:grid-cols-2 ">
+          <AmountField label="OG" name="og" />
+          <AmountField label="FG" name="fg" />
+          <TextField label="Mash pH" type="number" name="mashPh" />
+          <TextField label="Runoff pH" type="number" name="runoffPh" />
+          <AmountField label="Preboil Gravity" name="preboilGravity" />
+          <AmountField label="Preboil Volume" name="preboilVolume" />
+          <AmountField label="Postboil Gravity" name="postboilGravity" />
+          <AmountField label="Postboil Volume" name="postboilVolume" />
+          <AmountField label="Kettle Top Off" name="kettleTopOff" />
+          <AmountField label="Fermenter Top Off" name="fermenterTopOff" />
+          <AmountField label="Batch Size" name="batchSize" />
+        </div>
       </Section>
     </div>
   );

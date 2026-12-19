@@ -8,6 +8,17 @@ export async function fetchBatch(id: string) {
   cacheTag("batches", `batch-${id}`);
   const batch = await prisma.batch.findUnique({
     where: { id },
+    include: {
+      vessel: true,
+      recipe: true,
+      brewery: {
+        include: {
+          vessels: true,
+        },
+      },
+    },
+    /**
+     * 
     select: {
       id: true,
       brewerId: true,
@@ -29,7 +40,9 @@ export async function fetchBatch(id: string) {
         },
       },
     },
+     */
   });
+  console.log(batch);
   return batch as ExtendedBatchType;
 }
 export async function fetchBatches(args: BatchWhereInput) {
@@ -37,6 +50,7 @@ export async function fetchBatches(args: BatchWhereInput) {
   cacheTag("batches");
   const batches = await prisma.batch.findMany({
     where: args,
+    /**
     select: {
       id: true,
       brewerId: true,
@@ -45,6 +59,8 @@ export async function fetchBatches(args: BatchWhereInput) {
       vesselId: true,
       breweryId: true,
     },
+     * 
+     */
   });
   return batches as BatchType[];
 }

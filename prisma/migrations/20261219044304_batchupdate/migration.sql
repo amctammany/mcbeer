@@ -1,0 +1,10 @@
+-- AlterTable
+ALTER TABLE "Batch" ADD COLUMN     "batchSize" DOUBLE PRECISION,
+ADD COLUMN     "fermenterTopOff" DOUBLE PRECISION,
+ADD COLUMN     "kettleTopOff" DOUBLE PRECISION,
+ADD COLUMN     "mashPh" DOUBLE PRECISION,
+ADD COLUMN     "postboilGravity" DOUBLE PRECISION,
+ADD COLUMN     "postboilVolume" DOUBLE PRECISION,
+ADD COLUMN     "preboilGravity" DOUBLE PRECISION,
+ADD COLUMN     "preboilVolume" DOUBLE PRECISION,
+ADD COLUMN     "runoffPh" DOUBLE PRECISION;

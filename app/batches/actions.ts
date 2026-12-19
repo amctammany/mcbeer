@@ -16,6 +16,17 @@ const batchSchema = zfd.formData({
   vesselId: zfd.text(z.string().optional()),
   startDate: zfd.text(z.coerce.date().optional()),
   notes: zfd.text(z.string().optional()),
+  og: zfd.numeric(z.number().optional()),
+  fg: zfd.numeric(z.number().optional()),
+  mashPh: zfd.numeric(z.number().optional()),
+  runoffPh: zfd.numeric(z.number().optional()),
+  preboilGravity: zfd.numeric(z.number().optional()),
+  preboilVolume: zfd.numeric(z.number().optional()),
+  postboilGravity: zfd.numeric(z.number().optional()),
+  postboilVolume: zfd.numeric(z.number().optional()),
+  kettleTopOff: zfd.numeric(z.number().optional()),
+  fermenterTopOff: zfd.numeric(z.number().optional()),
+  batchSize: zfd.numeric(z.number().optional()),
 });
 export async function createBatch(prev: any, formData: FormData) {
   const v = validateSchema(formData, batchSchema);
@@ -34,7 +45,7 @@ export async function createBatch(prev: any, formData: FormData) {
       recipe: { connect: { id: recipeId } },
     },
   });
-  redirect(`/brewery/${breweryId}/batches/${batch.id}`);
+  redirect(`/batches/${batch.id}`);
 }
 export async function updateBatch(prev: any, formData: FormData) {
   const v = validateSchema(formData, batchSchema);
@@ -55,5 +66,5 @@ export async function updateBatch(prev: any, formData: FormData) {
     },
   });
   updateTag(`batch-${batch.id}`);
-  redirect(`/brewery/${breweryId}/batches/${batch.id}`);
+  redirect(`/batches/${batch.id}`);
 }

@@ -206,4 +206,13 @@ export function getInMask<T extends FieldValues>(
 export const BatchMask: UnitMaskType<Partial<BatchType>> = {
   vessel: VesselMask,
   recipe: RecipeMask,
+  og: "gravity",
+  fg: "gravity",
+  preboilGravity: "gravity",
+  preboilVolume: "volume",
+  postboilGravity: "gravity",
+  postboilVolume: "volume",
+  kettleTopOff: "volume",
+  fermenterTopOff: "volume",
+  batchSize: "volume",
 };

@@ -67,6 +67,20 @@ export interface BatchType extends BaseBatchType {
   brewery?: BaseBreweryType;
   recipe?: BaseRecipeType;
 }
+export type BatchAmountFieldNames =
+  | "og"
+  | "fg"
+  | "preboilGravity"
+  | "preboilVolume"
+  | "postboilGravity"
+  | "postboilVolume"
+  | "kettleTopOff"
+  | "fermenterTopOff"
+  | "batchSize";
+export type AdjustedBatchType = AmountFields<
+  BaseBatchType,
+  BatchAmountFieldNames
+>;
 export interface ExtendedBatchType extends Omit<
   BatchType,
   "brewery" | "recipe" | "vessel"
