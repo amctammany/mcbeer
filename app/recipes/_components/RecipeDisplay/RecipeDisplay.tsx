@@ -10,7 +10,7 @@ import FermentationSection from "./FermentationSection";
 import MashSection from "./MashSection";
 import WaterSection from "./WaterSection";
 import { reduceUnits } from "@/lib/Converter/adjustUnits";
-import { calculateVitals } from "@/lib/calculators/gravityCalculator";
+import { calculateVitals } from "@/lib/calculators/recipeCalculator";
 export type RecipeDisplayProps = {
   src: AdjustedRecipeType;
 };

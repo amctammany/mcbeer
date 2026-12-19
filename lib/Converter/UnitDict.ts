@@ -53,7 +53,7 @@ export const BASE_UNITS = {
   temperature: UserTemperaturePreference.F,
   color: UserColorPreference.Lovibond,
   pressure: UserPressurePreference.PSI,
-  gravity: UserGravityPreference.Brix,
+  gravity: UserGravityPreference.Plato,
   volume: UserVolumePreference.L,
   concentration: ConcentrationUnit.ppm,
 };

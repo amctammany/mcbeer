@@ -19,7 +19,7 @@ export function calculateSRM(recipe: ExtendedRecipeType): number {
   return precisionRound(srm, 3);
 }
 
-export function calculateOG(recipe: ExtendedRecipeType): number {
+export function calculateGravityPoints(recipe: ExtendedRecipeType): number {
   const batchVolume = convertUnitRaw(recipe.batchVolume ?? 1, "L", "gal");
   const gravPoints = (recipe.fermentableIngredients ?? []).reduce(
     (acc, ing) => {
@@ -31,6 +31,10 @@ export function calculateOG(recipe: ExtendedRecipeType): number {
     },
     0,
   );
+  return gravPoints;
+}
+export function calculateOG(recipe: ExtendedRecipeType): number {
+  const gravPoints = calculateGravityPoints(recipe);
   const gravity = gravPoints * (recipe.brewEfficiency ?? 0.72);
   const res = 1 + gravity / 1000;
   // console.log({ batchVolume, gravPoints, gravity, res });
@@ -121,3 +125,13 @@ export function calculateVitals(recipe: ExtendedRecipeType) {
     IBUMap,
   };
 }
+export function calculateStats(recipe: ExtendedRecipeType) {
+  const vitals = calculateVitals(recipe);
+  const attenuation = (vitals.OG - vitals.FG) / (vitals.OG - 1);
+  return {
+    ...vitals,
+    attenuation,
+  };
+}
+
+export type VitalsType = ReturnType<typeof calculateVitals>;

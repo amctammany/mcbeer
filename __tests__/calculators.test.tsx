@@ -2,7 +2,7 @@ import {
   calculateOG,
   calculateFG,
   calculateSRM,
-} from "@/lib/calculators/gravityCalculator";
+} from "@/lib/calculators/recipeCalculator";
 import { describe, expect, test } from "vitest";
 import { recipeData, baseData } from "./recipeData";
 describe("Calculators", () => {

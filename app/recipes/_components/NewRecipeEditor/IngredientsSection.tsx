@@ -45,7 +45,7 @@ import FermentableIngredientItem from "./FermentableIngredientItem";
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
 import { FormStateContext } from "@/contexts/FormStateContext";
 import YeastIngredientItem from "./YeastIngredientItem";
-import { calculateIBUMap } from "@/lib/calculators/gravityCalculator";
+import { calculateIBUMap } from "@/lib/calculators/recipeCalculator";
 import { reduceUnits } from "@/lib/Converter/adjustUnits";
 // const HopIngredientModal = dynamic(
 // () => import("./IngredientModals/HopIngredientModal"),

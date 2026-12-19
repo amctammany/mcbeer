@@ -1,7 +1,7 @@
 "use client";
 import Prop from "@/components/Prop/Prop";
 import Section from "@/components/Section";
-import { calculateVitals } from "@/lib/calculators/gravityCalculator";
+import { calculateVitals } from "@/lib/calculators/recipeCalculator";
 import { ExtendedRecipeType, RecipeType } from "@/types/Recipe";
 import React, { Usable, use } from "react";
 
