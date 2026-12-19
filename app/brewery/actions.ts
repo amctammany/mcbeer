@@ -16,15 +16,6 @@ import { redirect } from "next/navigation";
 import z from "zod";
 import { zfd } from "zod-form-data";
 
-const batchSchema = zfd.formData({
-  id: zfd.text(z.string().optional()),
-  breweryId: zfd.text(z.string().optional()),
-  brewerId: zfd.text(z.string().optional()),
-  recipeId: zfd.text(z.string().optional()),
-  vesselId: zfd.text(z.string().optional()),
-  startDate: zfd.text(z.coerce.date().optional()),
-  notes: zfd.text(z.string().optional()),
-});
 const vesselSchema = zfd.formData({
   id: zfd.text(z.string().optional()),
   breweryId: zfd.text(z.string().optional()),
@@ -44,46 +35,6 @@ const schema = zfd.formData({
   country: zfd.text(z.string().optional()),
   vessels: zfd.repeatableOfType(vesselSchema),
 });
-export async function createBatch(prev: any, formData: FormData) {
-  const v = validateSchema(formData, batchSchema);
-  if (v.errors) return v;
-  if (!v.success) {
-    return Promise.resolve(v);
-  }
-  const r = reduceUnits(v.data) as BaseBatchType;
-  const { breweryId, brewerId, recipeId, vesselId, ...data } = r;
-  const batch = await prisma.batch.create({
-    data: {
-      ...data,
-      ...(vesselId ? { vessel: { connect: { id: vesselId } } } : {}),
-      ...(brewerId ? { brewer: { connect: { id: brewerId } } } : {}),
-      brewery: { connect: { id: breweryId } },
-      recipe: { connect: { id: recipeId } },
-    },
-  });
-  redirect(`/brewery/${breweryId}/batches/${batch.id}`);
-}
-export async function updateBatch(prev: any, formData: FormData) {
-  const v = validateSchema(formData, batchSchema);
-  if (v.errors) return v;
-  if (!v.success) {
-    return Promise.resolve(v);
-  }
-  const r = reduceUnits(v.data) as BaseBatchType;
-  const { id, breweryId, brewerId, recipeId, vesselId, ...data } = r;
-  const batch = await prisma.batch.update({
-    where: { id },
-    data: {
-      ...data,
-      ...(vesselId ? { vessel: { connect: { id: vesselId } } } : {}),
-      ...(brewerId ? { brewer: { connect: { id: brewerId } } } : {}),
-      // brewery: { connect: { id: breweryId } },
-      // recipe: { connect: { id: recipeId } },
-    },
-  });
-  updateTag(`batch-${batch.id}`);
-  redirect(`/brewery/${breweryId}/batches/${batch.id}`);
-}
 export async function createBrewery(prev: any, formData: FormData) {
   const v = validateSchema(formData, schema);
   if (v.errors) return v;

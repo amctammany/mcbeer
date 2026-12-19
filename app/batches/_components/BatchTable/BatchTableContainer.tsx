@@ -14,7 +14,6 @@ export default async function BatchTableContainer({
   cacheLife("hours");
   cacheTag("batches");
   const batches = fetchBatches({ breweryId });
-  console.log({ breweryId, batches });
   return (
     <Suspense fallback={<BatchTableSkeleton />}>
       <BatchTable src={batches} />

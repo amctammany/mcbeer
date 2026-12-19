@@ -31,7 +31,6 @@ export const columns: ColumnDef<BatchType>[] = [
 export function BatchTable({ src }: { src: Promise<BatchType[]> }) {
   "use no memo";
   const data = use(src);
-  console.log(src, data);
   return (
     <div>
       <div className="relative overflow-auto min-h-20">
