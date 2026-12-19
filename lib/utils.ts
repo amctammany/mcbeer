@@ -85,3 +85,24 @@ export function toPercent(obj: Record<string, number | undefined | null>) {
 export function lowerFirst(str: string) {
   return str[0].toLowerCase() + str.slice(1);
 }
+export function getAllDaysOfYear(year: number, locale = "en-US") {
+  const days = [];
+  const formatter = new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    timeZone: "UTC",
+  });
+
+  // Start at Jan 1 (month 0) and stop before Jan 1 of the next year
+  for (
+    let d = new Date(Date.UTC(year, 0, 1));
+    d.getUTCFullYear() === year;
+    d.setUTCDate(d.getUTCDate() + 1)
+  ) {
+    days.push({
+      date: d.toISOString().split("T")[0], // "2026-01-01"
+      dayName: formatter.format(d), // "Thursday"
+    });
+  }
+
+  return days;
+}

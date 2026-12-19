@@ -1,5 +1,5 @@
-import BatchEditor from "@/app/batches/_components/BatchEditor/BatchEditor";
-import { createBatch } from "@/app/batches/actions";
+import BatchEditor from "@/app/(brewer)/batches/_components/BatchEditor/BatchEditor";
+import { createBatch } from "@/app/(brewer)/batches/actions";
 import { fetchBreweryUser } from "@/app/brewery/queries";
 import { cachedAuth, verifySession } from "@/lib/verifySession";
 import { unauthorized } from "next/navigation";

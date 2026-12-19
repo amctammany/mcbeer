@@ -98,6 +98,7 @@ model User {
   defaultBrewery       Brewery?              @relation(fields: [defaultBreweryId], references: [id])
   batches              Batch[]
   hopSensoryPanels     HopSensoryPanel[]
+  brewEvents           BrewEvent[]
 
   @@map("user")
 }
@@ -614,6 +615,7 @@ model Brewery {
   batches       Batch[]
   users         User[]
   recipeFolders RecipeFolder[]
+  brewSchedules BrewSchedule[]
 }
 
 model RecipeFolder {
@@ -640,19 +642,21 @@ model BreweryUser {
   brewery   Brewery          @relation(fields: [breweryId], references: [id])
   user      User             @relation(fields: [userId], references: [id])
   batches   Batch[]
+  // brewEvents BrewEvent[]
 
   @@id(name: "breweryUserId", fields: [breweryId, userId])
 }
 
 model Vessel {
-  id          String     @id @default(cuid())
+  id          String      @id @default(cuid())
   name        String
-  type        VesselType @default(Fermenter)
+  type        VesselType  @default(Fermenter)
   description String?
   volume      Float
   breweryId   String
-  brewery     Brewery    @relation(fields: [breweryId], references: [id])
+  brewery     Brewery     @relation(fields: [breweryId], references: [id])
   batches     Batch[]
+  brewEvents  BrewEvent[]
 }
 
 model Batch {
@@ -680,6 +684,39 @@ model Batch {
   recipe          Recipe       @relation(fields: [recipeId], references: [id])
   vessel          Vessel?      @relation(fields: [vesselId], references: [id])
   breweryUser     BreweryUser? @relation(fields: [breweryId, brewerId], references: [breweryId, userId])
+  brewEvents      BrewEvent[]
+}
+
+model BrewSchedule {
+  id         String      @id @default(cuid())
+  startDate  DateTime    @default(now())
+  endDate    DateTime?
+  breweryId  String      @unique
+  brewery    Brewery     @relation(fields: [breweryId], references: [id])
+  brewEvents BrewEvent[]
+}
+
+model BrewEvent {
+  id             String        @id @default(cuid())
+  type           BrewEventType
+  name           String
+  startDate      DateTime
+  duration       Int
+  brewerId       String?
+  brewer         User?         @relation(fields: [brewerId], references: [id])
+  brewScheduleId String
+  brewSchedule   BrewSchedule  @relation(fields: [brewScheduleId], references: [id])
+  batchId        String
+  batch          Batch         @relation(fields: [batchId], references: [id])
+  vesselId       String
+  vessel         Vessel        @relation(fields: [vesselId], references: [id])
+}
+
+enum BrewEventType {
+  Brew
+  Transfer
+  Addition
+  Keg
 }
 
 enum VesselType {

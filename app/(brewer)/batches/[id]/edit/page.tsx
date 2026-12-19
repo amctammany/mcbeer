@@ -1,4 +1,4 @@
-import BatchEditor from "@/app/batches/_components/BatchEditor/BatchEditor";
+import BatchEditor from "@/app/(brewer)/batches/_components/BatchEditor/BatchEditor";
 import { cachedAuth, verifySession } from "@/lib/verifySession";
 import { unauthorized } from "next/navigation";
 import { updateBatch } from "../../actions";

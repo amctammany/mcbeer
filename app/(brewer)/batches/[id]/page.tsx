@@ -1,6 +1,6 @@
 import { getPreferences } from "@/app/admin/queries";
-import BatchDisplay from "@/app/batches/_components/BatchDisplay/BatchDisplay";
-import BatchDisplayToolbar from "@/app/batches/_components/BatchDisplay/BatchDisplayToolbar";
+import BatchDisplay from "@/app/(brewer)/batches/_components/BatchDisplay/BatchDisplay";
+import BatchDisplayToolbar from "@/app/(brewer)/batches/_components/BatchDisplay/BatchDisplayToolbar";
 import { adjustUnits } from "@/lib/Converter/adjustUnits";
 import { BatchMask } from "@/lib/Converter/Masks";
 import { fetchBatch } from "../queries";

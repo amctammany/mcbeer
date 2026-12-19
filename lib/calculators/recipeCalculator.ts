@@ -128,6 +128,7 @@ export function calculateVitals(recipe: ExtendedRecipeType) {
 export function calculateStats(recipe: ExtendedRecipeType) {
   const vitals = calculateVitals(recipe);
   const attenuation = (vitals.OG - vitals.FG) / (vitals.OG - 1);
+  const gravityPoints = calculateGravityPoints(recipe);
   return {
     ...vitals,
     attenuation,

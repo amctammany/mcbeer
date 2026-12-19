@@ -1,4 +1,5 @@
 import {
+  CalendarClockIcon,
   ClipboardClockIcon,
   LayoutDashboardIcon,
   LogInIcon,
@@ -30,42 +31,33 @@ export async function NavBrewery() {
 
   const breweryId = session?.user?.defaultBreweryId;
 
+  const items = [
+    {
+      url: "/brewery/${breweryId}",
+      Icon: LayoutDashboardIcon,
+      title: "Dashboard",
+    },
+    { url: "/schedule", Icon: CalendarClockIcon, title: "Schedule" },
+    { url: "/inventory", Icon: SettingsIcon, title: "Inventory" },
+    { url: "/batches", Icon: ClipboardClockIcon, title: "Batches" },
+  ];
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Brewery</SidebarGroupLabel>
 
       <SidebarMenu>
-        <SidebarMenuItem hidden={breweryId ? false : true}>
-          <SidebarMenuButton
-            render={
-              <NavLink href={`/brewery/${breweryId}`}>
-                <LayoutDashboardIcon />
-                Dashboard
-              </NavLink>
-            }
-          ></SidebarMenuButton>
-        </SidebarMenuItem>
-        <SidebarMenuItem hidden={breweryId ? false : true}>
-          <SidebarMenuButton
-            render={
-              <NavLink href="/inventory">
-                <SettingsIcon />
-                Inventory
-              </NavLink>
-            }
-          ></SidebarMenuButton>
-        </SidebarMenuItem>
-        <SidebarMenuItem hidden={breweryId ? false : true}>
-          <SidebarMenuButton
-            render={
-              // <NavLink href={`/brewery/${breweryId}/batches`}>
-              <NavLink href="/batches">
-                <ClipboardClockIcon />
-                Batches
-              </NavLink>
-            }
-          ></SidebarMenuButton>
-        </SidebarMenuItem>
+        {items.map(({ url, Icon, title }) => (
+          <SidebarMenuItem key={url} hidden={breweryId ? false : true}>
+            <SidebarMenuButton
+              render={
+                <NavLink href={url}>
+                  {Icon && <Icon />}
+                  {title}
+                </NavLink>
+              }
+            ></SidebarMenuButton>
+          </SidebarMenuItem>
+        ))}
       </SidebarMenu>
     </SidebarGroup>
   );
