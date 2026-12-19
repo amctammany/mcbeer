@@ -5,8 +5,10 @@ import { TextAreaField } from "@/components/Form/TextAreaField";
 import { TextField } from "@/components/Form/TextField";
 import Section from "@/components/Section";
 import { BatchType, ExtendedBatchType } from "@/types/Brewery";
-import React from "react";
+import React, { use } from "react";
 import { useFormContext } from "react-hook-form";
+import RecipeSelect from "./RecipeSelect";
+import { RecipeFolderType } from "@/types/Recipe";
 
 export type BatchFormContainerProps<S = unknown> = {
   src: ExtendedBatchType;
@@ -24,8 +26,11 @@ export function BatchFormContainer({
     </Form>
   );
 }
-export type BatchFormProps = { src?: ExtendedBatchType };
-export default function BatchForm({ src }: BatchFormProps) {
+export type BatchFormProps = {
+  src?: ExtendedBatchType;
+  folders?: Promise<RecipeFolderType[]>;
+};
+export default function BatchForm({ src, folders: _folders }: BatchFormProps) {
   const { register, control } = useFormContext<ExtendedBatchType>();
   const vesselOptions = src?.brewery?.vessels.reduce(
     (acc, v) => {
@@ -45,6 +50,11 @@ export default function BatchForm({ src }: BatchFormProps) {
         <input type="hidden" {...register("recipeId")} />
 
         <TextField label="Recipe Name" disabled {...register("recipe.name")} />
+        <RecipeSelect
+          name="recipeId"
+          value={src?.recipeId}
+          folders={_folders}
+        />
         <SelectField
           includeBlank
           label="Vessel"
