@@ -14,25 +14,27 @@ import { BatchTableRowActions } from "./BatchTableRowActions";
 import { Button } from "@/components/ui/button";
 // import { BookType } from "lucide-react";
 // import { BookType } from "lucide-react";
+import { sortableHeader } from "@/components/DataTable/tableHeaders";
+import { linkCell } from "@/components/DataTable/tableCells";
 const columnHelper = createColumnHelper<typeof features, BatchType>();
-const sortableHeader: (
-  name: string,
-) => ColumnDefTemplate<HeaderContext<typeof features, BatchType, any>> =
-  (name: string) =>
-  ({ column }) => {
-    return (
-      <Button
-        variant="ghost"
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-      >
-        {name}
-        <ArrowUpDown className="ml-2 h-4 w-4" />
-      </Button>
-    );
-  };
+//   name: string,
+// ) => ColumnDefTemplate<HeaderContext<typeof features, BatchType, any>> =
+//   (name: string) =>
+//   ({ column }) => {
+//     return (
+//       <Button
+//         variant="ghost"
+//         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+//       >
+//         {name}
+//         <ArrowUpDown className="ml-2 h-4 w-4" />
+//       </Button>
+//     );
+//   };
 export const columns = columnHelper.columns([
   columnHelper.accessor("id", {
     header: sortableHeader("Id"),
+    cell: linkCell({ key: "id", prefix: "/batches" }),
   }),
   columnHelper.accessor("startDate", {
     // header: "Name",

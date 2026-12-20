@@ -1,4 +1,9 @@
 "use client";
+import React, { use } from "react";
+import { HopType } from "@/types/Ingredient";
+import { features } from "@/components/DataTable/DataTableFeatures";
+import { Button } from "@/components/ui/button";
+import { ArrowUpDown } from "lucide-react";
 import {
   ColumnDef,
   ColumnDefTemplate,
@@ -7,27 +12,13 @@ import {
 } from "@tanstack/react-table";
 import { Header } from "@/components/DataTable/Header";
 import Link from "next/link";
+import { sortableHeader } from "@/components/DataTable/tableHeaders";
 import { HopsTableRowActions } from "./HopsTableRowActions";
 import { DataTable } from "@/components/DataTable";
+import { linkCell } from "@/components/DataTable/tableCells";
 // import { BookType } from "lucide-react";
 const columnHelper = createColumnHelper<typeof features, HopType>();
-const sortableHeader: (
-  name: string,
-) => ColumnDefTemplate<
-  HeaderContext<typeof features, HopType, number | undefined>
-> =
-  (name: string) =>
-  ({ column }) => {
-    return (
-      <Button
-        variant="ghost"
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-      >
-        {name}
-        <ArrowUpDown className="ml-2 h-4 w-4" />
-      </Button>
-    );
-  };
+
 export const columns = columnHelper.columns([
   columnHelper.accessor("name", {
     // header: "Name",
@@ -43,6 +34,7 @@ export const columns = columnHelper.columns([
         </Button>
       );
     },
+    cell: linkCell({ key: "slug", prefix: "/hops" }),
   }),
   columnHelper.accessor("alpha", {
     header: sortableHeader("Alpha"),
@@ -54,7 +46,7 @@ export const columns = columnHelper.columns([
     header: "CoHumulone",
   }),
   columnHelper.accessor("country", {
-    header: "Country",
+    header: sortableHeader("Country"),
   }),
   columnHelper.display({
     id: "actions",
@@ -106,11 +98,7 @@ const columns: ColumnDef<HopType>[] = [
 ];
  * 
  */
-import React, { use } from "react";
-import { HopType } from "@/types/Ingredient";
-import { features } from "@/components/DataTable/DataTableFeatures";
-import { Button } from "@/components/ui/button";
-import { ArrowUpDown } from "lucide-react";
+
 export interface HopsTableProps {
   src: Promise<HopType[]>;
 }

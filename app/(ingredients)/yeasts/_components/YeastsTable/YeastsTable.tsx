@@ -14,38 +14,18 @@ import { YeastType } from "@/types/Ingredient";
 import { ArrowUpDown } from "lucide-react";
 import { YeastsTableRowActions } from "./YeastsTableRowActions";
 import { use } from "react";
+import { sortableHeader } from "@/components/DataTable/tableHeaders";
+import { linkCell } from "@/components/DataTable/tableCells";
 
 // import { BookType } from "lucide-react";
 const columnHelper = createColumnHelper<typeof features, YeastType>();
-const sortableHeader: (
-  name: string,
-) => ColumnDefTemplate<HeaderContext<typeof features, YeastType, any>> =
-  (name: string) =>
-  ({ column }) => {
-    return (
-      <Button
-        variant="ghost"
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-      >
-        {name}
-        <ArrowUpDown className="ml-2 h-4 w-4" />
-      </Button>
-    );
-  };
+
 export const columns = columnHelper.columns([
   columnHelper.accessor("name", {
     // header: "Name",
     size: 240,
     header: sortableHeader("Name"),
-    cell: ({ getValue, row }) => (
-      <Link
-        className="hover:underline w-8"
-        prefetch={false}
-        href={`/yeasts/${row.original.slug}`}
-      >
-        {getValue<string>()}
-      </Link>
-    ),
+    cell: linkCell({ key: "slug", prefix: "/yeasts" }),
   }),
   columnHelper.accessor("attenuation", {
     header: sortableHeader("Attenuation"),
