@@ -1,14 +1,18 @@
+import { DataTableFeatures } from "@/components/DataTable/DataTableFeatures";
 import {
   RankingInfo,
   rankItem,
   compareItems,
 } from "@tanstack/match-sorter-utils";
-import { FilterFn, SortingFn, sortingFns } from "@tanstack/react-table";
+import { FilterFn, SortFn } from "@tanstack/react-table";
 
+export interface FuzzyFilterMeta {
+  itemRank?: RankingInfo;
+}
 declare module "@tanstack/react-table" {
   //add fuzzy filter to the filterFns
   interface FilterFns {
-    fuzzy?: FilterFn<unknown>;
+    fuzzy?: FilterFn<DataTableFeatures, unknown>;
   }
   interface FilterMeta {
     itemRank: RankingInfo;
@@ -16,12 +20,17 @@ declare module "@tanstack/react-table" {
 }
 
 // Define a custom fuzzy filter function that will apply ranking info to rows (using match-sorter utils)
-export const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
+export const fuzzyFilter: FilterFn<DataTableFeatures, any> = (
+  row,
+  columnId,
+  value,
+  addMeta,
+) => {
   // Rank the item
   const itemRank = rankItem(row.getValue(columnId), value);
 
   // Store the itemRank info
-  addMeta({
+  addMeta?.({
     itemRank,
   });
 
@@ -29,14 +38,14 @@ export const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
   return itemRank.passed;
 };
 // Define a custom fuzzy sort function that will sort by rank if the row has ranking information
-export const fuzzySort: SortingFn<any> = (rowA, rowB, columnId) => {
+export const fuzzySort: SortFn<any> = (rowA, rowB, columnId) => {
   let dir = 0;
 
   // Only sort by rank if the column has ranking information
   if (rowA.columnFiltersMeta[columnId]) {
     dir = compareItems(
       rowA.columnFiltersMeta[columnId]?.itemRank,
-      rowB.columnFiltersMeta[columnId]?.itemRank
+      rowB.columnFiltersMeta[columnId]?.itemRank,
     );
   }
 

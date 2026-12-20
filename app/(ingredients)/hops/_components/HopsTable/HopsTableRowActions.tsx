@@ -8,7 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CellContext } from "@tanstack/react-table";
+import { CellContext, RowData } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
 import slugify from "slugify";
 //import { removeHop } from "@/app/Hops/actions";
@@ -16,7 +16,9 @@ import Link from "next/link";
 import { RemoveButton } from "@/components/RemoveButton";
 import { Route } from "next";
 
-export function HopsTableRowActions<T>({ row }: CellContext<T, unknown>) {
+export function HopsTableRowActions<T extends RowData = any>({
+  row,
+}: CellContext<typeof features, T, unknown>) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger

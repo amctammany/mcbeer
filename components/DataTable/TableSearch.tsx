@@ -7,14 +7,18 @@ import {
   CollapsibleTrigger,
 } from "../ui/collapsible";
 import { Input } from "../ui/input";
-import { useReactTable } from "@tanstack/react-table";
+import { type RowData, useTable } from "@tanstack/react-table";
 import clsx from "clsx";
+import { features } from "./DataTableFeatures";
 
-export type TableSearchProps<T> = {
-  table: ReturnType<typeof useReactTable<T>>;
+export type TableSearchProps<T extends RowData> = {
+  table: ReturnType<typeof useTable<typeof features, T>>;
   children?: React.ReactNode | React.ReactNode[];
 };
-export function TableSearch<T>({ table, children }: TableSearchProps<T>) {
+export function TableSearch<T extends RowData>({
+  table,
+  children,
+}: TableSearchProps<T>) {
   "use no memo";
   return (
     <Collapsible className="group/collapsible">
@@ -24,7 +28,7 @@ export function TableSearch<T>({ table, children }: TableSearchProps<T>) {
           name="globalSearch"
           type="search"
           placeholder="Search"
-          value={(table.getState().globalFilter as string) ?? ""}
+          value={(table.state.globalFilter as string) ?? ""}
           onChange={(event) => table.setGlobalFilter(event.target.value)}
           //className="max-w-sm"
         />

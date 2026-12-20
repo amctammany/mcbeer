@@ -6,7 +6,8 @@ import slugify from "@/lib/slugify";
 import { FermentablesTableRowActions } from "./FermentablesTableRowActions";
 import { DataTable } from "@/components/DataTable";
 // import { BookType } from "lucide-react";
-export const columns: ColumnDef<FermentableType>[] = [
+/**
+export const columns: ColumnDef<DataTableFeatures, FermentableType>[] = [
   {
     accessorKey: "name",
     header: Header<FermentableType>,
@@ -49,8 +50,12 @@ export const columns: ColumnDef<FermentableType>[] = [
     cell: FermentablesTableRowActions<FermentableType>,
   },
 ];
+ * 
+ */
 import React, { Suspense, use } from "react";
 import { FermentableType } from "@/types/Ingredient";
+import { features } from "@/components/DataTable/DataTableFeatures";
+import { columns } from "./FermentablesColumns";
 export interface FermentablesTableProps {
   src: Promise<FermentableType[]>;
 }

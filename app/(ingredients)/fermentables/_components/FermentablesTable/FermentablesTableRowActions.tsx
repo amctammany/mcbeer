@@ -8,17 +8,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CellContext } from "@tanstack/react-table";
+import { CellContext, RowData } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
 import slugify from "slugify";
 //import { removeFermentable } from "@/app/Fermentables/actions";
 import Link from "next/link";
 import { RemoveButton } from "@/components/RemoveButton";
 import { Route } from "next";
+import { features } from "@/components/DataTable/DataTableFeatures";
 
-export function FermentablesTableRowActions<T>({
+export function FermentablesTableRowActions<T extends RowData>({
   row,
-}: CellContext<T, unknown>) {
+}: CellContext<typeof features, T, unknown>) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger

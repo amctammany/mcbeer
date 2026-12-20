@@ -1,6 +1,6 @@
 "use client";
 import { DataTable } from "@/components/DataTable";
-import { columns } from "./FermentablesTable";
+import { columns } from "./FermentablesColumns";
 import { Suspense } from "react";
 
 export const FermentablesTableSkeleton: React.FC = () => {
