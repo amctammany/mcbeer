@@ -8,6 +8,7 @@ import {
 import { Vessel } from "@/generated/prisma/client";
 import { getAllDaysOfYear } from "@/lib/utils";
 import { BrewScheduleType, ExtendedBrewScheduleType } from "@/types/Brewery";
+import { useTable } from "@tanstack/react-table";
 import React from "react";
 
 export type BrewScheduleProps = {
@@ -17,7 +18,7 @@ export type BrewScheduleProps = {
 export default function BrewSchedule({ src }: BrewScheduleProps) {
   console.log(getAllDaysOfYear(2026));
   const vessels = src?.brewery?.vessels ?? ([] as Vessel[]);
-
+  // All importa
   return (
     <div>
       {vessels.map(({ id, name }) => (
