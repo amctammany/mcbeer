@@ -15,6 +15,7 @@ import slugify from "slugify";
 import Link from "next/link";
 import { RemoveButton } from "@/components/RemoveButton";
 import { Route } from "next";
+import { features } from "@/components/DataTable/DataTableFeatures";
 
 export function HopsTableRowActions<T extends RowData = any>({
   row,

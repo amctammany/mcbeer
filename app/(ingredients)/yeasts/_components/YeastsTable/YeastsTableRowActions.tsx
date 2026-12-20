@@ -8,7 +8,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CellContext } from "@tanstack/react-table";
+import { CellContext, RowData } from "@tanstack/react-table";
+import { features } from "@/components/DataTable/DataTableFeatures";
 import { MoreHorizontal } from "lucide-react";
 import slugify from "slugify";
 //import { removeYeast } from "@/app/Yeasts/actions";
@@ -16,7 +17,9 @@ import Link from "next/link";
 import { RemoveButton } from "@/components/RemoveButton";
 import { Route } from "next";
 
-export function YeastsTableRowActions<T>({ row }: CellContext<T, unknown>) {
+export function YeastsTableRowActions<T extends RowData>({
+  row,
+}: CellContext<typeof features, T, unknown>) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger

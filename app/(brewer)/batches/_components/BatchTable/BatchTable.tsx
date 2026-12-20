@@ -1,33 +1,49 @@
 "use client";
-import { ColumnDef } from "@tanstack/react-table";
-import { Header } from "@/components/DataTable/Header";
-import Link from "next/link";
-import slugify from "@/lib/slugify";
 
-import React, { use } from "react";
 import { DataTable } from "@/components/DataTable";
+import { features } from "@/components/DataTable/DataTableFeatures";
 import { BatchType } from "@/types/Brewery";
-export const columns: ColumnDef<BatchType>[] = [
-  {
-    accessorKey: "id",
-    header: Header<BatchType>,
-    size: 240,
-    cell: ({ getValue }) => (
-      <Link
-        className="hover:underline w-8"
-        prefetch={false}
-        href={`/batches/${getValue<string>() || ""}`}
+import {
+  ColumnDefTemplate,
+  createColumnHelper,
+  HeaderContext,
+} from "@tanstack/react-table";
+import { ArrowUpDown } from "lucide-react";
+import { use } from "react";
+import { BatchTableRowActions } from "./BatchTableRowActions";
+import { Button } from "@/components/ui/button";
+// import { BookType } from "lucide-react";
+// import { BookType } from "lucide-react";
+const columnHelper = createColumnHelper<typeof features, BatchType>();
+const sortableHeader: (
+  name: string,
+) => ColumnDefTemplate<HeaderContext<typeof features, BatchType, any>> =
+  (name: string) =>
+  ({ column }) => {
+    return (
+      <Button
+        variant="ghost"
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
       >
-        {getValue<string>()}
-      </Link>
-    ),
-  },
-  {
-    accessorKey: "startDate",
-    header: Header<BatchType>,
-    cell: ({ getValue }) => <span>{getValue<string>()}</span>,
-  },
-];
+        {name}
+        <ArrowUpDown className="ml-2 h-4 w-4" />
+      </Button>
+    );
+  };
+export const columns = columnHelper.columns([
+  columnHelper.accessor("id", {
+    header: sortableHeader("Id"),
+  }),
+  columnHelper.accessor("startDate", {
+    // header: "Name",
+    size: 240,
+    header: sortableHeader("Start Date"),
+  }),
+  columnHelper.display({
+    id: "actions",
+    cell: BatchTableRowActions<BatchType>,
+  }),
+]);
 export function BatchTable({ src }: { src: Promise<BatchType[]> }) {
   "use no memo";
   const data = use(src);
