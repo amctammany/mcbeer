@@ -36,29 +36,28 @@ export const columns = columnHelper.columns([
   columnHelper.accessor("name", {
     // header: "Name",
     size: 240,
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Name
-          <ArrowUpDown className="ml-2 h-4 w-4" />
-        </Button>
-      );
-    },
+    header: sortableHeader("Name"),
+    cell: ({ getValue, row }) => (
+      <Link
+        className="hover:underline w-8"
+        prefetch={false}
+        href={`/yeasts/${row.original.slug}`}
+      >
+        {getValue<string>()}
+      </Link>
+    ),
   }),
   columnHelper.accessor("attenuation", {
     header: sortableHeader("Attenuation"),
   }),
   columnHelper.accessor("flocculation", {
-    header: "Flocculation",
+    header: sortableHeader("Flocculation"),
   }),
   columnHelper.accessor("tolerance", {
-    header: "Tolerance",
+    header: sortableHeader("Tolerance"),
   }),
   columnHelper.accessor("country", {
-    header: "Country",
+    header: sortableHeader("Country"),
   }),
   columnHelper.display({
     id: "actions",
