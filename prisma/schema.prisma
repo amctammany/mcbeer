@@ -615,7 +615,7 @@ model Brewery {
   batches       Batch[]
   users         User[]
   recipeFolders RecipeFolder[]
-  brewSchedules BrewSchedule[]
+  brewSchedule  BrewSchedule?
 }
 
 model RecipeFolder {
