@@ -64,7 +64,6 @@ export function Form<T extends FieldValues>({
     precision: 3,
     dir: true,
   });
-  console.log("adjusted", adjusted);
 
   const [_state, formAction] = useActionState<State<T>, FormData>(action, {
     success: false,

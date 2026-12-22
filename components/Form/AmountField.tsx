@@ -125,7 +125,7 @@ export function AmountField<T extends FieldValues>({
     : (_unit ?? (isUnitValue(val) ? val.unit : null));
 
   const value = typeof val === "number" ? val : val?.value;
-  console.log({ mask, mn, unit, value });
+  // console.log({ mask, mn, unit, value });
   // console.log({ val, value, unitName });
   // console.log({ name, value, unit });
   // const convert = (v: number, dir = true) =>

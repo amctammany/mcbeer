@@ -8,7 +8,7 @@ import {
 } from "@tanstack/react-table";
 export type LinkCellProps = { name: string; href: string };
 export function linkCell<T extends RowData>(prefix = "/", key: keyof T) {
-  return ({ getValue, row }: CellContext<typeof features, T, unknown>) => {
+  return ({ getValue, row }: CellContext<typeof features, T, any>) => {
     return (
       <Link
         className="hover:underline w-full"
