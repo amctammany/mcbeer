@@ -28,7 +28,10 @@ export interface BreweryInputType extends BaseBreweryType {
 }
 export interface BreweryType extends BaseBreweryType {
   users?: Partial<BreweryUserType>[];
+  batches?: BaseBatchType[];
   vessels: BaseVesselType[];
+  recipes?: BaseRecipeType[];
+  schedule?: BaseBrewScheduleType;
 }
 
 export interface BaseVesselType extends Omit<
@@ -103,12 +106,16 @@ export interface BaseBrewScheduleType extends Omit<
 }
 export interface BrewScheduleType extends BaseBrewScheduleType {
   brewery?: BaseBreweryType;
+  batches?: BaseBatchType[];
+  brewEvents?: BaseBrewEventType[];
 }
 export interface ExtendedBrewScheduleType extends Omit<
   BaseBrewScheduleType,
   "brewery"
 > {
   brewery?: BreweryType;
+  batches?: ExtendedBatchType[];
+  brewEvents?: BrewEventType[];
 }
 export interface BaseBrewEventType extends Omit<
   OptionalNullable<BrewEvent>,
@@ -119,4 +126,7 @@ export interface BaseBrewEventType extends Omit<
 
 export interface BrewEventType extends BaseBrewEventType {
   schedule?: BaseBrewScheduleType;
+}
+export interface BrewEventInputType extends Partial<BaseBrewEventType> {
+  brewScheduleId?: string;
 }

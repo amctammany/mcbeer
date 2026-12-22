@@ -1,18 +1,28 @@
-import { BrewEventType } from "@/types/Brewery";
+import {
+  BrewEventInputType,
+  BrewEventType,
+  BrewScheduleType,
+  ExtendedBrewScheduleType,
+} from "@/types/Brewery";
 import React from "react";
-import { EventFormContainer } from "./EventForm";
+import { EventForm, EventFormContainer } from "./EventForm";
 import EventEditorToolbar from "./EventEditorToolbar";
 
 export type EventEditorProps = {
-  src?: BrewEventType;
+  schedule?: ExtendedBrewScheduleType;
+  src?: BrewEventInputType;
   action: any;
 };
-export default function EventEditor({ src, action }: EventEditorProps) {
+export default function EventEditor({
+  schedule,
+  src,
+  action,
+}: EventEditorProps) {
   return (
     <div>
       <EventFormContainer src={src} action={action}>
         <EventEditorToolbar src={src} />
-        <EventForm src={src} />
+        <EventForm src={src} schedule={schedule} />
       </EventFormContainer>
     </div>
   );

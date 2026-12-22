@@ -3,14 +3,14 @@ import { cachedAuth } from "@/lib/verifySession";
 import { unauthorized } from "next/navigation";
 import React from "react";
 
-export interface ScheduleEventDisplayPageProps {
+export interface ScheduleEventEditorPageProps {
   params: Promise<{
     id: string;
   }>;
 }
-export default async function ScheduleEventDisplayPage({
+export default async function ScheduleEventEditorPage({
   params,
-}: ScheduleEventDisplayPageProps) {
+}: ScheduleEventEditorPageProps) {
   const session = await cachedAuth();
 
   if (!session?.user) unauthorized();

@@ -1,0 +1,42 @@
+"use server";
+import { BrewEventType as BrewEventTypeEnum } from "@/generated/prisma/enums";
+import { prisma } from "@/lib/prisma";
+import { validateSchema } from "@/lib/validateSchema";
+import z from "zod";
+import { zfd } from "zod-form-data";
+
+const schema = zfd.formData({
+  brewScheduleId: zfd.text(z.string()),
+  startDate: zfd.text(z.coerce.date()),
+  name: zfd.text(z.string()),
+  duration: zfd.numeric(z.number().min(1)),
+  type: zfd.text(z.enum(BrewEventTypeEnum)),
+  recipeId: zfd.text(z.string().optional()),
+  batchId: zfd.text(z.string().optional()),
+  vesselId: zfd.text(z.string()),
+});
+export async function createBrewEvent(prev: any, formData: FormData) {
+  const v = validateSchema(formData, schema);
+  if (v.errors) return v;
+  if (!v.success) {
+    return Promise.resolve(v);
+  }
+
+  const event = await prisma.brewEvent.create({
+    data: v.data,
+  });
+  return event;
+}
+export async function updateBrewEvent(prev: any, formData: FormData) {
+  const v = validateSchema(formData, schema);
+  if (v.errors) return v;
+  if (!v.success) {
+    return Promise.resolve(v);
+  }
+
+  const event = await prisma.brewEvent.update({
+    where: { id: prev.id },
+    data: v.data,
+  });
+  return event;
+}

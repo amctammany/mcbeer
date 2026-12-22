@@ -133,6 +133,7 @@ export interface RecipeType extends BaseRecipeType {
   EquipmentProfile?: Partial<EquipmentProfile> | null;
   style?: Partial<Style> | null;
   origin?: BaseRecipeType;
+  brewery?: Partial<BaseBreweryType> | null;
   forks?: BaseRecipeType[];
   fermentationSteps: FermentationStepType[];
   mashSteps: MashStepType[];
@@ -181,6 +182,7 @@ export type AdjustedRecipeType = AmountFields<
 
   owner: Partial<BaseUser>;
   style?: Partial<Style> | null;
+  brewery?: Partial<BaseBreweryType> | null;
   origin?: BaseRecipeType;
   forks?: BaseRecipeType[];
 

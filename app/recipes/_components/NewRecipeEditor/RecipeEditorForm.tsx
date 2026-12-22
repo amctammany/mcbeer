@@ -9,6 +9,7 @@ export function RecipeEditorForm() {
       <input type="hidden" {...register("id")} />
       <input type="hidden" {...register("recipeFolderId")} />
       <input type="hidden" {...register("userId")} />
+      <input type="hidden" {...register("breweryId")} />
       <input type="hidden" {...register("forkedFrom")} />
     </div>
   );

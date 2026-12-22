@@ -542,6 +542,8 @@ model Recipe {
   waterProfileDiff        Json?
   fermentationProfileId   String?
   fermentationProfileDiff Json?
+  breweryId               String?
+  brewery                 Brewery?                @relation(fields: [breweryId], references: [id])
   recipeFolderId          String?
   recipeFolder            RecipeFolder?           @relation(fields: [recipeFolderId], references: [id])
   FermentationProfile     FermentationProfile?    @relation(fields: [fermentationProfileId], references: [id])
@@ -616,6 +618,7 @@ model Brewery {
   users         User[]
   recipeFolders RecipeFolder[]
   brewSchedule  BrewSchedule?
+  recipes       Recipe[]
 }
 
 model RecipeFolder {
@@ -699,15 +702,15 @@ model BrewSchedule {
 model BrewEvent {
   id             String        @id @default(cuid())
   type           BrewEventType
-  name           String
+  name           String?
   startDate      DateTime
   duration       Int
   brewerId       String?
   brewer         User?         @relation(fields: [brewerId], references: [id])
   brewScheduleId String
   brewSchedule   BrewSchedule  @relation(fields: [brewScheduleId], references: [id])
-  batchId        String
-  batch          Batch         @relation(fields: [batchId], references: [id])
+  batchId        String?
+  batch          Batch?        @relation(fields: [batchId], references: [id])
   vesselId       String
   vessel         Vessel        @relation(fields: [vesselId], references: [id])
 }

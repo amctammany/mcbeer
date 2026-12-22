@@ -60,6 +60,7 @@ export const NewRecipeDialog = ({ folder, userId }: NewRecipeDialogProps) => {
             </Field>
           </FieldGroup>
 
+          <input type="hidden" name="breweryId" value={folder?.breweryId} />
           <input type="hidden" name="recipeFolderId" value={folder?.id} />
           <input type="hidden" name="userId" value={userId} />
           {/* <input type="hidden" name="pathname" value={folder.pathname} /> */}

@@ -27,6 +27,7 @@ export default function RecipeDisplay({ src }: RecipeDisplayProps) {
         <Section title="General" className="col-span-2 lg:col-span-1">
           <Prop label="Name" value={src.name} />
           <Prop label="Owner" value={src.owner?.name} />
+          <Prop label="Brewery" value={src.brewery?.name} />
           <Prop label="Description" value={src.description} />
         </Section>
         <Section title="Equipment">

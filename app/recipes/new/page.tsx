@@ -15,6 +15,7 @@ export default async function RecipeCreatorPage() {
   };
   const src = {
     name: "New Recipe",
+    breweryId: session.user.defaultBreweryId,
     style: {},
     userId: session.user.id,
     boilTime: 60,

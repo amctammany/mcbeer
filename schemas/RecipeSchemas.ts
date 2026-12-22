@@ -43,6 +43,7 @@ export const newRecipeSchema = zfd.formData({
   //id: zfd.numeric(z.number()),
   id: zfd.text(z.string().optional()),
   userId: zfd.text(),
+  breweryId: zfd.text(z.string().optional()),
   name: zfd.text(),
   recipeFolderId: zfd.text(),
 });
@@ -50,6 +51,7 @@ export const recipeSchema = zfd.formData({
   //id: zfd.numeric(z.number()),
   id: zfd.text(z.string().optional()),
   userId: zfd.text(),
+  breweryId: zfd.text(z.string().optional()),
   name: zfd.text(),
   description: zfd.text(z.string().optional()),
   forkedFrom: zfd.text(z.string().optional()),

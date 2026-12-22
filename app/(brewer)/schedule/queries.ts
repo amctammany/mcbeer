@@ -17,6 +17,12 @@ export async function getBrewSchedule(breweryId: string) {
       brewery: {
         include: {
           vessels: true,
+          recipes: true,
+          batches: {
+            include: {
+              recipe: true,
+            },
+          },
         },
       },
     },

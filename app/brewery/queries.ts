@@ -43,7 +43,14 @@ export async function fetchBrewery(breweryId: string) {
       city: true,
       state: true,
       country: true,
-      schedule: true,
+      brewSchedule: {
+        select: {
+          id: true,
+          brewEvents: true,
+          startDate: true,
+          endDate: true,
+        },
+      },
       vessels: {
         select: {
           id: true,
