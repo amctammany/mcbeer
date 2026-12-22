@@ -10,40 +10,17 @@ import {
 import { FermentablesTableRowActions } from "./FermentablesTableRowActions";
 import { Button } from "@/components/ui/button";
 import { ArrowUpDown } from "lucide-react";
-const sortableHeader: (
-  name: string,
-) => ColumnDefTemplate<
-  HeaderContext<typeof features, FermentableType, number | undefined>
-> =
-  (name: string) =>
-  ({ column }) => {
-    return (
-      <Button
-        variant="ghost"
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-      >
-        {name}
-        <ArrowUpDown className="ml-2 h-4 w-4" />
-      </Button>
-    );
-  };
+
+import { sortableHeader } from "@/components/DataTable/tableHeaders";
+import { linkCell } from "@/components/DataTable/tableCells";
 const columnHelper = createColumnHelper<typeof features, FermentableType>();
 
 export const columns = columnHelper.columns([
   columnHelper.accessor("name", {
     // header: "Name",
     size: 240,
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Name
-          <ArrowUpDown className="ml-2 h-4 w-4" />
-        </Button>
-      );
-    },
+    header: sortableHeader("Name"),
+    cell: linkCell("/fermentables", "slug"),
   }),
   columnHelper.accessor("color", {
     header: sortableHeader("Color"),

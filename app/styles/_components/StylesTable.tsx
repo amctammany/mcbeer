@@ -13,24 +13,10 @@ import { Style } from "@/generated/prisma/client";
 import { features } from "@/components/DataTable/DataTableFeatures";
 import { Button } from "@/components/ui/button";
 import { ArrowUpDown } from "lucide-react";
+import { sortableHeader } from "@/components/DataTable/tableHeaders";
 // import { BookType } from "lucide-react";
 // import { BookType } from "lucide-react";
 const columnHelper = createColumnHelper<typeof features, Style>();
-const sortableHeader: (
-  name: string,
-) => ColumnDefTemplate<HeaderContext<typeof features, Style, any>> =
-  (name: string) =>
-  ({ column }) => {
-    return (
-      <Button
-        variant="ghost"
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-      >
-        {name}
-        <ArrowUpDown className="ml-2 h-4 w-4" />
-      </Button>
-    );
-  };
 export const columns = columnHelper.columns([
   columnHelper.accessor("identifier", {
     header: sortableHeader("Identifier"),

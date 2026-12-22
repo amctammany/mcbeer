@@ -25,7 +25,7 @@ export const columns = columnHelper.columns([
     // header: "Name",
     size: 240,
     header: sortableHeader("Name"),
-    cell: linkCell({ key: "slug", prefix: "/yeasts" }),
+    cell: linkCell("/yeasts", "slug"),
   }),
   columnHelper.accessor("attenuation", {
     header: sortableHeader("Attenuation"),

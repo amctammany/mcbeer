@@ -7,13 +7,7 @@ import {
   RowData,
 } from "@tanstack/react-table";
 export type LinkCellProps = { name: string; href: string };
-export function linkCell<T extends RowData>({
-  prefix = "/",
-  key,
-}: {
-  prefix?: string;
-  key: keyof T;
-}) {
+export function linkCell<T extends RowData>(prefix = "/", key: keyof T) {
   return ({ getValue, row }: CellContext<typeof features, T, unknown>) => {
     return (
       <Link

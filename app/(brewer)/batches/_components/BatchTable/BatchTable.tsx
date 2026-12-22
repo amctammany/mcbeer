@@ -34,7 +34,7 @@ const columnHelper = createColumnHelper<typeof features, BatchType>();
 export const columns = columnHelper.columns([
   columnHelper.accessor("id", {
     header: sortableHeader("Id"),
-    cell: linkCell({ key: "id", prefix: "/batches" }),
+    cell: linkCell("/batches", "id"),
   }),
   columnHelper.accessor("startDate", {
     // header: "Name",

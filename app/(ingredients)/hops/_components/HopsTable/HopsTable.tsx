@@ -23,18 +23,8 @@ export const columns = columnHelper.columns([
   columnHelper.accessor("name", {
     // header: "Name",
     size: 240,
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Name
-          <ArrowUpDown className="ml-2 h-4 w-4" />
-        </Button>
-      );
-    },
-    cell: linkCell({ key: "slug", prefix: "/hops" }),
+    header: sortableHeader("Name"),
+    cell: linkCell("/hops", "slug"),
   }),
   columnHelper.accessor("alpha", {
     header: sortableHeader("Alpha"),
