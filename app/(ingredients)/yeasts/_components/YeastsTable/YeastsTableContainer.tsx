@@ -4,7 +4,6 @@ import React, { Suspense } from "react";
 import YeastsTable, { YeastsTableSkeleton } from "./YeastsTable";
 
 export default async function YeastsTableContainer() {
-  "use cache";
   const yeasts = getYeasts();
 
   return (

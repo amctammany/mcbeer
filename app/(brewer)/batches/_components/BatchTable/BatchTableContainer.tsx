@@ -10,7 +10,6 @@ export type BatchTableContainerProps = {
 export default async function BatchTableContainer({
   id: breweryId,
 }: BatchTableContainerProps) {
-  "use cache";
   cacheLife("hours");
   cacheTag("batches");
   const batches = fetchBatches({ breweryId });

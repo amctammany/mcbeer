@@ -43,6 +43,7 @@ export async function fetchBrewery(breweryId: string) {
       city: true,
       state: true,
       country: true,
+      schedule: true,
       vessels: {
         select: {
           id: true,

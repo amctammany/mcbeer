@@ -1,8 +1,8 @@
 import { cachedAuth } from "@/lib/verifySession";
 import { unauthorized } from "next/navigation";
-import { getBrewSchedule } from "../queries";
+import { getBrewSchedule } from "./queries";
 import BrewSchedule from "@/app/(brewer)/schedule/_components/BrewSchedule/BrewSchedule";
-import BrewScheduleToolbar from "../_components/BrewSchedule/BrewScheduleToolbar";
+import BrewScheduleToolbar from "./_components/BrewSchedule/BrewScheduleToolbar";
 
 export default async function SchedulePage() {
   const session = await cachedAuth();
