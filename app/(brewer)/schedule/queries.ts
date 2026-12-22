@@ -1,5 +1,9 @@
 import { prisma } from "@/lib/prisma";
-import { BrewScheduleType, ExtendedBrewScheduleType } from "@/types/Brewery";
+import {
+  BrewEventType,
+  BrewScheduleType,
+  ExtendedBrewScheduleType,
+} from "@/types/Brewery";
 
 export async function getBrewSchedule(breweryId: string) {
   const schedule = await prisma.brewSchedule.findUnique({
@@ -44,4 +48,14 @@ export async function getBrewSchedule(breweryId: string) {
     return createdSchedule as ExtendedBrewScheduleType;
   }
   return schedule as ExtendedBrewScheduleType;
+}
+
+export async function fetchEvent(id: string) {
+  const event = await prisma.brewEvent.findUnique({
+    where: { id },
+    include: {
+      batch: { include: { recipe: true } },
+    },
+  });
+  return event as BrewEventType;
 }

@@ -9,7 +9,7 @@ import { EventForm, EventFormContainer } from "./EventForm";
 import EventEditorToolbar from "./EventEditorToolbar";
 
 export type EventEditorProps = {
-  schedule?: ExtendedBrewScheduleType;
+  schedule: ExtendedBrewScheduleType;
   src?: BrewEventInputType;
   action: any;
 };

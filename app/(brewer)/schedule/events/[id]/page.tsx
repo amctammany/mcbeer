@@ -1,7 +1,10 @@
 import { fetchBrewery } from "@/app/brewery/queries";
 import { cachedAuth } from "@/lib/verifySession";
-import { unauthorized } from "next/navigation";
+import { notFound, unauthorized } from "next/navigation";
 import React from "react";
+import { fetchEvent } from "../../queries";
+import EventDisplay from "../_components/EventDisplay/EventDisplay";
+import EventDisplayToolbar from "../_components/EventDisplay/EventDisplayToolbar";
 
 export interface ScheduleEventDisplayPageProps {
   params: Promise<{
@@ -11,9 +14,16 @@ export interface ScheduleEventDisplayPageProps {
 export default async function ScheduleEventDisplayPage({
   params,
 }: ScheduleEventDisplayPageProps) {
-  const session = await cachedAuth();
+  const { id } = await params;
+  // const session = await cachedAuth();
 
-  if (!session?.user) unauthorized();
-  const brewery = await fetchBrewery(session.user.defaultBreweryId);
-  return <div>Events</div>;
+  // if (!session?.user) unauthorized();
+  const event = await fetchEvent(id);
+  if (!event) notFound();
+  return (
+    <div>
+      <EventDisplayToolbar src={event} />
+      <EventDisplay src={event} />
+    </div>
+  );
 }

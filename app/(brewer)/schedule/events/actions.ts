@@ -14,6 +14,7 @@ const schema = zfd.formData({
   recipeId: zfd.text(z.string().optional()),
   batchId: zfd.text(z.string().optional()),
   vesselId: zfd.text(z.string()),
+  breweryId: zfd.text(z.string()),
 });
 export async function createBrewEvent(prev: any, formData: FormData) {
   const v = validateSchema(formData, schema);
@@ -21,9 +22,22 @@ export async function createBrewEvent(prev: any, formData: FormData) {
   if (!v.success) {
     return Promise.resolve(v);
   }
+  const { recipeId, breweryId, brewScheduleId, batchId, vesselId, ...data } =
+    v.data;
 
   const event = await prisma.brewEvent.create({
-    data: v.data,
+    data: {
+      ...data,
+      ...(recipeId
+        ? {
+            batch: {
+              create: { recipeId, startDate: data.startDate, breweryId },
+            },
+          }
+        : { batch: { connect: { id: batchId } } }),
+      brewSchedule: { connect: { id: brewScheduleId } },
+      vessel: { connect: { id: vesselId } },
+    },
   });
   return event;
 }

@@ -32,10 +32,12 @@ export function EventFormContainer({
 
 export type EventFormProps = {
   src?: BrewEventInputType;
-  schedule?: ExtendedBrewScheduleType;
+  schedule: ExtendedBrewScheduleType;
 };
 export function EventForm({ src, schedule }: EventFormProps) {
-  const { register } = useFormContext<BrewEventInputType>();
+  const { register, watch, getErrors } = useFormContext<BrewEventInputType>();
+  console.log(getErrors());
+  const watchedType = watch("type", src?.type ?? BrewEventTypeEnum.Brew);
   const vessels = Object.fromEntries(
     schedule?.brewery?.vessels.map((v) => [v.name, v.id]) ?? [["blank", ""]],
   );
@@ -45,30 +47,39 @@ export function EventForm({ src, schedule }: EventFormProps) {
         <input type="hidden" {...register("id")} />
         <input
           type="hidden"
+          {...register("breweryId")}
+          value={schedule.breweryId}
+        />
+        <input
+          type="hidden"
           {...register("brewScheduleId")}
-          value={schedule?.id}
+          value={schedule.id}
         />
         <TextField name="name" label="Name" />
         <TextField name="startDate" type="date" label="Start Date" />
         <TextField name="duration" type="number" label="Duration" />
         <SelectField name="type" label="Type" options={BrewEventTypeEnum} />
-        <SelectField name="vesselId" label="Vessel" options={vessels} />
-        <ComboBoxField
-          name="batchId"
-          label="Batch"
-          options={(schedule?.brewery?.batches ?? []).map((ep) => ({
-            value: ep.id,
-            label: ep.name,
-          }))}
-        />
-        <ComboBoxField
-          name="recipeId"
-          label="Recipe"
-          options={(schedule?.brewery?.recipes ?? []).map((ep) => ({
-            value: ep.id,
-            label: ep.name,
-          }))}
-        />
+        <div className={watchedType === "Brew" ? "block" : "hidden"}>
+          <SelectField name="vesselId" label="Vessel" options={vessels} />
+          <ComboBoxField
+            name="recipeId"
+            label="Recipe"
+            options={(schedule?.brewery?.recipes ?? []).map((ep) => ({
+              value: ep.id,
+              label: ep.name,
+            }))}
+          />
+        </div>
+        <div className={watchedType === "Transfer" ? "block" : "hidden"}>
+          <ComboBoxField
+            name="batchId"
+            label="Batch"
+            options={(schedule?.brewery?.batches ?? []).map((ep) => ({
+              value: ep.id,
+              label: ep.name,
+            }))}
+          />
+        </div>
       </Section>
       <IconButton type="submit" icon={SaveIcon}>
         Save

@@ -5,5 +5,11 @@ export type EventsTableProps = {
   events?: BrewEventType[];
 };
 export default function EventsTable({ events = [] }: EventsTableProps) {
-  return <div>EventsTable</div>;
+  return (
+    <div>
+      {events.map((event) => (
+        <div key={event.id}>{JSON.stringify(event)}</div>
+      ))}
+    </div>
+  );
 }
