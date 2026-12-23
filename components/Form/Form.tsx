@@ -115,6 +115,7 @@ export function Form<T extends FieldValues>({
 
     ...formProps,
   });
+  console.log(state.errors, serverErrors);
   useEffect(() => {
     console.log("state changed", _state);
     const d = Object.entries(_state.data).map(([name, value]) => [
@@ -137,13 +138,13 @@ export function Form<T extends FieldValues>({
     form.setValue as any,
   );
 
-  const onSubmit: SubmitHandler<FieldValues> = (d) => {
+  const onSubmit: SubmitHandler<FieldValues> = (d, e) => {
     // Wrap the async operation in startTransition
     // console.log(Promise.resolve(action(data)));
     const data = form.getValues();
     startTransition(() => {
       // Perform your non-urgent updates here, e.g., API call or server action
-      console.log("Submitting data:", _state, data);
+      console.log("Submitting data:", { d, _state, data, e });
       // const r newFormAction(data);
       // setState(r);
       // await new Promise((resolve) => setTimeout(resolve, 1000)); // Simulate an async call

@@ -20,8 +20,11 @@ export default function EventEditor({
 }: EventEditorProps) {
   return (
     <div>
-      <EventFormContainer src={src} action={action}>
-        <EventEditorToolbar src={src} />
+      <EventFormContainer
+        src={src}
+        action={action}
+        toolbar={<EventEditorToolbar src={src} />}
+      >
         <EventForm src={src} schedule={schedule} />
       </EventFormContainer>
     </div>

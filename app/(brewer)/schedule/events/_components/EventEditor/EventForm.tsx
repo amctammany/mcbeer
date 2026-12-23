@@ -13,18 +13,21 @@ import {
 } from "@/types/Brewery";
 import { SaveIcon } from "lucide-react";
 import { useFormContext } from "react-hook-form";
+import EventEditorToolbar from "./EventEditorToolbar";
 export type EventFormContainerProps = {
   children: React.ReactNode | React.ReactNode[];
   src?: BrewEventInputType;
   action: any;
+  toolbar?: any;
 };
 export function EventFormContainer({
   children,
   action,
+  toolbar,
   src,
 }: EventFormContainerProps) {
   return (
-    <Form src={src} action={action}>
+    <Form src={src} action={action} toolbar={toolbar}>
       {children}
     </Form>
   );

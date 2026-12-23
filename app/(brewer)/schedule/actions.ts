@@ -47,6 +47,7 @@ export async function updateBrewEvent(prev: any, formData: FormData) {
   console.log(v.data);
   if (v.errors) {
     console.log("updateBrewEvent", v);
+    return v;
   }
   if (!v.success) {
     return Promise.resolve(v);
