@@ -4,7 +4,7 @@ import { notFound, unauthorized } from "next/navigation";
 import React from "react";
 import { fetchEvent, getBrewSchedule } from "../../../queries";
 import EventEditor from "../../_components/EventEditor/EventEditor";
-import { updateBrewEvent } from "../../actions";
+import { updateBrewEvent } from "../../../actions";
 
 export interface ScheduleEventEditorPageProps {
   params: Promise<{

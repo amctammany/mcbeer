@@ -18,6 +18,7 @@ import React, {
   useActionState,
   useContext,
   useEffect,
+  useMemo,
 } from "react";
 import {
   FieldValues,
@@ -72,7 +73,10 @@ export function Form<T extends FieldValues>({
   });
 
   const [state, setState] = React.useState(_state);
-
+  useEffect(() => {
+    // console.log("state changed", _state);
+    setState(_state);
+  }, [_state]);
   useEffect(() => {
     console.log("src changed", src);
     if (src)
@@ -87,7 +91,15 @@ export function Form<T extends FieldValues>({
         }),
       }));
   }, [src]);
-
+  const serverErrors = useMemo(() => {
+    if (state.success || !state.errors) return undefined;
+    const errors: any = {};
+    for (const [name, message] of Object.entries(state.errors)) {
+      errors[name] = { type: "server", message };
+    }
+    return errors;
+  }, [state]);
+  console.log("serverErrors", serverErrors);
   const form = useForm({
     // reValidateMode: "onBlur",
     // mode: "onTouched",
@@ -99,18 +111,24 @@ export function Form<T extends FieldValues>({
     values: state.data,
     defaultValues: state.data as any,
     errors: state.errors,
+    // errors: serverErrors,
 
     ...formProps,
   });
   useEffect(() => {
     console.log("state changed", _state);
-    setState(_state);
-    if (_state.errors) {
-      Object.entries(_state.errors).forEach(([name, error]) => {
-        console.log("setting error", name, error);
-        form.setError(name, error);
-      });
-    }
+    const d = Object.entries(_state.data).map(([name, value]) => [
+      name,
+      value !== "" && !Number.isNaN(Number(value)) ? Number(value) : value,
+    ]);
+    console.log("fixed", d);
+    setState({ ..._state, data: Object.fromEntries(d) });
+    // if (_state.errors) {
+    //   Object.entries(_state.errors).forEach(([name, error]) => {
+    //     console.log("setting error", name, error);
+    //     form.setError(name, error);
+    //   });
+    // }
   }, [_state]);
   const newFormAction = (payload: FormData) =>
     decorator ? formAction(decorator(payload)) : formAction(payload);

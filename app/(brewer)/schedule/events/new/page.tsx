@@ -5,7 +5,7 @@ import React from "react";
 import EventEditor from "../_components/EventEditor/EventEditor";
 import { getBrewSchedule } from "../../queries";
 import { BrewEventInputType, BrewEventType } from "@/types/Brewery";
-import { createBrewEvent } from "../actions";
+import { createBrewEvent } from "../../actions";
 
 export interface ScheduleEventCreatorPageProps {
   params: Promise<{

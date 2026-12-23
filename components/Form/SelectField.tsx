@@ -73,6 +73,7 @@ export function SelectField<T extends FieldValues>({
   const { register, getFieldState, formState, control } = useFormContext<T>();
 
   const state = useContext(FormStateContext);
+  const fieldState = getFieldState(name);
   const id = `${name}-select`;
   const revisionContext = useContext(RevisionContext);
   const onValueChange = (cb: (newValue: any) => void) => (newValue: any) => {
@@ -94,7 +95,7 @@ export function SelectField<T extends FieldValues>({
       value,
     }),
   );
-  const error = formState.errors?.[name];
+  const error = fieldState.error ?? formState.errors?.[name];
 
   return (
     <Controller

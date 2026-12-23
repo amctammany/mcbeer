@@ -44,7 +44,10 @@ export async function createBrewEvent(prev: any, formData: FormData) {
 }
 export async function updateBrewEvent(prev: any, formData: FormData) {
   const v = validateSchema(formData, schema);
-  if (v.errors) return v;
+  console.log(v.data);
+  if (v.errors) {
+    console.log("updateBrewEvent", v);
+  }
   if (!v.success) {
     return Promise.resolve(v);
   }
@@ -53,5 +56,5 @@ export async function updateBrewEvent(prev: any, formData: FormData) {
     where: { id: prev.id },
     data: v.data,
   });
-  return event;
+  redirect(`/schedule/events/${event.id}`);
 }
