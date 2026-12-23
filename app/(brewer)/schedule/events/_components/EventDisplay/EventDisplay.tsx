@@ -12,7 +12,14 @@ export default function EventDisplay({ src }: EventDisplayProps) {
       <Section title="Event Details">
         <Prop label="Name" value={src.name} />
         <Prop label="Type" value={src.type} />
-        <Prop label="Start Date" value={src.startDate.toLocaleDateString()} />
+        <Prop
+          label="Start Date"
+          value={
+            typeof src.startDate === "string"
+              ? src.startDate
+              : src.startDate?.toLocaleDateString()
+          }
+        />
         <Prop label="Duration" value={src.duration} />
       </Section>
       <Section title="Batch Details">

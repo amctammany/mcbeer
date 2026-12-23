@@ -2,7 +2,10 @@ import { clsx, type ClassValue } from "clsx";
 import { FieldValues, Path } from "react-hook-form";
 import { twMerge } from "tailwind-merge";
 import { UnitValue } from "./Converter/adjustUnits";
-
+export const formatForInput = (date?: Date | string) => {
+  if (!date) return "";
+  return new Date(date).toISOString().split("T")[0];
+};
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

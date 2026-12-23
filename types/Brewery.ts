@@ -119,9 +119,10 @@ export interface ExtendedBrewScheduleType extends Omit<
 }
 export interface BaseBrewEventType extends Omit<
   OptionalNullable<BrewEvent>,
-  "id"
+  "id" | "startDate"
 > {
   id?: string;
+  startDate?: Date | string;
 }
 
 export interface BrewEventType extends BaseBrewEventType {

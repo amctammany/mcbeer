@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { formatForInput } from "@/lib/utils";
 import {
   BrewEventType,
   BrewScheduleType,
@@ -51,11 +52,18 @@ export async function getBrewSchedule(breweryId: string) {
 }
 
 export async function fetchEvent(id: string) {
-  const event = await prisma.brewEvent.findUnique({
+  const r = await prisma.brewEvent.findUnique({
     where: { id },
     include: {
       batch: { include: { recipe: true } },
     },
   });
+  if (!r) return null;
+  const { startDate, ...rest } = r;
+  const event = {
+    startDate: formatForInput(startDate),
+    ...rest,
+  };
+
   return event as BrewEventType;
 }

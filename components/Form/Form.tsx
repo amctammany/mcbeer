@@ -18,10 +18,8 @@ import React, {
   useActionState,
   useContext,
   useEffect,
-  useMemo,
 } from "react";
 import {
-  FieldErrors,
   FieldValues,
   FormProvider,
   FormSubmitHandler,
@@ -67,35 +65,28 @@ export function Form<T extends FieldValues>({
     dir: true,
   });
 
-  const [state, formAction] = useActionState<State<T>, FormData>(action, {
+  const [_state, formAction] = useActionState<State<T>, FormData>(action, {
     success: false,
     data: adjusted,
     // errors: [],
   });
 
-  // const [state, setState] = React.useState(_state);
-  const serverErrors = useMemo(() => {
-    if (state.success || !state.errors) return undefined;
-    const errors: any = {};
-    for (const [name, message] of Object.entries(state.errors)) {
-      errors[name as keyof T] = { type: "server", message };
-    }
-    return errors;
-  }, [state]);
-  // useEffect(() => {
-  //   console.log("src changed", src);
-  //   if (src)
-  //     setState((old) => ({
-  //       ...old,
-  //       data: adjustUnits({
-  //         src,
-  //         mask,
-  //         prefs: preferenceContext,
-  //         inline: false,
-  //         dir: true,
-  //       }),
-  //     }));
-  // }, [src]);
+  const [state, setState] = React.useState(_state);
+
+  useEffect(() => {
+    console.log("src changed", src);
+    if (src)
+      setState((old) => ({
+        ...old,
+        data: adjustUnits({
+          src,
+          mask,
+          prefs: preferenceContext,
+          inline: false,
+          dir: true,
+        }),
+      }));
+  }, [src]);
 
   const form = useForm({
     // reValidateMode: "onBlur",
@@ -111,16 +102,16 @@ export function Form<T extends FieldValues>({
 
     ...formProps,
   });
-  // useEffect(() => {
-  //   console.log("state changed", _state);
-  //   setState(_state);
-  //   if (_state.errors) {
-  //     Object.entries(_state.errors).forEach(([name, error]) => {
-  //       console.log("setting error", name, error);
-  //       form.setError(name, error);
-  //     });
-  //   }
-  // }, [_state]);
+  useEffect(() => {
+    console.log("state changed", _state);
+    setState(_state);
+    if (_state.errors) {
+      Object.entries(_state.errors).forEach(([name, error]) => {
+        console.log("setting error", name, error);
+        form.setError(name, error);
+      });
+    }
+  }, [_state]);
   const newFormAction = (payload: FormData) =>
     decorator ? formAction(decorator(payload)) : formAction(payload);
   const revision = useRevisionHistory<ExtendedUser>(
