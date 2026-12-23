@@ -35,8 +35,7 @@ export type EventFormProps = {
   schedule: ExtendedBrewScheduleType;
 };
 export function EventForm({ src, schedule }: EventFormProps) {
-  const { register, watch, getErrors } = useFormContext<BrewEventInputType>();
-  console.log(getErrors());
+  const { register, watch } = useFormContext<BrewEventInputType>();
   const watchedType = watch("type", src?.type ?? BrewEventTypeEnum.Brew);
   const vessels = Object.fromEntries(
     schedule?.brewery?.vessels.map((v) => [v.name, v.id]) ?? [["blank", ""]],
@@ -58,7 +57,12 @@ export function EventForm({ src, schedule }: EventFormProps) {
         <TextField name="name" label="Name" />
         <TextField name="startDate" type="date" label="Start Date" />
         <TextField name="duration" type="number" label="Duration" />
-        <SelectField name="type" label="Type" options={BrewEventTypeEnum} />
+        <SelectField
+          includeBlank
+          name="type"
+          label="Type"
+          options={BrewEventTypeEnum}
+        />
         <div className={watchedType === "Brew" ? "block" : "hidden"}>
           <SelectField name="vesselId" label="Vessel" options={vessels} />
           <ComboBoxField

@@ -2,6 +2,7 @@
 import { BrewEventType as BrewEventTypeEnum } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 import { validateSchema } from "@/lib/validateSchema";
+import { redirect } from "next/navigation";
 import z from "zod";
 import { zfd } from "zod-form-data";
 
@@ -39,7 +40,7 @@ export async function createBrewEvent(prev: any, formData: FormData) {
       vessel: { connect: { id: vesselId } },
     },
   });
-  return event;
+  redirect(`/schedule/events/${event.id}`);
 }
 export async function updateBrewEvent(prev: any, formData: FormData) {
   const v = validateSchema(formData, schema);

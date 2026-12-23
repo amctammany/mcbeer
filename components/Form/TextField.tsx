@@ -64,8 +64,11 @@ export function TextField<T extends FieldValues>({
   ...props
 }: TextFieldProps<T>) {
   const id = `${name}-field`;
-  const { getValues, register, getFieldState, formState } = useFormContext();
+  const { getValues, register, getErrors, getFieldState, formState } =
+    useFormContext();
   const revisionContext = useContext(RevisionContext);
+  // const errors = getErrors();
+  // console.log({ errors });
   const state = useContext(FormStateContext);
   const regProps = register(name);
   const fieldState = getFieldState(name);
@@ -87,14 +90,16 @@ export function TextField<T extends FieldValues>({
       // console.log({ name, value, newValue, converted });
     };
 
-  const error = state.errors?.[`${name}.value`]; //get(state.errors ?? {}, `${name}.value`);
+  // const error = state.errors?.[`${name}.value`] ?? state.errors?.[name]; //get(state.errors ?? {}, `${name}.value`);
+  const error = formState.errors?.[name];
 
+  console.log({ name, error, fieldState, formState });
   return (
     <FieldGroup>
       <Field
         className="bg-white rounded-md"
         orientation={orientation}
-        data-invalid={!!fieldState.error}
+        data-invalid={!!error}
       >
         <FieldContent className={label ? "grid w-full gap-2 " : "hidden"}>
           <FieldLabel htmlFor={id}>{label}</FieldLabel>
@@ -108,12 +113,13 @@ export function TextField<T extends FieldValues>({
           {...props}
           {...regProps}
           onBlur={onValueChange(getValues(name))}
+          aria-invalid={!!error}
           // defaultValue={formState.defaultValues?.[name]}
 
           // defaultValue={get(state.data ?? {}, name)}
           // onChange={(e) => onValueChange(regProps.onChange)(e.target.value)}
         />
-        <FieldError>{error?.message}</FieldError>
+        <FieldError errors={[formState.errors?.[name]]} />
       </Field>
     </FieldGroup>
   );

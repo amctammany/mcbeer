@@ -32,6 +32,7 @@ import {
 import { Input, InputProps } from "./Input";
 import { RevisionContext } from "@/contexts/RevisionContext";
 import { InputGroup } from "../ui/input-group";
+import { FormStateContext } from "@/contexts/FormStateContext";
 
 export type SelectFieldProps<T extends FieldValues> = {
   register?: UseFormRegister<T>;
@@ -69,7 +70,9 @@ export function SelectField<T extends FieldValues>({
   includeBlank = false,
   revisable = true,
 }: SelectFieldProps<T>) {
-  const { register, getFieldState, control } = useFormContext<T>();
+  const { register, getFieldState, formState, control } = useFormContext<T>();
+
+  const state = useContext(FormStateContext);
   const id = `${name}-select`;
   const revisionContext = useContext(RevisionContext);
   const onValueChange = (cb: (newValue: any) => void) => (newValue: any) => {
@@ -91,6 +94,8 @@ export function SelectField<T extends FieldValues>({
       value,
     }),
   );
+  const error = formState.errors?.[name];
+
   return (
     <Controller
       name={name}
@@ -100,7 +105,7 @@ export function SelectField<T extends FieldValues>({
           <Field
             className="bg-white rounded-md gap-2"
             orientation={orientation}
-            data-invalid={fieldState.invalid}
+            data-invalid={!!error}
           >
             <FieldContent className="gap-2 w-full">
               <FieldLabel htmlFor={id}>{label ?? ""}</FieldLabel>
@@ -115,7 +120,7 @@ export function SelectField<T extends FieldValues>({
               >
                 <SelectTrigger
                   id={id}
-                  aria-invalid={fieldState.invalid}
+                  aria-invalid={!!error}
                   aria-label={field.value}
                   className={clsx("min-w-30  grow", className)}
                 >
