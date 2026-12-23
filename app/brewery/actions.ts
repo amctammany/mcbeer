@@ -80,7 +80,9 @@ export async function updateBrewery(prev: any, formData: FormData) {
     return Promise.resolve(v);
   }
   const { userId, ...data } = v.data;
-  const { id, vessels, users, ...r } = reduceUnits(data) as BreweryType;
+  const { id, vessels, users, recipes, batches, ...r } = reduceUnits(
+    data,
+  ) as BreweryType;
   // console.log({ prev: prev.data.vessels, data, vessels, users, r });
   const vesselData = (vessels as BaseVesselType[]).map(
     ({ id: _id, name, volume, type, breweryId }) => ({

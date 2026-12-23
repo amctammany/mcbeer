@@ -16,8 +16,8 @@ export default function EventDisplayToolbar({ src }: EventDisplayToolbarProps) {
         { title: src.name!, url: `/schedule/events/${src.id}` },
       ]}
     >
-      <IconButton type="submit" icon={SaveIcon}>
-        Save
+      <IconButton icon={Pencil} href={`/schedule/events/${src.id}/edit`}>
+        Edit
       </IconButton>
     </TopBar>
   );

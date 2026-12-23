@@ -16,7 +16,7 @@ export default function EventDisplay({ src }: EventDisplayProps) {
         <Prop label="Duration" value={src.duration} />
       </Section>
       <Section title="Batch Details">
-        <Prop label="Batch Name" value={src.brewBatch?.name} />
+        <Prop label="Batch Name" value={src.batchId} />
       </Section>
     </div>
   );
