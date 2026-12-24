@@ -99,7 +99,7 @@ export function SettingsForm({ user }: SettingsFormProps) {
     {} as Record<string, string>,
   );
   return (
-    <div className="grid grid-cols-2 *:p-4 *:border-2 *:m-4">
+    <div className="grid lg:grid-cols-2 *:p-4 *:border-2 *:m-4">
       <div className="*:py-1">
         <input type="hidden" {...register("id")} />
         <input type="hidden" {...register("UserPreferences.id")} />

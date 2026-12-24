@@ -1,11 +1,10 @@
 import React from "react";
 import { getRecipeFolderAtLocation } from "@/app/recipes/queries";
 import RecipeExplorer from "@/app/recipes/_components/RecipeExplorer/RecipeExplorer";
-import { auth } from "@/auth";
-import { headers } from "next/headers";
 import Login from "@/app/(auth)/login/Login";
 import { notFound, redirect } from "next/navigation";
 import { createRootRecipeFolder } from "../../actions";
+import { cachedAuth } from "@/lib/verifySession";
 
 export type RecipeDirectoryPageProps = {
   params: Promise<{ path?: string[] }>;
@@ -14,9 +13,8 @@ export default async function RecipeDirectoryPage({
   params,
 }: RecipeDirectoryPageProps) {
   const { path: _p } = await params;
-  const session = await auth.api.getSession({
-    headers: await headers(), // you need to pass the headers object.
-  });
+
+  const session = await cachedAuth();
   const path = (_p ?? []).join("/");
   if (!session) {
     return <Login redirectUrl={`/recipes/dir/${path}`} />;

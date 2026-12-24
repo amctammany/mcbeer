@@ -73,10 +73,10 @@ export function Form<T extends FieldValues>({
   });
 
   const [state, setState] = React.useState(_state);
-  useEffect(() => {
-    // console.log("state changed", _state);
-    setState(_state);
-  }, [_state]);
+  // useEffect(() => {
+  //   // console.log("state changed", _state);
+  //   setState(_state);
+  // }, [_state]);
   useEffect(() => {
     console.log("src changed", src);
     if (src)
@@ -99,7 +99,6 @@ export function Form<T extends FieldValues>({
     }
     return errors;
   }, [state]);
-  console.log("serverErrors", serverErrors);
   const form = useForm({
     // reValidateMode: "onBlur",
     // mode: "onTouched",
@@ -120,9 +119,8 @@ export function Form<T extends FieldValues>({
     console.log("state changed", _state);
     const d = Object.entries(_state.data).map(([name, value]) => [
       name,
-      value !== "" && !Number.isNaN(Number(value)) ? Number(value) : value,
+      value !== "" && !Number.isNaN(parseFloat(value)) ? Number(value) : value,
     ]);
-    console.log("fixed", d);
     setState({ ..._state, data: Object.fromEntries(d) });
     // if (_state.errors) {
     //   Object.entries(_state.errors).forEach(([name, error]) => {

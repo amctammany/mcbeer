@@ -116,6 +116,7 @@ export const getRecipe = async (id: string) => {
       recipeFolder: true,
     },
   });
+  if (!recipe) return null;
   return {
     ...recipe,
     mashSteps: recipe?.MashProfile?.steps ?? [],
