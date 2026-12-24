@@ -33,6 +33,7 @@ const columnHelper = createColumnHelper<typeof features, BatchType>();
 //   };
 export const columns = columnHelper.columns([
   columnHelper.accessor("id", {
+    size: 220,
     header: sortableHeader("Id"),
     cell: linkCell("/batches", "id"),
   }),
@@ -40,6 +41,15 @@ export const columns = columnHelper.columns([
     // header: "Name",
     size: 240,
     header: sortableHeader("Start Date"),
+    cell: dateCell("startDate"),
+  }),
+  columnHelper.accessor("vessel.name", {
+    size: 120,
+    header: sortableHeader("Vessel Name"),
+  }),
+  columnHelper.accessor("recipe.name", {
+    size: 120,
+    header: sortableHeader("Recipe Name"),
   }),
   columnHelper.display({
     id: "actions",

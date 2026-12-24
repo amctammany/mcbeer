@@ -32,25 +32,12 @@ export function BatchTableRowActions<T extends RowData>({
       ></DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-        <DropdownMenuItem
-          render={
-            <Link
-              href={
-                `/batches/${slugify(row.getValue("name"), {
-                  lower: true,
-                })}/fork` as Route
-              }
-            >
-              <span>Fork</span>
-            </Link>
-          }
-        ></DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           render={
             <RemoveButton
               name="slug"
-              id={slugify(row.getValue("name"), { lower: true })}
+              id={row.getValue("id")}
               // eslint-disable-next-line
               action={(e: any) => console.log(e)}
             />

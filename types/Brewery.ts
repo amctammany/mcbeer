@@ -67,7 +67,7 @@ export interface BaseBatchType extends Omit<
   breweryId?: string;
   vesselId?: string;
   name?: string;
-  startDate?: Date;
+  startDate?: Date | string;
 }
 
 export interface BatchType extends BaseBatchType {

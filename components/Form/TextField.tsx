@@ -93,7 +93,7 @@ export function TextField<T extends FieldValues>({
   // const error = state.errors?.[`${name}.value`] ?? state.errors?.[name]; //get(state.errors ?? {}, `${name}.value`);
   const error = formState.errors?.[name];
 
-  console.log({ name, error, fieldState, formState });
+  // console.log({ name, error, fieldState, formState });
   return (
     <FieldGroup>
       <Field

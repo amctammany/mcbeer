@@ -2,6 +2,7 @@
 import { reduceUnits } from "@/lib/Converter/adjustUnits";
 import { prisma } from "@/lib/prisma";
 import { validateSchema } from "@/lib/validateSchema";
+import { unitValueSchema } from "@/schemas/ProfileSchemas";
 import { BaseBatchType } from "@/types/Brewery";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
@@ -16,17 +17,29 @@ const batchSchema = zfd.formData({
   vesselId: zfd.text(z.string().optional()),
   startDate: zfd.text(z.coerce.date().optional()),
   notes: zfd.text(z.string().optional()),
-  og: zfd.numeric(z.number().optional()),
-  fg: zfd.numeric(z.number().optional()),
+  og: unitValueSchema(z.number().min(0).max(120).optional()).nullable(),
+  fg: unitValueSchema(z.number().min(0).max(120).optional()).nullable(),
   mashPh: zfd.numeric(z.number().optional()),
   runoffPh: zfd.numeric(z.number().optional()),
-  preboilGravity: zfd.numeric(z.number().optional()),
-  preboilVolume: zfd.numeric(z.number().optional()),
-  postboilGravity: zfd.numeric(z.number().optional()),
-  postboilVolume: zfd.numeric(z.number().optional()),
-  kettleTopOff: zfd.numeric(z.number().optional()),
-  fermenterTopOff: zfd.numeric(z.number().optional()),
-  batchSize: zfd.numeric(z.number().optional()),
+  preboilGravity: unitValueSchema(
+    z.number().min(0).max(120).optional(),
+  ).nullable(),
+  preboilVolume: unitValueSchema(
+    z.number().min(0).max(120).optional(),
+  ).nullable(),
+  postboilGravity: unitValueSchema(
+    z.number().min(0).max(120).optional(),
+  ).nullable(),
+  postboilVolume: unitValueSchema(
+    z.number().min(0).max(120).optional(),
+  ).nullable(),
+  kettleTopOff: unitValueSchema(
+    z.number().min(0).max(120).optional(),
+  ).nullable(),
+  fermenterTopOff: unitValueSchema(
+    z.number().min(0).max(120).optional(),
+  ).nullable(),
+  batchSize: unitValueSchema(z.number().min(0).max(120).optional()).nullable(),
 });
 export async function createBatch(prev: any, formData: FormData) {
   const v = validateSchema(formData, batchSchema);

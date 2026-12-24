@@ -1,12 +1,13 @@
 import { BatchWhereInput } from "@/generated/prisma/models";
 import { prisma } from "@/lib/prisma";
+import { formatForInput } from "@/lib/utils";
 import { BatchType, ExtendedBatchType } from "@/types/Brewery";
 import { cacheTag } from "next/cache";
 
 export async function fetchBatch(id: string) {
   "use cache";
   cacheTag("batches", `batch-${id}`);
-  const batch = await prisma.batch.findUnique({
+  const b = (await prisma.batch.findUnique({
     where: { id },
     include: {
       vessel: true,
@@ -41,8 +42,12 @@ export async function fetchBatch(id: string) {
       },
     },
      */
-  });
-  console.log(batch);
+  })) as BatchType;
+  const { startDate, ...rest } = b;
+  const batch = {
+    ...rest,
+    startDate: formatForInput(startDate),
+  };
   return batch as ExtendedBatchType;
 }
 export async function fetchBatches(args: BatchWhereInput) {
@@ -50,6 +55,10 @@ export async function fetchBatches(args: BatchWhereInput) {
   cacheTag("batches");
   const batches = await prisma.batch.findMany({
     where: args,
+    include: {
+      vessel: true,
+      recipe: true,
+    },
     /**
     select: {
       id: true,
