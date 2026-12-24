@@ -1,0 +1,61 @@
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { CellContext, RowData } from "@tanstack/react-table";
+import { MoreHorizontal } from "lucide-react";
+import Link from "next/link";
+import { slugify } from "@/lib/slugify";
+import { RemoveButton } from "@/components/RemoveButton";
+import { Route } from "next";
+import { features } from "@/components/DataTable/DataTableFeatures";
+
+export function EventsTableRowActions<T extends RowData>({
+  row,
+}: CellContext<typeof features, T, unknown>) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        className="m-auto w-full text-center"
+        render={
+          <Button variant="ghost" className="h-8 w-8 p-0">
+            <span className="sr-only">Open menu</span>
+            <MoreHorizontal />
+          </Button>
+        }
+      ></DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+        <DropdownMenuItem
+          render={
+            <Link
+              href={
+                `/schedule/events/${slugify(row.getValue("id"), {
+                  lower: true,
+                })}/fork` as Route
+              }
+            >
+              <span>Fork</span>
+            </Link>
+          }
+        ></DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          render={
+            <RemoveButton
+              name="slug"
+              id={slugify(row.getValue("id"), { lower: true })}
+              // eslint-disable-next-line
+              action={(e: any) => console.log(e)}
+            />
+          }
+        ></DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

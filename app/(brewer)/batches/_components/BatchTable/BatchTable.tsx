@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 // import { BookType } from "lucide-react";
 // import { BookType } from "lucide-react";
 import { sortableHeader } from "@/components/DataTable/tableHeaders";
-import { linkCell } from "@/components/DataTable/tableCells";
+import { dateCell, linkCell } from "@/components/DataTable/tableCells";
 const columnHelper = createColumnHelper<typeof features, BatchType>();
 //   name: string,
 // ) => ColumnDefTemplate<HeaderContext<typeof features, BatchType, any>> =
@@ -40,6 +40,7 @@ export const columns = columnHelper.columns([
     // header: "Name",
     size: 240,
     header: sortableHeader("Start Date"),
+    cell: dateCell("startDate"),
   }),
   columnHelper.display({
     id: "actions",
