@@ -23,6 +23,7 @@ export function linkCell<T extends RowData>(prefix = "/", key: keyof T) {
 export function dateCell<T extends RowData>(key: keyof T) {
   return ({ getValue }: CellContext<typeof features, T, any>) => {
     const date = getValue<Date>();
+    console.log(date);
     return date ? date.toLocaleDateString() : "";
   };
 }

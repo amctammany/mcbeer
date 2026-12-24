@@ -40,7 +40,6 @@ export const columns = columnHelper.columns([
     // header: "Name",
     size: 240,
     header: sortableHeader("Start Date"),
-    cell: dateCell("startDate"),
   }),
   columnHelper.display({
     id: "actions",

@@ -17,7 +17,10 @@ export const columns = columnHelper.columns([
     // header: "Name",
     size: 240,
     header: sortableHeader("Start Date"),
-    cell: dateCell("startDate"),
+  }),
+  columnHelper.accessor("duration", {
+    size: 120,
+    header: sortableHeader("Duration"),
   }),
   columnHelper.display({
     id: "actions",

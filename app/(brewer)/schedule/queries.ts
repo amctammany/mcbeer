@@ -1,3 +1,7 @@
+import {
+  BrewEventFindManyArgs,
+  BrewEventWhereInput,
+} from "@/generated/prisma/models";
 import { prisma } from "@/lib/prisma";
 import { formatForInput } from "@/lib/utils";
 import {
@@ -66,4 +70,20 @@ export async function fetchEvent(id: string) {
   };
 
   return event as BrewEventType;
+}
+
+export async function fetchEvents(args: BrewEventWhereInput) {
+  const events = await prisma.brewEvent.findMany({
+    where: args,
+    include: {
+      batch: { include: { recipe: true } },
+    },
+  });
+  return events.map((event) => {
+    const { startDate, ...rest } = event;
+    return {
+      startDate: formatForInput(startDate),
+      ...rest,
+    } as BrewEventType;
+  });
 }

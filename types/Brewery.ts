@@ -126,7 +126,8 @@ export interface BaseBrewEventType extends Omit<
 }
 
 export interface BrewEventType extends BaseBrewEventType {
-  schedule?: BaseBrewScheduleType;
+  schedule?: BrewScheduleType;
+  batch?: BatchType;
 }
 export interface BrewEventInputType extends Partial<BaseBrewEventType> {
   breweryId?: string;
